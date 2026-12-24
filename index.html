@@ -81,7 +81,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 @media(max-width:640px){
 .ph{display:block}
 .tabs{gap:0;padding-inline:8px;overflow-x:auto;scrollbar-width:none}.tabs button[role=tab]{flex:1 0 auto;padding:0 6px;font-size:15px}
-.filt{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.filt:not(.rkf)>:first-child,#rscx,#rfkx,.rkf label:has(#rk){grid-column:1/-1}
+.filt{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.filt:not(.rkf):not(.adv .filt)>:first-child,#rscx,#rfkx,label:has(#rb),label:has(#boss),.rkf label:has(#rk){grid-column:1/-1}
 .scroll:has(.mvt){max-height:none!important}.mvt .mvn{gap:4px}.mvt .mvn input{margin:0}.mvt .ei{width:24px;height:24px}.mvt .el{min-width:28px}
 :is(.fx,.hit,.db,.tmt,.rkt),:is(.fx,.hit,.db,.tmt,.rkt) tbody{display:block;white-space:normal}
 :is(.fx,.hit,.db,.tmt,.rkt) thead{display:none}
@@ -104,6 +104,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 .box table:is(.db,.tmt,.rkt) tr>td:is(:first-child,:last-child){padding:0}.db td:nth-child(12) .lk{display:flex;align-items:center;line-height:1.25}
 .scroll:has(:is(.db,.tmt,.rkt,.sk)){max-height:80dvh!important}
 }
+.tmt td details{border:0;padding:0}.tmt td summary{min-height:36px}#p4 .tmt details{margin:0}.tmt ol li{min-height:34px}.tmt ol li>b{min-width:52px}.tmt ol .in{font-weight:800;border-top:1px solid var(--line)}.tmt ol .bk{padding-left:60px;min-height:26px;font-size:14px;opacity:.85}.tmt ol .lk{min-height:34px}.adv .form{margin-top:0}
 </style>
 </head>
 <body>
@@ -127,6 +128,8 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 </div>
 <details class="wide"><summary>Advanced Settings</summary>
 <div class="form">
+<label class="f">Weather<select id="wx"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option><option value="rain">Rain</option></select></label>
+<label class="f">Field<select id="fd"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
 <label class="f"><span><span class="si atk" aria-hidden="true"></span>Base Attack</span><input id="ba" type="number" min="1"></label>
 <label class="f"><span><span class="si def" aria-hidden="true"></span>Base Defense</span><input id="bd" type="number" min="1"></label>
 <label class="f"><span><span class="si hp" aria-hidden="true"></span>Base HP</span><input id="bh" type="number" min="1"></label>
@@ -164,8 +167,6 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <label class="f">Drops When It Hit<input id="cn" type="number" min="0" max="5" value="2"></label>
 </div>
 <label class="f">Type Matchup<select id="mu"><option value="0">From the types</option><option value="1.6">Strong, 1.6x</option><option value="1">Neutral, 1x</option><option value="0.625">Resisted, 0.625x</option></select></label>
-<label class="f">Weather<select id="wx"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option><option value="rain">Rain</option></select></label>
-<label class="f">Field<select id="fd"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
 <h2 class="wide">Battle Effects</h2>
 <label class="f">Your Attack Level<select id="atl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
 <label class="f">Your Defense Level<select id="dfl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
@@ -224,13 +225,12 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <div class="wip"><h1 id="rkh">Boss Ranking</h1><span class="upd">Work In Progress</span></div>
 <p>This ranking is still a work in progress. Some damage rules need more test fights, so numbers and the order of teams can change.</p>
 <p>Every Lumi with its best skill, or the best teams of three, against the boss you pick. All at level 150 with no nature.</p>
+<p>When the boss heals, it reduces your score.</p>
 <div class="form filt rkf">
-<label class="f">Show<select id="rv"><option value="">Single Lumis</option><option value="t">Teams of three</option></select></label>
+<label class="f">Show<select id="rv"><option value="t">Team Ranking</option><option value="" selected>Single Ranking</option></select></label>
 <label class="f">Boss<select id="rb"><option value="sundoll">Sundoll</option><option value="fighter">Barcrow</option><option value="ice">Rimedeer</option><option value="meteofly">Meteofly</option><option value="screamhog">Screamhog</option><option value="lupilfer">Lupilfer - Debuff</option><option value="level">Any boss, by level</option></select></label>
 <label class="f">Boss Level<input id="rl" type="number" min="1" value="185"></label>
 
-<label class="f">Weather<select id="rw"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option><option value="rain">Rain</option></select></label>
-<label class="f">Field<select id="rf"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
 <label class="f" id="r1x" hidden>Boss Type<select id="r1"></select></label>
 <label class="f" id="r2x" hidden>Second Type<select id="r2"></select></label>
 <label class="f tem" id="rscx" hidden>Best By<select id="rsc"><option value="">Damage</option><option value="s">Score, with bonus Lumis</option></select></label>
@@ -246,9 +246,13 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <input id="rx" type="hidden" value="glacirin">
 </div>
 <div class="tem" id="rxc" hidden></div>
-<p class="note" id="rbn"></p>
+<details class="adv"><summary>Advanced Settings</summary>
+<div class="form filt">
+<label class="f">Weather<select id="rw"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option><option value="rain">Rain</option></select></label>
+<label class="f">Field<select id="rf"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
+</div></details>
 <p class="note" id="rc" role="status"></p>
-<div class="scroll box tem" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th>Team</th><th id="tmh">Total Damage</th><th>Who Fights When</th><th>Flicker Skill</th></tr></thead><tbody id="tmb"></tbody></table></div>
+<div class="scroll box tem" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th>Team</th><th id="tmh">Total Damage</th><th>Timeline</th><th>Flicker Skill</th></tr></thead><tbody id="tmb"></tbody></table></div>
 <div class="scroll box sol" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh"><table class="rkt"><thead><tr><th>#</th><th>Lumi</th><th id="rkl"></th><th>Best Skill</th><th>SP</th><th>Skill Damage</th><th>Basic Attack</th><th id="rkf">Flicker Skill</th></tr></thead><tbody id="rkb"></tbody></table></div>
 <p class="note sol">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details.</p>
 <details><summary>How The Ranking Works</summary>
@@ -270,6 +274,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <p>Glacirin starts on the "Leave Out" list. On paper its bench trait gives very much Flicker energy, and nobody has checked that in a fight.</p>
 <p>Not counted: other traits, the damage Burn and Poisoned deal, claw marks left for teammates, anything that depends on HP or on being hit, and weather that is only set by chance. It also assumes perfect timing. Any skill, yours or the boss's, interrupts your current basic attack and restarts it, so a real fight does less.</p>
 <p>Left out of the total damage and per SP rankings: skills that cost HP, need low HP, defeat the user or make it leave the field.</p>
+<p>On Meteofly, the Defense Levels it can gain are not counted. On Screamhog, Shout is counted: every skill hit takes 1 Attack Level from your Lumi. The damage Shout sends back and the levels its own skill lowers are not.</p>
 </details>
 </section>
 </div>
@@ -718,6 +723,8 @@ const FIGHT=60;
 const cold=o=>o.b==='lupilfer'?{...o,w:'bliz'}:o,
  // damage of each hit of a skill, for Screamhog's Shout: it takes 1 Attack Level from the attacker after every hit (seen with Avalanche)
  HITS={'frost-claw':2,'frost-claw-variant':2,hail:3,'maple-dart':3,'piercing-beat-variant':3,'ice-shards':2,'ice-shards-exclusive':2};
+// when set, every action of the fight is written to it: [seconds, Lumi, action, skill, damage]
+let REC=null;
 const ranked=o=>{o=cold(o);const LOCK=o.b==='lupilfer',SHOUT=o.b==='screamhog',cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh')},ds=BT[o.b]||[o.t1,o.t2],bf=bossF(o.b,o.l)*(1+n('cdm')/100),out=[],len=o.len||FIGHT;
  for(const s of ids){const x=DB[s],I=x[7],a=auto(s);if(!x[2].every(q=>q>1)||!I.i||!I.e||!a[0])continue;
   const B=unit({lv:150,b:x[2],cab}).base*bf*starX(o.b,starB(s,o.stars)),[eW,eF]=LOCK?['',ENTRY[s]?.[1]]:ENTRY[s]||[],w0=eW||o.w,f0=eF||o.f,tf={},T1=t=>tf[t+W+F]??=B*(x[1].includes(t)?1.25:1)*eff(t,ds)*wxF(t,W,o.b)*fdF(t,F),d0=s==='charigon'?2:0,gl=s==='glaivedrake'?[2,1.1]:s==='glaivedrake-variant'?[1,1.2]:0,ly=s.startsWith('lynx'),iv=()=>I.i/(gl&&W==='snow'?gl[1]:1);let best=null,W=w0,F=f0,TM={},TR=0,TL=0,D={bu:0,po:0,pa:0,le:0};
@@ -738,7 +745,7 @@ const ranked=o=>{o=cold(o);const LOCK=o.b==='lupilfer',SHOUT=o.b==='screamhog',c
    const M={id,m,all,res,flip,ramp,fb};
    // f: '' none. Inspire: 'inspire' saves it for the strongest hits, 'soon' uses it when ready. Exert: 'now' or 'late'. X is the skill Exert makes free. O is a skill used first, and again if needed, to keep its weather or field up
    // z: the fight so far when a teammate had the field before, t1: when this Lumi leaves, quick: it leaves as soon as a skill resets the switch cooldown
-   const play=(K,f='',O=null,z=null,t1=len,quick=false)=>{W=z?eW||z.W:w0;F=z?eF||z.F:f0;TM=z?z.T:{};TR=z?z.tr:0;TL=z?z.tl[s]||0:0;D=z?{...z.D}:{bu:0,po:0,pa:0,le:0};const en=(z?.mem[s]||0)+1,shufN=en>6?4:en>3?3:en>1?2:1,up=z?z.up:1,emp=s==='emperor-dogdon'?1+.2*(TM.types??x[1].length):1;let S=Math.min(10,(z?z.S:3)+(s==='lunalarc'?1:0)),d=(z?z.d:0)+d0,A=z?z.A:0,c=0,tot=(z?z.tot:0)+(mete?35*T1('Psychic')*dropF(Math.min(5,z?z.d:0)):0),first=0,sw=0,ice=z?z.ice:0,blades=gl?Math.min(5,Math.floor(ice/2)):0,fr=z?z.fr:0,WB=z?z.wb:0,wet=Math.min(5,(z&&STREAM.has(s)?z.sk:0)+WB-(z?.wl[s]||0)),ub=0,bn=0,bh=0,ag=0,fc=0,fm=0,um=0,ct=treats?4:0,hp=z?.hp?.[s]||0,ad=Math.min(5,(z?.ad||0)+(ATKE.has(s)?2:0)),ch=z?z.ch:1,ring=z?z.ring:0,uses=z?z.uses:0,arm=0,last='',rst=0,e=z?z.t:0,nc=0;if(zap)D.pa=Math.min(5,D.pa+1);const SW=()=>Math.min(5,poll?D.le:sw),kinds=()=>Math.min(1,fr)+Math.min(1,D.bu)+Math.min(1,D.po)+Math.min(1,D.pa)+Math.min(1,D.le),put=(q,n)=>{D[q]=Math.min(5,D[q]+n)},
+   const play=(K,f='',O=null,z=null,t1=len,quick=false)=>{W=z?eW||z.W:w0;F=z?eF||z.F:f0;TM=z?z.T:{};TR=z?z.tr:0;TL=z?z.tl[s]||0:0;D=z?{...z.D}:{bu:0,po:0,pa:0,le:0};const en=(z?.mem[s]||0)+1,shufN=en>6?4:en>3?3:en>1?2:1,up=z?z.up:1,emp=s==='emperor-dogdon'?1+.2*(TM.types??x[1].length):1;let S=Math.min(10,(z?z.S:3)+(s==='lunalarc'?1:0)),d=(z?z.d:0)+d0,A=z?z.A:0,c=0,tot=(z?z.tot:0)+(mete?35*T1('Psychic')*dropF(Math.min(5,z?z.d:0)):0),first=0,sw=0,ice=z?z.ice:0,blades=gl?Math.min(5,Math.floor(ice/2)):0,fr=z?z.fr:0,WB=z?z.wb:0,wet=Math.min(5,(z&&STREAM.has(s)?z.sk:0)+WB-(z?.wl[s]||0)),ub=0,bn=0,bh=0,ag=0,fc=0,fm=0,um=0,ct=treats?4:0,hp=z?.hp?.[s]||0,ad=Math.min(5,(z?.ad||0)+(ATKE.has(s)?2:0)),ch=z?z.ch:1,ring=z?z.ring:0,uses=z?z.uses:0,arm=0,last='',rst=0,e=z?z.t:0,nc=0;const rec=(a,k,v)=>{if(!REC)return null;const w=[e,s,a,k||'',v||0];REC.push(w);return w};rec('enter','',z?tot-z.tot:tot);if(zap)D.pa=Math.min(5,D.pa+1);const SW=()=>Math.min(5,poll?D.le:sw),kinds=()=>Math.min(1,fr)+Math.min(1,D.bu)+Math.min(1,D.po)+Math.min(1,D.pa)+Math.min(1,D.le),put=(q,n)=>{D[q]=Math.min(5,D[q]+n)},
       // Wet gained, with what traits add to it
       gw=g=>{if(g){wet+=g+(s==='shrielet'||s==='shriewyn'?1:0);if(s==='torpedark')sw++;if(s==='clobberprawn')A++}},dm=()=>(s==='moyu'?1+.1*Math.min(1,kinds()):1)*(ott?1+.05*(TM.otter||1):1)*(cat&&ct?1.15:1),
       cut=()=>id==='end-of-all'?Math.min(5,Math.max(0,Math.floor(A+Math.min(5,d)))):id==='entrenched'?kinds():id==='lily-bloom'?D.le:id==='dying-fire'?D.bu:id==='blazing-inferno'?ub:0;
@@ -762,7 +769,7 @@ const ranked=o=>{o=cold(o);const LOCK=o.b==='lupilfer',SHOUT=o.b==='screamhog',c
      case 'sleigh-bell-echo':case 'sleigh-bell-echo-variant':case 'swaying-pine':return W==='snow'?1.5:1}
      return 1};
     const hits=(i,n)=>Array.from({length:Math.max(1,Math.round(i==='avalanche'?1+kinds():i==='one-empire'?1+(TM.fia||1):i==='feather-knife'?1+Math.min(3,Math.floor(SW())):i==='nine-toothed-rake'?(c%2?3.5:1):i==='spinning-iceblade'?3.5:/^(sleigh-bell-echo|swaying-pine)/.test(i)?W==='snow'?3:2:HITS[i]||1))},(_,j)=>i==='avalanche'?1-.2*j:1);
-    const terror=()=>{if(TM.pterolux||s==='pterolux')ad=d=Math.max(ad,Math.min(5,d))},cast=(k,v=0)=>{if(++nc>4*len){S=-1e9;ch=ring=0;return}terror();const id=k.id,n=N(k),ch0=ch,boost=more(k,v,n)*(MELEE.has(id)&&horn?1.6:1),prev=last;fill(k,v,n);if(k.all&&k.all[2])A+=k.all[2](K);if(id==='dragon-rage')d++;const q=ty(k,k.m[2]),cr=(bh>2?1:0)+bc()+(CR[id]?CR[id](n,A,ds,W):0)+(id==='lightning-raid'?.5*D.pa:id==='deadly-claw'&&SW()>=3||id==='one-empire'&&TM.types>4?1:0),sh=SHOUT?hits(id,n):[1],l=lv()*avg(cr)*(SHOUT?sh.reduce((q,v,i)=>q+v*atkF(Math.min(5,Math.max(-5,A-i))),0)/sh.reduce((q,v)=>q+v,0)/atkF(Math.min(5,A)):1),g0=(pow(k,n)*boost+10*fr*(id==='avalanche'?boost:1))*(1+.03*fm)*(id==='wave'?1+wet:1)*dm()*(pig?c%2?1.5:0:1)*(s==='chickadet'?1+.25*Math.min(10,c):1)*T1(q)*(wu&&!x[1].includes(q)?1.25:1)*(id===I.k?emp:1)*up*l,h=g0+((s==='imp-lipu'&&id==='imp-strike'&&n?5*T1('Dark'):0)+(TM.qing||s==='qing-long'?10*(D.pa+(id==='wrath-of-thunder'?1:0))*T1('Electric')*up:0))*l;if(bh>2)bh=0;if(k===M&&!first)first=h;tot+=h;if(f==='inspire')log.push([g0*.8,ch0,arm]);rs[q]=(rs[q]||0)+1;if(CROW.has(s)&&eff(q,ds)>1)TR+=id==='avalanche'?1+Math.round(kinds()):1;if(RESET[id]?.(eff(q,ds)))rst=1;if(arm){tot+=g0*.8;arm=0}c++;num[id]=n+1;
+    const terror=()=>{if(TM.pterolux||s==='pterolux')ad=d=Math.max(ad,Math.min(5,d))},cast=(k,v=0)=>{if(++nc>4*len){S=-1e9;ch=ring=0;return}terror();const id=k.id,n=N(k),ch0=ch,boost=more(k,v,n)*(MELEE.has(id)&&horn?1.6:1),prev=last;fill(k,v,n);if(k.all&&k.all[2])A+=k.all[2](K);if(id==='dragon-rage')d++;const q=ty(k,k.m[2]),cr=(bh>2?1:0)+bc()+(CR[id]?CR[id](n,A,ds,W):0)+(id==='lightning-raid'?.5*D.pa:id==='deadly-claw'&&SW()>=3||id==='one-empire'&&TM.types>4?1:0),sh=SHOUT?hits(id,n):[1],l=lv()*avg(cr)*(SHOUT?sh.reduce((q,v,i)=>q+v*atkF(Math.min(5,Math.max(-5,A-i))),0)/sh.reduce((q,v)=>q+v,0)/atkF(Math.min(5,A)):1),g0=(pow(k,n)*boost+10*fr*(id==='avalanche'?boost:1))*(1+.03*fm)*(id==='wave'?1+wet:1)*dm()*(pig?c%2?1.5:0:1)*(s==='chickadet'?1+.25*Math.min(10,c):1)*T1(q)*(wu&&!x[1].includes(q)?1.25:1)*(id===I.k?emp:1)*up*l,h=g0+((s==='imp-lipu'&&id==='imp-strike'&&n?5*T1('Dark'):0)+(TM.qing||s==='qing-long'?10*(D.pa+(id==='wrath-of-thunder'?1:0))*T1('Electric')*up:0))*l;if(bh>2)bh=0;if(k===M&&!first)first=h;tot+=h;const ev=rec(X&&k===X&&!v?'exert':'skill',id,h);if(f==='inspire')log.push([g0*.8,ch0,arm,ev]);rs[q]=(rs[q]||0)+1;if(CROW.has(s)&&eff(q,ds)>1)TR+=id==='avalanche'?1+Math.round(kinds()):1;if(RESET[id]?.(eff(q,ds)))rst=1;if(arm){tot+=g0*.8;arm=0;if(ev){ev[2]='inspire';ev[4]+=g0*.8}}c++;num[id]=n+1;
       if(SHOUT)A=Math.max(-5,A-sh.length);const A0=A,b0=PO[id]||0,wasWet=wet;let bu=BU[id]||0,le=LE[id]||0,pa=(PA[id]||0)+(beat?.5:0)+(bee?.15:0);ad=Math.min(5,ad+(ATKD[id]||0));const dr=DROPC[id]||0;d+=dr;if(id==='head-smash')A+=2*Math.min(1,cr);if(id==='flying-leaf')A+=Math.min(1,cr);else if(id==='maple-dart')A+=3*Math.min(1,cr);if(k.fb)A--;
       if(s==='muscletiger')A+=BURNU[id]||0;ub=Math.min(5,ub+(BURNU[id]||0));const g=(WET[id]||(wet?0:WETN[id]||0))+(id==='hydroblast'?Math.min(3,Math.floor(uses/2)):0);
       if(id==='pure-water'||id==='wave-rush')le+=wet;else if(id==='converge-water'||id==='pure-water-variant')le+=Math.floor(wet/2);else if(id==='waterlog')bu+=v?wet:0;
@@ -786,12 +793,12 @@ const ranked=o=>{o=cold(o);const LOCK=o.b==='lupilfer',SHOUT=o.b==='screamhog',c
     const go=()=>{ready();for(let v,y;!(quick&&rst)&&(y=off(),S+1e-6>=(v=y?ocost(c):cost(c,N(M))));){S-=v;cast(y?O:M,v);ready()}};
     // Pincock - Variant's trait uses the Flicker Skill once for free on entry
     if(s==='pincock-variant'&&f){if(X){used();cast(X)}else{arm=1;used()}}
-    go();for(let q;!(quick&&rst)&&(q=e+iv()/(1+.1*SW()))<=t1+1e-6;){e=q;terror();const bt=flip?ty(M,''):a[1];tot+=((a[0]+(gl?gl[0]*blades:0))*T1(bt)*(1+.05*um)*(wu&&c&&m[2]!==a[1]?.8:1)+(s==='imp-lipu'&&id==='imp-strike'&&c?5*T1('Dark'):0))*dm()*up*lv()*avg((bh>2?1:0)+bc());bn++;if(ct)ct--;if(s==='branchling')bh=bh>2?1:bh+1;if(bee)put('pa',.15);else if(s==='glasnake'){put('bu',.075);put('po',.075)}else if(s==='glasnake-variant'){put('pa',.075);put('le',.075)}if(ly)bt==='Dark'?um++:fm++;S=Math.min(10,S+I.e+(gl?.1*blades:0)+(TM.jolkat||s==='jolkat'?.1*Math.min(1,D.pa):0)+(s==='solitinja'?.1*Math.min(1,D.bu):0));go()}
+    go();for(let q;!(quick&&rst)&&(q=e+iv()/(1+.1*SW()))<=t1+1e-6;){e=q;terror();const bt=flip?ty(M,''):a[1],was=tot;tot+=((a[0]+(gl?gl[0]*blades:0))*T1(bt)*(1+.05*um)*(wu&&c&&m[2]!==a[1]?.8:1)+(s==='imp-lipu'&&id==='imp-strike'&&c?5*T1('Dark'):0))*dm()*up*lv()*avg((bh>2?1:0)+bc());rec('basic','',tot-was);bn++;if(ct)ct--;if(s==='branchling')bh=bh>2?1:bh+1;if(bee)put('pa',.15);else if(s==='glasnake'){put('bu',.075);put('po',.075)}else if(s==='glasnake-variant'){put('pa',.075);put('le',.075)}if(ly)bt==='Dark'?um++:fm++;S=Math.min(10,S+I.e+(gl?.1*blades:0)+(TM.jolkat||s==='jolkat'?.1*Math.min(1,D.pa):0)+(s==='solitinja'?.1*Math.min(1,D.bu):0));go()}
     if(z&&nc>4*len)return null; // on paper this never stops
     if(z&&(quick||t1<len))return quick&&!rst?null:{S:Math.min(10,S+(s==='stealbat'?1:s==='latteccino'&&!z.mem[s]?2:0)),mem:{...z.mem,[s]:en},D,wb:WB,wl:{...z.wl,[s]:WB},hp:{...z.hp,[s]:hp},tr:TR,tl:{...z.tl,[s]:TR},up:s==='dancyduck-variant'?1.15:1,d:Math.min(5,d),ad,fr,ch,ring,uses,t:quick?e:t1,tot,ice,rs,log,W,F,sk:c,A:sand?A:0,T:TM};
     if(f==='late')free();
     // Inspire: the strongest hits, never more uses than were ready by then
-    if(f==='inspire'){const on=new Set;for(const i of log.map((_,i)=>i).sort((p,q)=>log[q][0]-log[p][0])){on.add(i);let u=0;if(log.some((v,j)=>(u+=on.has(j))>v[1])||log[i][2])on.delete(i);else tot+=log[i][0]}uses+=on.size}
+    if(f==='inspire'){const on=new Set;for(const i of log.map((_,i)=>i).sort((p,q)=>log[q][0]-log[p][0])){on.add(i);let u=0;if(log.some((v,j)=>(u+=on.has(j))>v[1])||log[i][2])on.delete(i);else{tot+=log[i][0];if(REC&&log[i][3]){log[i][3][2]='inspire';log[i][3][4]+=log[i][0]}}}uses+=on.size}
     return {tot,first,uses,f,D,ad,cost:shuf?cost(1,1):pig?cost(1,1):(A=wet=0,cost(0,0))}};
    if(o.opts){if(!gone)for(const O of [null,...setters.filter(q=>q.id!==id&&q.ex!==mine&&!(SETW[q.id]?SETW[id]:SETF[id]))])for(let K=all?cost0:0;K<=(all?all[0]:0);K++)out.push({s,id,O,K,ex,name:k[0],lk:!mine?id:O&&!O.ex?O.id:'',reset:!!(RESET[id]||O&&RESET[O.id]),run:(f,z,t1,q)=>play(K,f,O,z,t1,q)});W=w0;F=f0;TM={};TR=TL=0;D={bu:0,po:0,pa:0,le:0};return}
    const fs=o.by!=='f'?['']:['',...(o.fk==='inspire'||o.fk==='best'?['inspire','soon']:[]),...(ex&&(o.fk==='exert'||o.fk==='best')?['now','late']:[])];
@@ -818,6 +825,8 @@ const teams=async(o,live,say)=>{
   add=(n,q,f,t1,quick)=>{const mem=n.mem.includes(q.s)?n.mem:[...n.mem,q.s],z=q.run(f,{...n.z,T:flags(mem)},t1,quick);return z&&{z,mem,lk:q.lk?{...n.lk,[q.s]:q.lk}:n.lk,segs:[...n.segs,{q,t:n.z.t,dt:quick||t1>=len?0:t1-n.z.t,quick}]}},
   done=(n,q,f)=>{const r=add(n,q,f,len);if(!r)return 0;r.f=f;r.v=r.z.tot*gain(r.mem);const k=[...r.mem].sort().join()+f;if(!(fin.get(k)?.v>=r.v))fin.set(k,r);return r.v};
  if(o.inc&&!every.some(q=>q.s===o.inc))return [];
+ // the moves of the teams shown, from one more run of each plan
+ const tell=L=>{for(const r of L){REC=[];redo(r,r.mem);r.line=REC;REC=null}return L};
  // seconds before the next switch: none for the first one
  const hold=segs=>!segs.length?0:segs.at(-1).q.s==='monk-rootie-steed-holo'?9:12;
  // Princess Stina on the team takes 6 seconds off the wait for each Flicker Skill used since the last switch
@@ -829,7 +838,7 @@ const teams=async(o,live,say)=>{
  // teams found ahead of time: only their damage is worked out again, with the numbers set on the page now
  if(o.plans){const {names:N,plans}=o.plans,at={},out=[];every.forEach(q=>at[[q.s,q.id,q.K,q.O?.id||'']]=q);
   for(const [f,m,g] of plans){const mem=m.map(i=>N[i]);if(mem.some(s=>o.out.has(s))||o.inc&&!mem.includes(o.inc))continue;const segs=g.map(([s,k,K,O,dt,quick])=>({q:at[[N[s],N[k],K,O<0?'':N[O]]],dt,quick:!!quick}));if(segs.some(g=>!g.q))continue;const r=redo({segs},mem,f);if(r)out.push(r);if(out.length===300||!live())break}
-  return out.sort((a,b)=>b.v-a.v).slice(0,50)}
+  return tell(out.sort((a,b)=>b.v-a.v).slice(0,50))}
  const start=(mem=[])=>({z:zero(),mem,lk:{},segs:[]});let step=0;const modes=o.fk==='best'?['now','late','inspire']:o.fk==='inspire'?['inspire']:o.fk==='exert'?['now','late']:[''],alt={inspire:'soon'};let tick=performance.now();const rest=async()=>{if(performance.now()-tick>30){await pause();tick=performance.now()}return live()};
  const sig=z=>[z.T.pterolux?Math.round(z.ad||0):'',z.W,z.F,Math.round(z.fr),Math.round(z.d),(z.D.bu>.5)+(z.D.po>.5)+(z.D.pa>.5)+(z.D.le>.5),z.ch,Math.min(3,z.tr),z.up].join(),pools={};
  const grow=(n,list,f)=>{const out=[];for(const q of list){if(!ok(n,q))continue;done(n,q,f);if(q.reset){const r=add(n,q,f,len,true);if(r&&r.z.t<len-5)out.push(r)}const t0=n.z.t+hold(n.segs);for(const j of n.segs.length?[0,2,5,9,15,24,36]:[1,3,5,8,11,15,21,30,42]){if(t0+j>=len-3)break;const r=add(n,q,f,t0+j);if(r)out.push(r)}
@@ -848,6 +857,12 @@ const teams=async(o,live,say)=>{
  if(inc)list=[...list.filter(r=>r.mem.includes(inc)).slice(0,300),...list.filter(r=>!r.mem.includes(inc)&&fits(r.mem,inc)).slice(0,100)];
  for(let [i,r] of list.slice(0,400).entries()){if(!await rest())return;r=redo(r,r.mem)||r;for(const f of modes.flatMap(m=>[m,alt[m]]))if(f&&f!==r.f){const b=redo(r,r.mem,f);if(b&&b.v>r.v)r=b}if(r.mem.length<3){const need=r.segs.flatMap(g=>[g.q.id,g.q.O?.id,g.q.ex?.id]),c=inc&&!r.mem.includes(inc)?[inc]:[...(['glacirin','geniphant'].filter(s=>all.some(q=>q.s===s))),...(r.z.D.le>.5?['leafkat']:[]),...(r.z.D.pa>.5?['jolkat','qing-long']:[]).filter(s=>all.some(q=>q.s===s)),...(r.z.ad>0&&all.some(q=>q.s==='pterolux')?['pterolux']:[]),...(need.includes('frostspike')?['*Ice']:[]),...(need.includes('dark-star-ray')?['*Dark']:[]),...(o.sc&&i<80?o.sc.filter(s=>DB[s]&&!o.out.has(s)):[])];
    for(const s of new Set(c))if(!r.mem.includes(s)&&fits(r.mem,s)){const b=redo(r,[...r.mem,s]);if(b&&b.v>r.v*1.001)put(b)}}if(!inc||r.mem.includes(inc))put(r)}
+ // one more turn anywhere in the best plans: a new Lumi, or one that comes back for its entry effect. The wide search can drop such plans early
+ const seenIn=new Set,room=(segs,tight)=>segs.map((g,i)=>i===segs.length-1||g.quick?g:{...g,dt:Math.max(tight?1:g.dt,hold(segs.slice(0,i)))});
+ for(let go=0;go<3;go++)for(const [k,r] of [...has].sort((a,b)=>b[1].v-a[1].v).slice(0,o.tries||60)){const id=k+r.f+r.v;if(seenIn.has(id)||r.segs.length>5)continue;seenIn.add(id);
+  for(const q of pools[r.f==='soon'?'inspire':r.f]||[]){const mem=r.mem.includes(q.s)?r.mem:fits(r.mem,q.s)?[...r.mem,q.s]:null;if(!mem||q.lk&&r.segs.some(g=>g.q.s===q.s&&g.q.lk&&g.q.lk!==q.lk))continue;
+   for(let i=0;i<=r.segs.length;i++){if(r.segs[i-1]?.q.s===q.s||r.segs[i]?.q.s===q.s)continue;const segs=[...r.segs.slice(0,i),{q,dt:i?0:1},...r.segs.slice(i)],both=[room(segs),room(segs,1)];for(const segs of both){const b=redo({...r,segs},mem);if(b&&(b.v>r.v+1||mem!==r.mem&&b.v>r.v*.97))put(b)}}}
+  if(!await rest())return}
  // the best teams once more, trying every other skill each Lumi could use at each turn. The plainer plan wins a tie
  const plain=r=>r.segs.filter(g=>g.q.O).length;
  for(const [k,r0] of [...has].sort((a,b)=>b[1].v-a[1].v).slice(0,90)){let r=r0;for(let go=1,n=0;go&&n<3;n++){go=0;for(let i=0;i<r.segs.length;i++)for(const q of all){if(q.s!==r.segs[i].q.s||q===r.segs[i].q)continue;if(r.segs[i].quick&&!q.reset)continue;const segs=r.segs.map((g,j)=>j===i?{...g,q}:g);if(new Set(segs.filter(g=>g.q.s===q.s&&g.q.lk).map(g=>g.q.lk)).size>1)continue;const b=redo({...r,segs},r.mem);if(b&&(b.v>r.v+1||b.v>r.v-1&&plain(b)<plain(r))){r=b;go=1}}if(!await rest())return}
@@ -857,7 +872,7 @@ const teams=async(o,live,say)=>{
  for(const r of [...has.values()].sort((a,b)=>b.v-a.v).slice(0,60))for(const s of r.mem)for(const s2 of kin[kind(s)]||[])if(s2!==s&&s!==inc){const b=swap(r,s,s2);if(b)put(b)}
  // a team is only listed when nobody in it is dead weight
  const L=[...has.values()].sort((a,b)=>b.v-a.v),out=[];for(const r of L){if(!out.some(p=>p.v>=r.v&&p.mem.length<r.mem.length&&p.mem.every(s=>r.mem.includes(s))))out.push(r);if(out.length===(o.max||50))break}
- return out};
+ return tell(out)};
  for(const f of modes){
   // skills worth trying: the best finishers in a range of situations, and whatever sets those up
   const pool=new Set,cuts=[{},{d:5},{fr:5},{uses:6},{W:'snow',fr:5,ice:8,d:3},{tr:3,d:3},{D:{bu:5,po:5,pa:5,le:5}},...['sun','snow','night','storm','rain'].map(W=>({W})),...['grass','star','elec'].map(F=>({F}))];let ends=[];
@@ -881,7 +896,11 @@ let run=0,wait;
 // the ready-made teams of one boss. A missing file means the live search is used
 const READY=['sundoll','ice','fighter','meteofly'],ready={},ahead=b=>ready[b]??=new Promise(r=>{const s=document.createElement('script');s.src=`teams-${b}.js`;s.onload=()=>r(window.TEAMS?.[b]||null);s.onerror=()=>r(null);document.head.append(s)});
 const outs=()=>$('rx').value.split(',').filter(s=>DB[s]);
-const fill=L=>{$('tmb').closest('.scroll').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}`).join('')}${r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td data-l="${$('tmh').textContent}">${$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><span class="note">${fmt(r.z.tot)} damage</span>`:`<b>${fmt(r.v)}</b>`}</td><td data-l="Who Fights When"><ol>${r.segs.map(g=>`<li><b>${Math.floor(Math.round(g.t)/60)}:${String(Math.round(g.t)%60).padStart(2,'0')}</b>${E(DB[g.q.s][0])}: ${skl(g.q.id,g.q.name)}${g.q.O?`<span class="note">after ${E(SK[g.q.O.id][0])}</span>`:''}</li>`).join('')}</ol></td><td data-l="Flicker Skill">${r.f?`${/^i|^s/.test(r.f)?'Inspire':'Exert'}, ${r.z.uses} ${r.z.uses===1?'use':'uses'}${r.f==='late'?'<br><span class="note">saved for the end</span>':''}`:'-'}</td></tr>`).join('')};
+// every move of a fight by turn. Basic attacks between two skills are counted together
+const moveList=line=>{const at=t=>t.toFixed(1)+'s',turns=[];for(const w of line){if(w[2]==='enter')turns.push({t:w[0],s:w[1],n:0,hit:w[4],l:[]});const g=turns.at(-1);if(w[2]==='basic')g.n++;else if(w[2]!=='enter'&&w[2]!=='leave'){g.l.push({w,n:g.n});g.n=0}}
+ const ba=n=>n?`<li class="bk">${n} basic attack${n>1?'s':''}</li>`:'';
+ return turns.map((g,i)=>`<li class="in"><b>${at(g.t)}</b>${i?'Switch to':'Start with'} ${E(DB[g.s][0])}</li>${g.l.map(({w,n})=>`${ba(n)}<li><b>${at(w[0])}</b>${skl(w[3],SK[w[3]][0])}${w[2]==='inspire'?'<span class="tag">Inspire</span>':w[2]==='exert'?'<span class="tag">Exert</span>':''}</li>`).join('')}${ba(g.n)}`).join('')+`<li class="in"><b>${at(FIGHT)}</b>End</li>`};
+const fill=L=>{$('tmb').closest('.scroll').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}`).join('')}${r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td data-l="${$('tmh').textContent}">${$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><span class="note">${fmt(r.z.tot)} damage</span>`:`<b>${fmt(r.v)}</b>`}</td><td data-l="Timeline"><details${i?'':' open'}><summary>${r.segs.map(g=>E(DB[g.q.s][0])).join(', ')}</summary><ol>${moveList(r.line)}</ol></details></td><td data-l="Flicker Skill">${r.f?`${/^i|^s/.test(r.f)?'Inspire':'Exert'}, ${r.z.uses} ${r.z.uses===1?'use':'uses'}${r.f==='late'?'<br><span class="note">saved for the end</span>':''}`:'-'}</td></tr>`).join('')};
 const drawTeams=()=>{const v=i=>$(i).value,me=++run,live=()=>me===run&&!$('p4').hidden,inc=byName[v('ri').trim().toLowerCase()],out=new Set(outs());clearTimeout(wait);
  $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
  $('rc').textContent='Looking for teams…';$('tmb').closest('.scroll').style.opacity=.45;
@@ -889,7 +908,7 @@ const drawTeams=()=>{const v=i=>$(i).value,me=++run,live=()=>me===run&&!$('p4').
   // ready-made teams fit the normal settings: no weather, field or stars picked, and Glacirin left out unless it is asked for
   const T=READY.includes(o.b)&&!o.w&&!o.f&&!o.stars&&o.fk==='best'&&(out.has('glacirin')||inc==='glacirin')?await ahead(o.b):null;if(!live())return;
   let L=T&&await teams({...o,plans:{names:T.names,plans:o.sc?T.score:T.damage}},live),made=L?.length>=(inc&&out.size<2?1:20);if(!made)L=await teams(o,live,p=>{if(live()&&p<1)$('rc').textContent=`Looking for teams… ${Math.round(p*100)}%`});if(!L||!live())return;
-  $('tmb').closest('.scroll').style.opacity='';$('rc').textContent=v('ri').trim()&&!inc?`No Lumi is called "${v('ri').trim()}", so these are the best teams of all.`:L.length?`The best ${L.length} teams${inc?` with ${DB[inc][0]}`:''}.${made?` Found ahead of time with the game data of ${T.made}.`:''}`:inc?`${DB[inc][0]} cannot be ranked yet: its stats or a skill that works in a team are missing.`:'No team found.';
+  $('tmb').closest('.scroll').style.opacity='';$('rc').textContent=v('ri').trim()&&!inc?`No Lumi is called "${v('ri').trim()}", so these are the best teams of all.`:L.length?made?`Found ahead of time with the game data of ${T.made}.`:'':inc?`${DB[inc][0]} cannot be ranked yet: its stats or a skill that works in a team are missing.`:'No team found.';
   fill(L)},60)};
 // name boxes with a pick list. Nothing is searched until a Lumi is picked
 const picker=(id,done)=>{const box=$(id),list=$(id+'l');let opts=[],at=0,was='';
@@ -910,7 +929,7 @@ picker('ri',s=>{$('ri').value=s?DB[s][0]:'';if(s)$('rx').value=outs().filter(q=>
 picker('rxi',s=>{if(s){$('rx').value=[...new Set([...outs(),s])].join();if(byName[$('ri').value.toLowerCase()]===s)$('ri').value='';drawRank();save()}return ''});
 $('rxc').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b)return;$('rx').value=outs().filter(s=>s!==b.dataset.back).join();drawRank();save();$('rxi').focus()});
 const bonus=s=>{const b=BOSS[$('rb').value];return b?.b.includes(s)?` <span class="tag">Score +${wt(b,s)}%</span>`:''};
-const drawRank=()=>{const v=i=>$(i).value,by=v('rk'),q=v('rq').trim().toLowerCase(),any=v('rb')==='level',tm=v('rv')==='t';$('r1x').hidden=$('r2x').hidden=!any;$('rbo').disabled=$('rsc').disabled=any;$('tmh').textContent=!any&&v('rsc')?'Score':'Total Damage';$('rbn').hidden=any;$('rbn').textContent=any?'':`Lumis with a score tag raise your score on ${BN[v('rb')]}. ${tm&&v('rsc')?v('rb')==='lupilfer'?'Score is a tenth of the damage, and the bonuses of the team add up, also from the bench. What the boss heals lowers the score, which is left out here.':'Score is a tenth of the damage, and each bonus Lumi on the team adds 100% to it, also from the bench. That was checked in fights with two bonus Lumis, and the game shows +300% for three.'+(v('rb')==='screamhog'?'':' Each time the boss heals, 10,000 damage stops counting, which is left out here.'):'The damage shown here does not include that bonus.'}${{meteofly:' The Defense Levels Meteofly can gain are not counted.',screamhog:' Its Shout is counted: every skill hit takes 1 Attack Level from your Lumi. The damage Shout sends back and the levels its own skill lowers are not.',lupilfer:' Its Blizzard is always on, so the weather cannot change, and it is immune to Frostbite. It takes about a quarter of the normal damage, and 20 points come off every star bonus. That was read from 14 hits by five Lumis.'}[v('rb')]||''}`;$('rw').disabled=v('rb')==='lupilfer';for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;if(tm){$('rfkx').hidden=false;return drawTeams()}run++;clearTimeout(wait);const fl=by==='f'&&!!v('rfk');$('rfkx').hidden=by!=='f';$('rkf').hidden=!fl;
+const drawRank=()=>{const v=i=>$(i).value,by=v('rk'),q=v('rq').trim().toLowerCase(),any=v('rb')==='level',tm=v('rv')==='t';$('r1x').hidden=$('r2x').hidden=!any;$('rbo').disabled=$('rsc').disabled=any;$('tmh').textContent=!any&&v('rsc')?'Score':'Total Damage';$('rw').disabled=v('rb')==='lupilfer';for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;if(tm){$('rfkx').hidden=false;return drawTeams()}run++;clearTimeout(wait);const fl=by==='f'&&!!v('rfk');$('rfkx').hidden=by!=='f';$('rkf').hidden=!fl;
  const all=ranked({b:v('rb'),l:Math.max(1,n('rl')),t1:v('r1'),t2:v('r2'),w:v('rw'),f:v('rf'),stars:n('rs'),by,fk:v('rfk')}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
  const r=all.filter(r=>{const x=DB[r.s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!v('rbo')||!BOSS[v('rb')]||BOSS[v('rb')].b.includes(r.s))&&(!q||x[0].toLowerCase().includes(q))});
  $('rkl').textContent={f:'Total Damage',h:'Per SP',s:'Per SP'}[by];
