@@ -524,7 +524,7 @@
     "Berrihorn"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/berry-leap.png"
   },
   "berry-missile": {
    "name": "Berry Missile",
@@ -944,7 +944,7 @@
     "Calico Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/calico-headbutt.png"
   },
   "call-for-help": {
    "name": "Call for Help",
@@ -1272,7 +1272,7 @@
     "Pinehawk"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "lumi-gallery-data/images/skills/pinecone-cyclone.png"
   },
   "cleansing-wind": {
    "name": "Cleansing Wind",
@@ -1402,7 +1402,7 @@
     "Cow Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/cow-headbutt.png"
   },
   "crackling-shock": {
    "name": "Crackling Shock",
@@ -3043,7 +3043,7 @@
     "Giftrab"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/generous-gift.png"
   },
   "gift-delivery": {
    "name": "Gift Delivery",
@@ -3071,7 +3071,7 @@
     "Gingerbread Man"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/gingerbread-charge.png"
   },
   "glaive-spin": {
    "name": "Glaive Spin",
@@ -3641,7 +3641,7 @@
     "Gingerbread Mob"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/icing-command.png"
   },
   "icing-command-variant": {
    "name": "Icing Command - Variant",
@@ -3655,7 +3655,7 @@
     "Gingerbread Mob - Variant"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/icing-command-variant.png"
   },
   "icy-cross-claw": {
    "name": "Icy Cross Claw",
@@ -3836,7 +3836,7 @@
     "Koi Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/koi-tail-whip.png"
   },
   "komodeon-sweep": {
    "name": "Komodeon Sweep",
@@ -4675,7 +4675,7 @@
     "Orange Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/orange-roll.png"
   },
   "panda-crush": {
    "name": "Panda Crush",
@@ -4917,7 +4917,7 @@
     "Pink Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/pink-bite.png"
   },
   "pinkasaur-roar": {
    "name": "Pinkasaur Roar",
@@ -5911,7 +5911,7 @@
     "Black Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/shadow-bite.png"
   },
   "shadow-cleave": {
    "name": "Shadow Cleave",
@@ -5982,7 +5982,7 @@
     "Gray Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/sharkitty-bite.png"
   },
   "shell-tour": {
    "name": "Shell Tour",
@@ -6010,7 +6010,7 @@
     "Siamese Sharkitty"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/siamese-headbutt.png"
   },
   "sixfold-radiance": {
    "name": "Sixfold Radiance",
@@ -6066,7 +6066,7 @@
     "Reinhorn"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/sleigh-bell-echo.png"
   },
   "sleigh-bell-echo-variant": {
    "name": "Sleigh Bell Echo - Variant",
@@ -6080,7 +6080,7 @@
     "Reinhorn - Variant"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/sleigh-bell-echo-variant.png"
   },
   "snowball-fight": {
    "name": "Snowball Fight",
@@ -6152,7 +6152,7 @@
     "Snowbun"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "lumi-gallery-data/images/skills/hail.png"
   },
   "snuffle-water-gun": {
    "name": "Snuffle Water Gun",
@@ -6180,7 +6180,7 @@
     "Socklette"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/sock-swing.png"
   },
   "spark": {
    "name": "Spark",
@@ -6717,7 +6717,7 @@
     "Pinehorn"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/swaying-pine.png"
   },
   "sweet-dream": {
    "name": "Sweet Dream",
@@ -6793,7 +6793,7 @@
     "Gingerbread Men"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/sweet-smash.png"
   },
   "swift-cyclone": {
    "name": "Swift Cyclone",
@@ -8145,7 +8145,7 @@
     "Starcornis"
    ],
    "source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/star-charge.png"
   },
   "stellar-leap-variant": {
    "name": "Stellar Leap - Variant",
@@ -8159,7 +8159,7 @@
     "Stellacorn - Variant"
    ],
    "source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/stellar-leap-variant.png"
   },
   "water-cannon": {
    "name": "Water Cannon",
@@ -8173,7 +8173,7 @@
     "Clawrret"
    ],
    "source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/water-cannon.png"
   },
   "water-cannon-variant": {
    "name": "Water Cannon - Variant",
@@ -8187,7 +8187,7 @@
     "Clawrret - Variant"
    ],
    "source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/water-cannon-variant.png"
   },
   "nine-tailed-thunder": {
    "name": "Nine-Tailed Thunder",
@@ -8201,7 +8201,7 @@
     "Storm Ennefox"
    ],
    "source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/nine-tailed-thunder.png"
   },
   "sacred-fire": {
    "name": "Sacred Fire",
@@ -8215,7 +8215,7 @@
     "Zhu Que"
    ],
    "source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
-   "icon": null
+   "icon": "missing-art-2026-12-24/skill-icons/sacred-fire.png"
   }
  },
  "effect_texts": {

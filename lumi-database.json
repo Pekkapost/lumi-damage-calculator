@@ -1444,7 +1444,7 @@
    }
   },
   "berrihorn": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Berrihorn_140001.png",
+   "image": "missing-art-2026-12-24/lumis/berrihorn_140001.png",
    "name": "Berrihorn",
    "types": [
     "Grass",
@@ -1678,7 +1678,7 @@
    }
   },
   "black-sharkitty": {
-   "image": "lumi-pictures/Black-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/black-sharkitty_1002501.png",
    "name": "Black Sharkitty",
    "types": [
     "Dark"
@@ -3057,7 +3057,7 @@
    }
   },
   "calico-sharkitty": {
-   "image": "lumi-pictures/Calico-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/calico-sharkitty_1002901.png",
    "name": "Calico Sharkitty",
    "types": [
     "Light"
@@ -4837,7 +4837,7 @@
    }
   },
   "cow-sharkitty": {
-   "image": "lumi-pictures/Cow-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/cow-sharkitty_1002401.png",
    "name": "Cow Sharkitty",
    "types": [
     "Normal"
@@ -8980,7 +8980,7 @@
    }
   },
   "giftrab": {
-   "image": "lumi-pictures/Giftrab.jpg",
+   "image": "missing-art-2026-12-24/lumis/giftrab_126401.png",
    "name": "Giftrab",
    "types": [
     "Fairy"
@@ -9055,7 +9055,7 @@
    "evolution": null
   },
   "gingerbread-man": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Man_142101.png",
+   "image": "missing-art-2026-12-24/lumis/gingerbread-man_142101.png",
    "name": "Gingerbread Man",
    "types": [
     "Normal"
@@ -9137,7 +9137,7 @@
    }
   },
   "gingerbread-men": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Men_142201.png",
+   "image": "missing-art-2026-12-24/lumis/gingerbread-men_142201.png",
    "name": "Gingerbread Men",
    "types": [
     "Normal"
@@ -9220,7 +9220,7 @@
    }
   },
   "gingerbread-mob": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Mob_139701.png",
+   "image": "missing-art-2026-12-24/lumis/gingerbread-mob_139701.png",
    "name": "Gingerbread Mob",
    "types": [
     "Normal"
@@ -9301,7 +9301,7 @@
    }
   },
   "gingerbread-mob-variant": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Mob_Variant_139704.png",
+   "image": "missing-art-2026-12-24/lumis/gingerbread-mob-variant_139704.png",
    "name": "Gingerbread Mob - Variant",
    "types": [
     "Normal"
@@ -10237,7 +10237,7 @@
    }
   },
   "gray-sharkitty": {
-   "image": "lumi-pictures/Gray-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/gray-sharkitty_1002301.png",
    "name": "Gray Sharkitty",
    "types": [
     "Normal"
@@ -12389,7 +12389,7 @@
    }
   },
   "koi-sharkitty": {
-   "image": "lumi-pictures/Koi-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/koi-sharkitty_1002602.png",
    "name": "Koi Sharkitty",
    "types": [
     "Fairy"
@@ -16792,7 +16792,7 @@
    }
   },
   "orange-sharkitty": {
-   "image": "lumi-pictures/Orange-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/orange-sharkitty_1002801.png",
    "name": "Orange Sharkitty",
    "types": [
     "Brawler"
@@ -17867,7 +17867,7 @@
    }
   },
   "pinehawk": {
-   "image": "lumi-pictures/Pinehawk.jpg",
+   "image": "missing-art-2026-12-24/lumis/pinehawk_139901.png",
    "name": "Pinehawk",
    "types": [
     "Flying"
@@ -17942,7 +17942,7 @@
    "evolution": null
   },
   "pinehorn": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Pinehorn_140101.png",
+   "image": "missing-art-2026-12-24/lumis/pinehorn_140101.png",
    "name": "Pinehorn",
    "types": [
     "Grass",
@@ -18104,7 +18104,7 @@
    }
   },
   "pink-sharkitty": {
-   "image": "lumi-pictures/Pink-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/pink-sharkitty_1003001.png",
    "name": "Pink Sharkitty",
    "types": [
     "Fairy"
@@ -19944,7 +19944,7 @@
    }
   },
   "reinhorn": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Reinhorn_140201.png",
+   "image": "missing-art-2026-12-24/lumis/reinhorn_140201.png",
    "name": "Reinhorn",
    "types": [
     "Grass",
@@ -20026,7 +20026,7 @@
    }
   },
   "reinhorn-variant": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Reinhorn_Variant_140204.png",
+   "image": "missing-art-2026-12-24/lumis/reinhorn-variant_140204.png",
    "name": "Reinhorn - Variant",
    "types": [
     "Grass",
@@ -22449,7 +22449,7 @@
    }
   },
   "siamese-sharkitty": {
-   "image": "lumi-pictures/Siamese-Sharkitty.jpg",
+   "image": "missing-art-2026-12-24/lumis/siamese-sharkitty_1002701.png",
    "name": "Siamese Sharkitty",
    "types": [
     "Ice"
@@ -22899,7 +22899,7 @@
    }
   },
   "snowbun": {
-   "image": "lumi-pictures/Snowbun.jpg",
+   "image": "missing-art-2026-12-24/lumis/snowbun_123001.png",
    "name": "Snowbun",
    "types": [
     "Ice"
@@ -22974,7 +22974,7 @@
    "evolution": null
   },
   "socklette": {
-   "image": "lumi-pictures/Socklette_139601.png",
+   "image": "missing-art-2026-12-24/lumis/socklette_139601.png",
    "name": "Socklette",
    "types": [
     "Fairy"
