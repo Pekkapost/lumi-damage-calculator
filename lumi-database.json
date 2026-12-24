@@ -416,12 +416,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 51,
-     "def": 68,
-     "hp": 63,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "31"
@@ -503,12 +497,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 51,
-     "def": 68,
-     "hp": 63,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "12"
@@ -587,7 +575,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "111"
@@ -665,7 +652,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -739,12 +725,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 49,
-     "def": 49,
-     "hp": 49,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "12"
@@ -823,7 +803,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "56"
@@ -901,12 +880,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 73,
-     "hp": 63,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "38"
@@ -984,12 +957,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 76,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "4"
@@ -1070,12 +1037,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "52"
@@ -1156,12 +1117,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 64,
-     "hp": 53,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "15"
@@ -1243,12 +1198,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 84,
-     "def": 52,
-     "hp": 52,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "26"
@@ -1328,12 +1277,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 84,
-     "def": 52,
-     "hp": 52,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "15"
@@ -1412,12 +1355,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 63,
-     "hp": 56,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "25"
@@ -1497,12 +1434,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 63,
-     "hp": 56,
-     "work": 31
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "10"
@@ -1585,7 +1516,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -1662,12 +1592,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 21,
-     "def": 56,
-     "hp": 58,
-     "work": 73
-    },
     "gallery": {
      "section": "Main",
      "number": "28"
@@ -1745,7 +1669,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab; base stats from the user's screenshot of an un-upgraded copy",
     "stats_from_upgraded_copy": false,
@@ -1821,7 +1744,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -1892,12 +1814,6 @@
    ],
    "extra": {
     "work": 83,
-    "lowest_base_stats": {
-     "atk": 52,
-     "def": 53,
-     "hp": 52,
-     "work": 51
-    },
     "gallery": {
      "section": "Main",
      "number": "19"
@@ -1974,12 +1890,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 54,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "3"
@@ -2058,12 +1968,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 54,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "14"
@@ -2143,12 +2047,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 74,
-     "def": 50,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "2"
@@ -2230,7 +2128,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab; base stats from the user's screenshot of an un-upgraded copy",
     "stats_from_upgraded_copy": false,
@@ -2306,12 +2203,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 54,
-     "hp": 54,
-     "work": 28
-    },
     "gallery": {
      "section": "S2",
      "number": "42"
@@ -2390,12 +2281,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 56,
-     "hp": 53,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "35"
@@ -2473,12 +2358,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 56,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "3"
@@ -2557,12 +2436,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 60,
-     "hp": 56,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "27"
@@ -2643,12 +2516,6 @@
    ],
    "extra": {
     "work": 123,
-    "lowest_base_stats": {
-     "atk": 41,
-     "def": 51,
-     "hp": 41,
-     "work": 67
-    },
     "gallery": {
      "section": "Main",
      "number": "72"
@@ -2726,12 +2593,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 48,
-     "hp": 62,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "16"
@@ -2811,12 +2672,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 66,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare Events (Holo)",
      "number": "3"
@@ -2896,12 +2751,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 43,
-     "def": 68,
-     "hp": 64,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "62"
@@ -2980,12 +2829,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 36,
-     "def": 42,
-     "hp": 56,
-     "work": 70
-    },
     "gallery": {
      "section": "S2",
      "number": "24"
@@ -3065,12 +2908,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "21"
@@ -3148,7 +2985,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab; base stats from the user's screenshot of an un-upgraded copy",
     "stats_from_upgraded_copy": false,
@@ -3222,12 +3058,6 @@
    ],
    "extra": {
     "work": 123,
-    "lowest_base_stats": {
-     "atk": 26,
-     "def": 61,
-     "hp": 46,
-     "work": 67
-    },
     "gallery": {
      "section": "Main",
      "number": "41"
@@ -3305,7 +3135,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -3376,12 +3205,6 @@
    ],
    "extra": {
     "work": 120,
-    "lowest_base_stats": {
-     "atk": 16,
-     "def": 60,
-     "hp": 56,
-     "work": 64
-    },
     "gallery": {
      "section": "Main",
      "number": "26"
@@ -3460,7 +3283,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -3535,12 +3357,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 63,
-     "hp": 54,
-     "work": 33
-    },
     "gallery": {
      "section": "S1",
      "number": "53"
@@ -3617,12 +3433,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 58,
-     "hp": 54,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "51"
@@ -3703,12 +3513,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 63,
-     "hp": 54,
-     "work": 31
-    },
     "gallery": {
      "section": "S1",
      "number": "52"
@@ -3790,12 +3594,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 56,
-     "hp": 64,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "6"
@@ -3877,12 +3675,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 58,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "S2",
      "number": "7"
@@ -3964,12 +3756,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 58,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "7"
@@ -4051,12 +3837,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 58,
-     "hp": 78,
-     "work": 34
-    },
     "gallery": {
      "section": "S2",
      "number": "8"
@@ -4133,12 +3913,6 @@
    ],
    "extra": {
     "work": 120,
-    "lowest_base_stats": {
-     "atk": 40,
-     "def": 46,
-     "hp": 46,
-     "work": 64
-    },
     "gallery": {
      "section": "Main",
      "number": "40"
@@ -4216,12 +3990,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 62,
-     "hp": 43,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "44"
@@ -4299,12 +4067,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 53,
-     "hp": 54,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "53"
@@ -4383,12 +4145,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 26,
-     "def": 46,
-     "hp": 64,
-     "work": 76
-    },
     "gallery": {
      "section": "Main",
      "number": "65"
@@ -4433,7 +4189,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "38"
@@ -4474,7 +4229,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -4550,12 +4304,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 74,
-     "hp": 58,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "37"
@@ -4634,12 +4382,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 74,
-     "hp": 53,
-     "work": 29
-    },
     "gallery": {
      "section": "S2",
      "number": "36"
@@ -4719,12 +4461,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 68,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "32"
@@ -4802,12 +4538,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 64,
-     "hp": 48,
-     "work": 31
-    },
     "gallery": {
      "section": "S1",
      "number": "29"
@@ -4887,12 +4617,6 @@
    ],
    "extra": {
     "work": 120,
-    "lowest_base_stats": {
-     "atk": 18,
-     "def": 56,
-     "hp": 58,
-     "work": 64
-    },
     "gallery": {
      "section": "Main",
      "number": "27"
@@ -4971,12 +4695,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 45,
-     "def": 45,
-     "hp": 45,
-     "work": 73
-    },
     "gallery": {
      "section": "S1",
      "number": "17"
@@ -5056,12 +4774,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 58,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "21"
@@ -5142,7 +4854,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -5213,12 +4924,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 36,
-     "def": 52,
-     "hp": 46,
-     "work": 70
-    },
     "gallery": {
      "section": "Main",
      "number": "45"
@@ -5297,12 +5002,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 66,
-     "hp": 66,
-     "work": 34
-    },
     "gallery": {
      "section": "Rare S2 (Royal)",
      "number": "1"
@@ -5382,12 +5081,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 49,
-     "def": 49,
-     "hp": 49,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "15"
@@ -5466,12 +5159,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 74,
-     "def": 64,
-     "hp": 54,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "41"
@@ -5548,12 +5235,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 60,
-     "hp": 50,
-     "work": 28
-    },
     "gallery": {
      "section": "S1",
      "number": "39"
@@ -5634,12 +5315,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "23"
@@ -5716,12 +5391,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 62,
-     "hp": 52,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "40"
@@ -5802,12 +5471,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 58,
-     "hp": 54,
-     "work": 28
-    },
     "gallery": {
      "section": "Rare Events (Other)",
      "number": "4"
@@ -5888,7 +5551,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S1 (Holo)",
      "number": "2"
@@ -5968,12 +5630,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 16,
-     "def": 63,
-     "hp": 56,
-     "work": 73
-    },
     "gallery": {
      "section": "S1",
      "number": "20"
@@ -6053,12 +5709,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 72,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "13"
@@ -6139,12 +5789,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 54,
-     "hp": 64,
-     "work": 28
-    },
     "gallery": {
      "section": "S1",
      "number": "45"
@@ -6225,12 +5869,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 42,
-     "hp": 44,
-     "work": 76
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "2"
@@ -6308,12 +5946,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 52,
-     "def": 63,
-     "hp": 63,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "5"
@@ -6393,12 +6025,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 68,
-     "hp": 72,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "89"
@@ -6477,7 +6103,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -6551,12 +6176,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 12,
-     "def": 16,
-     "hp": 106,
-     "work": 70
-    },
     "gallery": {
      "section": "S1",
      "number": "10"
@@ -6637,7 +6256,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "43"
@@ -6682,7 +6300,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "12"
@@ -6759,12 +6376,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 66,
-     "hp": 66,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "37"
@@ -6841,12 +6452,6 @@
    ],
    "extra": {
     "work": 120,
-    "lowest_base_stats": {
-     "atk": 60,
-     "def": 26,
-     "hp": 46,
-     "work": 64
-    },
     "gallery": {
      "section": "Main",
      "number": "43"
@@ -6924,12 +6529,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 49,
-     "def": 49,
-     "hp": 49,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "13"
@@ -7009,12 +6608,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 76,
-     "def": 56,
-     "hp": 63,
-     "work": 33
-    },
     "gallery": {
      "section": "Rare Events (Holo)",
      "number": "5"
@@ -7095,12 +6688,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 66,
-     "hp": 68,
-     "work": 34
-    },
     "gallery": {
      "section": "S2",
      "number": "47"
@@ -7177,7 +6764,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "107"
@@ -7253,12 +6839,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "20"
@@ -7335,12 +6915,6 @@
    ],
    "extra": {
     "work": 123,
-    "lowest_base_stats": {
-     "atk": 61,
-     "def": 31,
-     "hp": 41,
-     "work": 67
-    },
     "gallery": {
      "section": "Main",
      "number": "47"
@@ -7419,12 +6993,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 68,
-     "hp": 64,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "87"
@@ -7503,12 +7071,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 56,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "6"
@@ -7585,12 +7147,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 70,
-     "def": 52,
-     "hp": 50,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "4"
@@ -7669,12 +7225,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 74,
-     "def": 54,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "5"
@@ -7754,12 +7304,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 64,
-     "hp": 78,
-     "work": 33
-    },
     "gallery": {
      "section": "S1",
      "number": "50"
@@ -7837,7 +7381,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "21"
@@ -7916,7 +7459,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "55"
@@ -7993,12 +7535,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 64,
-     "hp": 63,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "48"
@@ -8079,12 +7615,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 64,
-     "hp": 68,
-     "work": 31
-    },
     "gallery": {
      "section": "S1",
      "number": "49"
@@ -8166,12 +7696,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 64,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "101"
@@ -8251,7 +7775,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare Main (Variant)",
      "number": "2"
@@ -8330,12 +7853,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 58,
-     "hp": 54,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "99"
@@ -8414,12 +7931,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 64,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "100"
@@ -8498,12 +8009,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 63,
-     "hp": 63,
-     "work": 32
-    },
     "gallery": {
      "section": "S2",
      "number": "22"
@@ -8584,12 +8089,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 64,
-     "hp": 58,
-     "work": 28
-    },
     "gallery": {
      "section": "S1",
      "number": "21"
@@ -8670,12 +8169,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 74,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "22"
@@ -8754,12 +8247,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 74,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "16"
@@ -8839,7 +8326,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -8913,12 +8399,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 64,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "13"
@@ -8995,12 +8475,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 64,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "8"
@@ -9079,12 +8553,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 39,
-     "def": 46,
-     "hp": 46,
-     "work": 73
-    },
     "gallery": {
      "section": "S2",
      "number": "1"
@@ -9165,12 +8633,6 @@
    ],
    "extra": {
     "work": 138,
-    "lowest_base_stats": {
-     "atk": 42,
-     "def": 46,
-     "hp": 46,
-     "work": 82
-    },
     "gallery": {
      "section": "S2",
      "number": "2"
@@ -9249,12 +8711,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 52,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "8"
@@ -9334,12 +8790,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 53
-    },
     "gallery": {
      "section": "S2",
      "number": "53"
@@ -9419,12 +8869,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 21,
-     "def": 52,
-     "hp": 61,
-     "work": 70
-    },
     "gallery": {
      "section": "Main",
      "number": "69"
@@ -9522,7 +8966,6 @@
    },
    "extra": {
     "work": 66,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "official Lumi Master Instagram, Lumi Dex post of 2026-12-22",
     "rarity_source": "official Lumi Master Instagram",
@@ -9592,7 +9035,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -9664,7 +9106,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -9742,7 +9183,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -9820,7 +9260,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -9898,7 +9337,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -9978,12 +9416,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 80,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "S2",
      "number": "5"
@@ -10063,7 +9495,6 @@
    ],
    "extra": {
     "work": 70,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S2 (Aura)",
      "number": "2"
@@ -10143,12 +9574,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 72,
-     "def": 63,
-     "hp": 63,
-     "work": 34
-    },
     "gallery": {
      "section": "S2",
      "number": "23"
@@ -10226,7 +9651,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "1"
@@ -10305,12 +9729,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "1"
@@ -10390,12 +9808,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "7"
@@ -10477,12 +9889,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 84,
-     "hp": 48,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "29"
@@ -10564,12 +9970,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 74,
-     "hp": 48,
-     "work": 29
-    },
     "gallery": {
      "section": "S2",
      "number": "28"
@@ -10651,7 +10051,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -10726,12 +10125,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 64,
-     "hp": 53,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "85"
@@ -10809,12 +10202,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 49,
-     "def": 49,
-     "hp": 49,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "10"
@@ -10893,7 +10280,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -10964,12 +10350,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 58,
-     "hp": 52,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "79"
@@ -11048,12 +10428,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 60,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "80"
@@ -11132,12 +10506,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 60,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "6"
@@ -11219,12 +10587,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 74,
-     "def": 52,
-     "hp": 52,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "25"
@@ -11305,12 +10667,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 65,
-     "def": 65,
-     "hp": 65,
-     "work": 33
-    },
     "gallery": {
      "section": "Rare Events (Royal)",
      "number": "1"
@@ -11390,12 +10746,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 66,
-     "hp": 62,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "33"
@@ -11475,7 +10825,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "46"
@@ -11553,12 +10902,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 42,
-     "hp": 44,
-     "work": 76
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "4"
@@ -11637,12 +10980,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 63,
-     "hp": 53,
-     "work": 28
-    },
     "gallery": {
      "section": "S1",
      "number": "36"
@@ -11723,12 +11060,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 31,
-     "def": 48,
-     "hp": 56,
-     "work": 73
-    },
     "gallery": {
      "section": "S2",
      "number": "39"
@@ -11808,7 +11139,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -11883,12 +11213,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 34,
-     "def": 46,
-     "hp": 56,
-     "work": 76
-    },
     "gallery": {
      "section": "Main",
      "number": "92"
@@ -11966,12 +11290,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 14,
-     "def": 76,
-     "hp": 50,
-     "work": 76
-    },
     "gallery": {
      "section": "Main",
      "number": "83"
@@ -12049,12 +11367,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 64,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "10"
@@ -12133,7 +11445,6 @@
    ],
    "extra": {
     "work": 70,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S2 (Aura)",
      "number": "1"
@@ -12212,12 +11523,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 64,
-     "hp": 68,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "49"
@@ -12294,12 +11599,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 74,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "23"
@@ -12376,12 +11675,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 64,
-     "hp": 63,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "48"
@@ -12461,12 +11754,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 53,
-     "hp": 63,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "11"
@@ -12546,12 +11833,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 34,
-     "def": 56,
-     "hp": 46,
-     "work": 76
-    },
     "gallery": {
      "section": "S1",
      "number": "9"
@@ -12631,12 +11912,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 34,
-     "def": 56,
-     "hp": 46,
-     "work": 76
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "17"
@@ -12715,12 +11990,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 46,
-     "def": 60,
-     "hp": 66,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "7"
@@ -12799,12 +12068,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 62,
-     "hp": 70,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "8"
@@ -12884,12 +12147,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 64,
-     "hp": 74,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "9"
@@ -12966,7 +12223,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "109"
@@ -13042,12 +12298,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 20,
-     "def": 64,
-     "hp": 51,
-     "work": 73
-    },
     "gallery": {
      "section": "S2",
      "number": "32"
@@ -13126,7 +12376,6 @@
    ],
    "extra": {
     "work": 135,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -13202,7 +12451,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -13274,7 +12522,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S2 (Royal)",
      "number": "2"
@@ -13353,12 +12600,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "51"
@@ -13438,12 +12679,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 26,
-     "def": 57,
-     "hp": 51,
-     "work": 70
-    },
     "gallery": {
      "section": "Main",
      "number": "90"
@@ -13521,12 +12756,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 76,
-     "def": 54,
-     "hp": 48,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "19"
@@ -13606,12 +12835,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 36,
-     "def": 48,
-     "hp": 51,
-     "work": 73
-    },
     "gallery": {
      "section": "S1",
      "number": "6"
@@ -13691,7 +12914,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "106"
@@ -13769,7 +12991,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "types and image from the game; everything else from the user's screenshots of the game",
     "picture_note": "full body, rendered from the game's 3D model with an outline added; not the game's flat art",
@@ -13846,12 +13067,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 58,
-     "hp": 56,
-     "work": 28
-    },
     "gallery": {
      "section": "S1",
      "number": "33"
@@ -13933,12 +13148,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 63,
-     "hp": 56,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "34"
@@ -14023,12 +13232,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 56,
-     "hp": 54,
-     "work": 28
-    },
     "gallery": {
      "section": "Rare Events (Other)",
      "number": "1"
@@ -14110,7 +13313,6 @@
    ],
    "extra": {
     "work": 69,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare Main (Aura)",
      "number": "1"
@@ -14189,12 +13391,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 44,
-     "def": 50,
-     "hp": 42,
-     "work": 76
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "1"
@@ -14273,7 +13469,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab; base stats from the user's screenshot of an un-upgraded copy",
     "stats_from_upgraded_copy": false,
@@ -14350,12 +13545,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 64,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "39"
@@ -14432,7 +13621,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main",
      "number": "24"
@@ -14508,12 +13696,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 29,
-     "def": 53,
-     "hp": 53,
-     "work": 73
-    },
     "gallery": {
      "section": "Main",
      "number": "60"
@@ -14591,12 +13773,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 44,
-     "def": 64,
-     "hp": 64,
-     "work": 28
-    },
     "gallery": {
      "section": "S1",
      "number": "42"
@@ -14677,12 +13853,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 31,
-     "def": 53,
-     "hp": 51,
-     "work": 73
-    },
     "gallery": {
      "section": "Main",
      "number": "56"
@@ -14760,12 +13930,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 31,
-     "def": 53,
-     "hp": 51,
-     "work": 73
-    },
     "gallery": {
      "section": "Rare Main (Variant)",
      "number": "3"
@@ -14845,12 +14009,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 53,
-     "hp": 64,
-     "work": 33
-    },
     "gallery": {
      "section": "Rare S2 (Holo)",
      "number": "2"
@@ -14930,12 +14088,6 @@
    ],
    "extra": {
     "work": 82,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 50,
-     "hp": 50,
-     "work": 50
-    },
     "gallery": {
      "section": "Main",
      "number": "16"
@@ -15014,12 +14166,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 74,
-     "def": 62,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "96"
@@ -15096,12 +14242,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 74,
-     "def": 62,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "1"
@@ -15180,12 +14320,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 56,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "95"
@@ -15265,12 +14399,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 62,
-     "hp": 48,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "19"
@@ -15352,12 +14480,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 66,
-     "hp": 53,
-     "work": 32
-    },
     "gallery": {
      "section": "S2",
      "number": "20"
@@ -15437,12 +14559,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 66,
-     "hp": 53,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "4"
@@ -15525,12 +14641,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 72,
-     "def": 62,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare Events (Holo)",
      "number": "1"
@@ -15611,7 +14721,6 @@
    ],
    "extra": {
     "work": 82,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "types and image from the game; everything else from the user's screenshots of the game",
     "rarity_source": "its card",
@@ -15687,12 +14796,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 68,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "97"
@@ -15772,12 +14875,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 76,
-     "def": 64,
-     "hp": 58,
-     "work": 34
-    },
     "gallery": {
      "section": "Main",
      "number": "102"
@@ -15855,12 +14952,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 76,
-     "def": 64,
-     "hp": 58,
-     "work": 34
-    },
     "gallery": {
      "section": "Rare Main (Variant)",
      "number": "1"
@@ -15941,7 +15032,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab; base stats from the user's screenshot of an un-upgraded copy",
     "stats_from_upgraded_copy": false,
@@ -16016,12 +15106,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 68,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "9"
@@ -16099,12 +15183,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 61,
-     "def": 18,
-     "hp": 56,
-     "work": 73
-    },
     "gallery": {
      "section": "Main",
      "number": "78"
@@ -16183,12 +15261,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 58,
-     "hp": 74,
-     "work": 32
-    },
     "gallery": {
      "section": "S2",
      "number": "10"
@@ -16268,12 +15340,6 @@
    ],
    "extra": {
     "work": 123,
-    "lowest_base_stats": {
-     "atk": 46,
-     "def": 41,
-     "hp": 46,
-     "work": 67
-    },
     "gallery": {
      "section": "Main",
      "number": "71"
@@ -16352,7 +15418,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -16426,12 +15491,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 62,
-     "hp": 48,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "93"
@@ -16510,12 +15569,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 74,
-     "hp": 58,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "84"
@@ -16594,12 +15647,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 54,
-     "hp": 58,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "86"
@@ -16677,12 +15724,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 46,
-     "def": 42,
-     "hp": 46,
-     "work": 70
-    },
     "gallery": {
      "section": "Main",
      "number": "42"
@@ -16760,12 +15801,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 58,
-     "hp": 52,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "66"
@@ -16844,12 +15879,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 70,
-     "def": 62,
-     "hp": 60,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "68"
@@ -16926,12 +15955,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 60,
-     "hp": 56,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "67"
@@ -17010,12 +16033,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "18"
@@ -17092,7 +16109,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "40"
@@ -17171,7 +16187,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -17245,12 +16260,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 83,
-     "def": 56,
-     "hp": 53,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare Events (Variant)",
      "number": "1"
@@ -17331,12 +16340,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 64,
-     "hp": 48,
-     "work": 29
-    },
     "gallery": {
      "section": "S2",
      "number": "14"
@@ -17417,12 +16420,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 68,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Holo)",
      "number": "1"
@@ -17502,12 +16499,6 @@
    ],
    "extra": {
     "work": 84,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 50,
-     "hp": 48,
-     "work": 52
-    },
     "gallery": {
      "section": "Main",
      "number": "17"
@@ -17586,12 +16577,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 72,
-     "def": 70,
-     "hp": 60,
-     "work": 34
-    },
     "gallery": {
      "section": "Rare S2 (Holo)",
      "number": "1"
@@ -17671,12 +16656,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 54,
-     "hp": 66,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "46"
@@ -17757,12 +16736,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "50"
@@ -17846,12 +16819,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 62,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare Events (Other)",
      "number": "3"
@@ -17930,7 +16897,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -18001,12 +16967,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 65,
-     "def": 55,
-     "hp": 55,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "57"
@@ -18086,12 +17046,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 55,
-     "def": 55,
-     "hp": 65,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "58"
@@ -18172,12 +17126,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 65,
-     "def": 65,
-     "hp": 65,
-     "work": 33
-    },
     "gallery": {
      "section": "S1 (Rainbow/Starcolor only)",
      "number": "62"
@@ -18257,12 +17205,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 55,
-     "def": 65,
-     "hp": 55,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "61"
@@ -18342,12 +17284,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 65,
-     "def": 55,
-     "hp": 55,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "59"
@@ -18427,12 +17363,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 55,
-     "def": 65,
-     "hp": 55,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "60"
@@ -18512,12 +17442,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 56,
-     "hp": 68,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "59"
@@ -18596,7 +17520,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab; base stats from the user's screenshot of an un-upgraded copy",
     "stats_from_upgraded_copy": false,
@@ -18671,7 +17594,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -18745,7 +17667,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "110"
@@ -18822,12 +17743,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 68,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "6"
@@ -18906,12 +17821,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 66,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "14"
@@ -18990,12 +17899,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 66,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "19"
@@ -19074,7 +17977,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -19147,7 +18049,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -19224,12 +18125,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 31,
-     "def": 52,
-     "hp": 51,
-     "work": 70
-    },
     "gallery": {
      "section": "S1",
      "number": "4"
@@ -19309,7 +18204,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -19381,7 +18275,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -19457,12 +18350,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 64,
-     "hp": 56,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "12"
@@ -19543,12 +18430,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 68,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare Events (Holo)",
      "number": "4"
@@ -19628,12 +18509,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 58,
-     "hp": 54,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "54"
@@ -19711,12 +18586,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 84,
-     "hp": 48,
-     "work": 33
-    },
     "gallery": {
      "section": "S2",
      "number": "30"
@@ -19794,12 +18663,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 84,
-     "hp": 48,
-     "work": 33
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "6"
@@ -19878,12 +18741,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 62,
-     "hp": 62,
-     "work": 30
-    },
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "112"
@@ -19961,12 +18818,6 @@
    ],
    "extra": {
     "work": 69,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 73,
-     "hp": 64,
-     "work": 37
-    },
     "gallery": {
      "section": "Rare S1 (Aura)",
      "number": "1"
@@ -20047,7 +18898,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -20120,12 +18970,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 72,
-     "def": 60,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "28"
@@ -20204,12 +19048,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 72,
-     "def": 60,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "11"
@@ -20288,12 +19126,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "49"
@@ -20373,12 +19205,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 49,
-     "def": 49,
-     "hp": 49,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "11"
@@ -20457,7 +19283,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "57"
@@ -20535,7 +19360,6 @@
    ],
    "extra": {
     "work": 69,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S1 (Aura)",
      "number": "3"
@@ -20614,12 +19438,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 52,
-     "def": 74,
-     "hp": 66,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "44"
@@ -20696,12 +19514,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 52,
-     "def": 74,
-     "hp": 66,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "9"
@@ -20782,12 +19594,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 68,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "34"
@@ -20864,7 +19670,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "108"
@@ -20940,12 +19745,6 @@
    ],
    "extra": {
     "work": 123,
-    "lowest_base_stats": {
-     "atk": 26,
-     "def": 61,
-     "hp": 46,
-     "work": 67
-    },
     "gallery": {
      "section": "S2",
      "number": "31"
@@ -21023,12 +19822,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 64,
-     "hp": 48,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "3"
@@ -21108,12 +19901,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 64,
-     "hp": 48,
-     "work": 31
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "2"
@@ -21192,7 +19979,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main",
      "number": "81"
@@ -21270,7 +20056,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -21349,7 +20134,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -21428,12 +20212,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 66,
-     "hp": 53,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "94"
@@ -21510,12 +20288,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 63,
-     "hp": 64,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "58"
@@ -21592,12 +20364,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 63,
-     "hp": 64,
-     "work": 31
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "20"
@@ -21678,12 +20444,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 62,
-     "def": 73,
-     "hp": 50,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "52"
@@ -21760,12 +20520,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 11,
-     "def": 64,
-     "hp": 61,
-     "work": 76
-    },
     "gallery": {
      "section": "Main",
      "number": "88"
@@ -21843,12 +20597,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 73,
-     "hp": 48,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "51"
@@ -21927,12 +20675,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "22"
@@ -22009,12 +20751,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "48"
@@ -22094,12 +20830,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 42,
-     "hp": 44,
-     "work": 76
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "5"
@@ -22177,12 +20907,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 64,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "26"
@@ -22262,12 +20986,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 73,
-     "hp": 64,
-     "work": 31
-    },
     "gallery": {
      "section": "Main",
      "number": "63"
@@ -22344,12 +21062,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 48,
-     "hp": 54,
-     "work": 29
-    },
     "gallery": {
      "section": "S2",
      "number": "11"
@@ -22430,12 +21142,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 83,
-     "def": 54,
-     "hp": 58,
-     "work": 33
-    },
     "gallery": {
      "section": "S2",
      "number": "13"
@@ -22512,12 +21218,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 72,
-     "hp": 53,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "75"
@@ -22595,12 +21295,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 72,
-     "hp": 53,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "3"
@@ -22680,12 +21374,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 64,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "7"
@@ -22763,12 +21451,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 63,
-     "hp": 56,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "74"
@@ -22846,12 +21528,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 63,
-     "hp": 56,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "2"
@@ -22931,12 +21607,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 51,
-     "def": 63,
-     "hp": 58,
-     "work": 28
-    },
     "gallery": {
      "section": "S1",
      "number": "30"
@@ -22984,7 +21654,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "44"
@@ -23061,12 +21730,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 68,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "37"
@@ -23147,12 +21810,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 72,
-     "def": 54,
-     "hp": 66,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "47"
@@ -23229,12 +21886,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 72,
-     "def": 54,
-     "hp": 66,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "10"
@@ -23316,7 +21967,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "105"
@@ -23372,12 +22022,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 56,
-     "hp": 56,
-     "work": 28
-    },
     "gallery": {
      "section": "Main (Rainbow/Starcolor only)",
      "number": "104"
@@ -23463,12 +22107,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 52,
-     "def": 64,
-     "hp": 66,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "43"
@@ -23549,12 +22187,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 62,
-     "hp": 46,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "38"
@@ -23634,12 +22266,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 78,
-     "hp": 63,
-     "work": 33
-    },
     "gallery": {
      "section": "S1",
      "number": "56"
@@ -23717,12 +22343,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 81,
-     "hp": 58,
-     "work": 33
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "5"
@@ -23802,12 +22422,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 63,
-     "hp": 58,
-     "work": 29
-    },
     "gallery": {
      "section": "S1",
      "number": "54"
@@ -23888,12 +22502,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 54,
-     "def": 68,
-     "hp": 63,
-     "work": 31
-    },
     "gallery": {
      "section": "S1",
      "number": "55"
@@ -23974,7 +22582,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -24046,7 +22653,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -24121,7 +22727,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -24197,12 +22802,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 76,
-     "def": 68,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Holo)",
      "number": "3"
@@ -24283,7 +22882,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -24359,7 +22957,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -24433,7 +23030,6 @@
     }
    ],
    "extra": {
-    "lowest_base_stats": null,
     "gallery": null,
     "rarity_source": null,
     "picture_note": "card picture from the game screen; no cut-out picture yet",
@@ -24505,7 +23101,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "rarity_source": null,
@@ -24582,7 +23177,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare Main (Holo)",
      "number": "1"
@@ -24661,12 +23255,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 36,
-     "def": 53,
-     "hp": 46,
-     "work": 73
-    },
     "gallery": {
      "section": "Main",
      "number": "82"
@@ -24744,12 +23332,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 66,
-     "hp": 43,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "55"
@@ -24827,12 +23409,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 68,
-     "hp": 64,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "18"
@@ -24912,12 +23488,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 50,
-     "def": 68,
-     "hp": 64,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "9"
@@ -24999,12 +23569,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 64,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "S2",
      "number": "27"
@@ -25084,12 +23648,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 64,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "5"
@@ -25169,12 +23727,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 60,
-     "def": 58,
-     "hp": 60,
-     "work": 30
-    },
     "gallery": {
      "section": "S2",
      "number": "26"
@@ -25222,7 +23774,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "35"
@@ -25299,12 +23850,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 48,
-     "hp": 54,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "91"
@@ -25383,12 +23928,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 78,
-     "hp": 54,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "34"
@@ -25434,7 +23973,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "11"
@@ -25512,12 +24050,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 68,
-     "hp": 56,
-     "work": 32
-    },
     "gallery": {
      "section": "S1",
      "number": "35"
@@ -25594,12 +24126,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 53,
-     "hp": 54,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "12"
@@ -25680,12 +24206,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 53,
-     "hp": 54,
-     "work": 31
-    },
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "8"
@@ -25767,7 +24287,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -25841,12 +24360,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 8,
-     "def": 71,
-     "hp": 56,
-     "work": 73
-    },
     "gallery": {
      "section": "S1",
      "number": "15"
@@ -25891,7 +24404,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -25968,12 +24480,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 57,
-     "def": 57,
-     "hp": 21,
-     "work": 73
-    },
     "gallery": {
      "section": "S2",
      "number": "9"
@@ -26053,12 +24559,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 21,
-     "def": 64,
-     "hp": 51,
-     "work": 76
-    },
     "gallery": {
      "section": "Main",
      "number": "70"
@@ -26136,12 +24636,6 @@
    ],
    "extra": {
     "work": 123,
-    "lowest_base_stats": {
-     "atk": 41,
-     "def": 41,
-     "hp": 51,
-     "work": 67
-    },
     "gallery": {
      "section": "S1",
      "number": "24"
@@ -26221,12 +24715,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 42,
-     "def": 44,
-     "hp": 50,
-     "work": 76
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "3"
@@ -26305,7 +24793,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Main",
      "number": "31"
@@ -26382,12 +24869,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 66,
-     "hp": 58,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "29"
@@ -26467,12 +24948,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 66,
-     "hp": 63,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "30"
@@ -26551,12 +25026,6 @@
    ],
    "extra": {
     "work": 132,
-    "lowest_base_stats": {
-     "atk": 46,
-     "def": 44,
-     "hp": 46,
-     "work": 76
-    },
     "gallery": {
      "section": "Rare Events (Other)",
      "number": "7"
@@ -26636,12 +25105,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 64,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare Events (Holo)",
      "number": "2"
@@ -26722,12 +25185,6 @@
    ],
    "extra": {
     "work": 65,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 64,
-     "hp": 58,
-     "work": 33
-    },
     "gallery": {
      "section": "S2",
      "number": "16"
@@ -26769,7 +25226,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
@@ -26844,12 +25300,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 49,
-     "def": 63,
-     "hp": 63,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "36"
@@ -26929,12 +25379,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 73,
-     "hp": 54,
-     "work": 29
-    },
     "gallery": {
      "section": "S2",
      "number": "33"
@@ -27013,12 +25457,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 63,
-     "def": 26,
-     "hp": 46,
-     "work": 73
-    },
     "gallery": {
      "section": "Main",
      "number": "73"
@@ -27098,7 +25536,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab",
     "stats_from_upgraded_copy": false,
@@ -27176,12 +25613,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 54,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare Events (Other)",
      "number": "2"
@@ -27262,12 +25693,6 @@
    ],
    "extra": {
     "work": 81,
-    "lowest_base_stats": {
-     "atk": 49,
-     "def": 49,
-     "hp": 49,
-     "work": 49
-    },
     "gallery": {
      "section": "Main",
      "number": "14"
@@ -27347,12 +25772,6 @@
    ],
    "extra": {
     "work": 66,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 60,
-     "hp": 60,
-     "work": 34
-    },
     "gallery": {
      "section": "Rare Main (Holo)",
      "number": "2"
@@ -27433,7 +25852,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "the user's Lumi tab; base stats from the user's screenshot of an un-upgraded copy",
     "stats_from_upgraded_copy": false,
@@ -27507,12 +25925,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 52,
-     "def": 63,
-     "hp": 60,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "57"
@@ -27591,12 +26003,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 52,
-     "def": 68,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "18"
@@ -27676,12 +26082,6 @@
    ],
    "extra": {
     "work": 123,
-    "lowest_base_stats": {
-     "atk": 16,
-     "def": 76,
-     "hp": 41,
-     "work": 67
-    },
     "gallery": {
      "section": "Main",
      "number": "50"
@@ -27759,12 +26159,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 48,
-     "def": 64,
-     "hp": 60,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "32"
@@ -27843,7 +26237,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "S2",
      "number": "45"
@@ -27921,12 +26314,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 62,
-     "hp": 68,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare Events (Other)",
      "number": "6"
@@ -28005,12 +26392,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 58,
-     "def": 62,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare Events (Other)",
      "number": "5"
@@ -28091,12 +26472,6 @@
    ],
    "extra": {
     "work": 63,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 63,
-     "hp": 56,
-     "work": 31
-    },
     "gallery": {
      "section": "S2",
      "number": "41"
@@ -28140,7 +26515,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "13"
@@ -28219,12 +26593,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 41,
-     "def": 42,
-     "hp": 51,
-     "work": 70
-    },
     "gallery": {
      "section": "Main",
      "number": "61"
@@ -28302,12 +26670,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 53
-    },
     "gallery": {
      "section": "Main",
      "number": "25"
@@ -28384,12 +26746,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 66,
-     "def": 68,
-     "hp": 58,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "98"
@@ -28466,12 +26822,6 @@
    ],
    "extra": {
     "work": 129,
-    "lowest_base_stats": {
-     "atk": 36,
-     "def": 58,
-     "hp": 41,
-     "work": 73
-    },
     "gallery": {
      "section": "Main",
      "number": "64"
@@ -28549,12 +26899,6 @@
    ],
    "extra": {
     "work": 85,
-    "lowest_base_stats": {
-     "atk": 53,
-     "def": 53,
-     "hp": 53,
-     "work": 53
-    },
     "gallery": {
      "section": "S2",
      "number": "54"
@@ -28634,12 +26978,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 60,
-     "hp": 48,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "46"
@@ -28717,12 +27055,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 67,
-     "def": 48,
-     "hp": 63,
-     "work": 30
-    },
     "gallery": {
      "section": "S1",
      "number": "7"
@@ -28802,12 +27134,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 67,
-     "def": 48,
-     "hp": 63,
-     "work": 30
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "18"
@@ -28888,12 +27214,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 68,
-     "def": 56,
-     "hp": 64,
-     "work": 32
-    },
     "gallery": {
      "section": "LiPU FRiENDS",
      "number": "8"
@@ -28972,7 +27292,6 @@
    ],
    "extra": {
     "work": 69,
-    "lowest_base_stats": null,
     "gallery": {
      "section": "Rare S1 (Aura)",
      "number": "2"
@@ -29051,12 +27370,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 56,
-     "hp": 54,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "77"
@@ -29133,12 +27446,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 78,
-     "def": 56,
-     "hp": 54,
-     "work": 32
-    },
     "gallery": {
      "section": "Rare S1 (Variant)",
      "number": "4"
@@ -29218,12 +27525,6 @@
    ],
    "extra": {
     "work": 61,
-    "lowest_base_stats": {
-     "atk": 73,
-     "def": 50,
-     "hp": 52,
-     "work": 29
-    },
     "gallery": {
      "section": "Main",
      "number": "76"
@@ -29267,7 +27568,6 @@
    "learnable_skills": null,
    "extra": {
     "work": null,
-    "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "rarity_source": "game files: its ID has the animated card background that only Aura Lumis have",
@@ -29344,12 +27644,6 @@
    ],
    "extra": {
     "work": 126,
-    "lowest_base_stats": {
-     "atk": 36,
-     "def": 50,
-     "hp": 48,
-     "work": 70
-    },
     "gallery": {
      "section": "S2",
      "number": "17"
@@ -29429,12 +27723,6 @@
    ],
    "extra": {
     "work": 62,
-    "lowest_base_stats": {
-     "atk": 60,
-     "def": 64,
-     "hp": 58,
-     "work": 30
-    },
     "gallery": {
      "section": "Main",
      "number": "2"
@@ -29513,12 +27801,6 @@
    ],
    "extra": {
     "work": 60,
-    "lowest_base_stats": {
-     "atk": 56,
-     "def": 60,
-     "hp": 56,
-     "work": 28
-    },
     "gallery": {
      "section": "Main",
      "number": "1"
@@ -29598,12 +27880,6 @@
    ],
    "extra": {
     "work": 64,
-    "lowest_base_stats": {
-     "atk": 64,
-     "def": 68,
-     "hp": 60,
-     "work": 32
-    },
     "gallery": {
      "section": "Main",
      "number": "3"
