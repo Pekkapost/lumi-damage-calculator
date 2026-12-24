@@ -1956,7 +1956,8 @@
   "rules": "Steadfast: Max HP-based DMG taken by Boss is reduced by 75% on Starter and Hard, 99.995% on League. Wither: Boss HP recovery is reduced by 75% on Starter and Hard, 99.995% on League. Team of 3 Lumis, 60 seconds. League opens after Hard is cleared (cleared in the test, so it is open now).",
   "basic_attack": {
    "type": "Earth",
-   "power": null
+   "power": 12,
+   "power_source": "measured: ratio of basic attack to Ahhh! (65) hits under the same conditions; the game shows no number"
   },
   "skills": [
    {
@@ -2827,6 +2828,286 @@
      },
      "nature_marks": "HP up, Work down"
     }
+   },
+   {
+    "direction": "dealt",
+    "damage": 5915,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Electric",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Stormhog",
+     "rating": 84,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 81,
+      "def": 81,
+      "hp": 45
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 29575,
+    "crit": false,
+    "boss_level": 205,
+    "move": "Thundercloud Spike",
+    "move_type": "Electric",
+    "power": 60,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "applied 1 Paralyzed; Shout sent 1,478 back",
+    "lumi": {
+     "name": "Stormhog",
+     "rating": 84,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 81,
+      "def": 81,
+      "hp": 45
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 4929,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Electric",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Stormhog's Attack Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Stormhog",
+     "rating": 84,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 81,
+      "def": 81,
+      "hp": 45
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 8601,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Dragon",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 43003,
+    "crit": false,
+    "boss_level": 205,
+    "move": "Dragon Rage",
+    "move_type": "Dragon",
+    "power": 40,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Goma's Attack Level 1 lower",
+    "note": "Shout sent 4,300 back",
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 15744,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Stormhog",
+     "rating": 84,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 81,
+      "def": 81,
+      "hp": 45
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 8509,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 3815,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 4578,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Goma's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 4883,
+    "crit": false,
+    "boss_level": 205,
+    "move": "Dragon Roar",
+    "move_type": "Dragon",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Goma's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
    }
   ],
   "cabinet": {
@@ -2887,7 +3168,8 @@
   "rules": "Steadfast: Max HP-based DMG taken by Boss is reduced by 75% on Starter and Hard, 99.995% on League. Wither: Boss HP recovery is reduced by 75% on Starter and Hard, 99.995% on League. 60 seconds. Solo or with friends. Each level opens after the one before is cleared; surviving the time counts as clearing. The boss changes every three days.",
   "basic_attack": {
    "type": "Ice",
-   "power": null
+   "power": 10,
+   "power_source": "measured: ratio of basic attack to Chaos Maker (60) hits under the same conditions; the game shows no number"
   },
   "skills": [
    {
@@ -3275,6 +3557,454 @@
      },
      "nature_marks": "HP up, Work down"
     }
+   },
+   {
+    "direction": "dealt",
+    "damage": 5919,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Electric",
+    "power": 9,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Princibee",
+     "rating": 86,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 105,
+      "def": 90,
+      "hp": 86
+     },
+     "nature_marks": "DEF down, Work up"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 6577,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Bee Barrage",
+    "move_type": "Electric",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "damage of each hit shown",
+    "lumi": {
+     "name": "Princibee",
+     "rating": 86,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 105,
+      "def": 90,
+      "hp": 86
+     },
+     "nature_marks": "DEF down, Work up"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 10390,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Dragon",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 38962,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Bluesaur Roar",
+    "move_type": "Dragon",
+    "power": 30,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 62342,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Dragon Rage",
+    "move_type": "Dragon",
+    "power": 40,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop counts for this hit",
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 12468,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Dragon",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "boss's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 4515,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "boss's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 3855,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Electric",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Stormhog",
+     "rating": 84,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 81,
+      "def": 81,
+      "hp": 45
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 3795,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Dragon",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 25619,
+    "crit": false,
+    "boss_level": 160,
+    "move": "Bluesaur Roar",
+    "move_type": "Dragon",
+    "power": 30,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "with Inspire (+80%)",
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 259,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Princibee",
+     "rating": 86,
+     "level": 1,
+     "stars": 0,
+     "nature": null,
+     "shown": {
+      "atk": 105,
+      "def": 90,
+      "hp": 86
+     },
+     "nature_marks": "DEF down, Work up"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 187,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1124,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Chaos Maker",
+    "move_type": "Ice",
+    "power": 60,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 140,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 840,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Chaos Maker",
+    "move_type": "Ice",
+    "power": 60,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1404,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Bluesaur Goma",
+     "rating": 88,
+     "level": 130,
+     "stars": 5,
+     "nature": null,
+     "shown": {
+      "atk": 102,
+      "def": 97,
+      "hp": 88
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-24, 2:16 to 2:27 PM Pacific"
    }
   ],
   "cabinet": {
@@ -3299,6 +4029,7 @@
   "source_screen": "Star Wish > Operation Gifts > Boss Challenge",
   "read_on": "2026-12-24",
   "score_rule_seen": "(damage - boss healing) / 10 x (1 + total bonus). Lv.100 at +0%: (311,973 - 122,500) / 10 = 18,947. Lv.160 at +70%: 1,770 / 10 x 1.7 = 300. The boss healed 1,250 per attack with Leeched on the Lumi, and the score fell to 0 when it healed to full. In team mode the score counts damage by the Explorers' Lumi, by status effects on the boss, and damage the boss deals to itself. Ranked by the highest single run.",
-  "rotation": "Next: Fruflare in about 2d 18h, then a boss not named yet. Lupilfer comes back every three days per the guide."
+  "rotation": "Next: Fruflare in about 2d 18h, then a boss not named yet. Lupilfer comes back every three days per the guide.",
+  "damage_rule": "Takes damage as if its Defense were 4 times that of the other bosses (floor of 400 x growth instead of 100 x growth), and 20 points come off the star bonus: (1 + star bonus - 0.2). Deals damage with constant 150 and (1.2 - 0.1 per star of the Lumi hit). Fits all 14 hits dealt and 11 taken, 5 Lumis, levels 100/160/220. The game shows no text for this."
  }
 ]
