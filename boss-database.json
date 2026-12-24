@@ -2969,18 +2969,18 @@
     },
     {
      "name": "Gifrrel",
-     "bonus": null,
-     "condition": null,
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, user's screenshot 2026-12-24",
      "in_lumi_database": true
     },
     {
      "name": "Gingerbread Mob - Variant",
-     "bonus": null,
-     "condition": null,
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen, user's screenshot 2026-12-24",
      "in_lumi_database": true
     }
    ],
-   "group_rule": "Bonuses add up: Reinhorn - Variant and Snowbun together showed +70%.",
+   "group_rule": "Bonuses add up: Reinhorn - Variant and Snowbun together showed +70%. Gingerbread Mob - Variant, Reinhorn - Variant and Gifrrel together showed +200%.",
    "raises": "score",
    "wording": "Score is determined by the damage your Lumi deal. Deploy Star Wish Festival Lumi for bonus score.",
    "ends": "boss leaves in 2d 18h, event ends in 17d 18h, read 2026-12-24 1:04 PM Pacific"
