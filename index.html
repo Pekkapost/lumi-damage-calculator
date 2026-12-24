@@ -49,9 +49,9 @@ td .tag{white-space:nowrap}.tag{display:inline-block;padding:1px 8px;border:1px 
 .db{white-space:nowrap}.db th:nth-child(2),.db td:nth-child(2){text-align:left}
 .mini{display:none}@media(max-width:640px){.mini{display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:0;margin:0 -16px;padding:10px 16px;background:var(--accent);color:var(--on);font-weight:800;z-index:2}.mini b{font-size:24px;font-weight:900}}
 .pick{position:relative}#lumi{padding-right:38px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23748296' stroke-width='2.5'%3E%3Cpath d='M2 4.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
-#names{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:300px;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border:2px solid var(--line);border-radius:8px}#names>*{margin:0;padding:10px 12px;font-weight:700}#names [role=option]{cursor:pointer}#names [aria-selected=true]{color:var(--accent)}#names .at,#names [role=option]:hover{background:var(--bar);color:var(--ink)}
+.nml{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:300px;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border:2px solid var(--line);border-radius:8px}.nml>*{margin:0;padding:10px 12px;font-weight:700}.nml [role=option]{cursor:pointer}.nml [aria-selected=true]{color:var(--accent)}.nml .at,.nml [role=option]:hover{background:var(--bar);color:var(--ink)}
 .about{margin-top:40px;border-top:2px solid var(--line);padding-top:24px}#ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px clamp(20px,4vw,48px)}#ab h3{font-size:17px;font-weight:900;margin:16px 0 4px}#ab p{margin:4px 0}#ab>:last-child{grid-column:1/-1}@media(max-width:640px){#ab{grid-template-columns:minmax(0,1fr)}}
-.ic{display:inline-block;flex:none;width:28px;height:28px;margin-right:6px;vertical-align:middle;background:url(skill-icons.webp) 0 0/2000% 2000% no-repeat}:is(#card,.card) .head .ic{width:72px;height:72px;margin:0}.pic{display:inline-block;flex:none;background-size:2000% 1800%;background-repeat:no-repeat}.sm{width:36px;height:36px;margin-right:8px;vertical-align:middle}.lg{display:block;width:160px;height:160px}#names [role=option]{display:flex;align-items:center;padding:5px 12px}.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:center;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px}.big-pic{display:block;width:112px;height:112px}.big-pic:not([style]){border:2px dashed var(--line);border-radius:8px}.id{display:grid;gap:6px;justify-items:start}.id h3{margin:0;font-size:24px;line-height:1.15;font-weight:900}.id .el{margin-left:-4px}.id .tag{margin:1px 2px 1px 0}#stats{grid-column:1/-1}#stats .nums{background:var(--bg)}
+.ic{display:inline-block;flex:none;width:28px;height:28px;margin-right:6px;vertical-align:middle;background:url(skill-icons.webp) 0 0/2000% 2000% no-repeat}:is(#card,.card) .head .ic{width:72px;height:72px;margin:0}.pic{display:inline-block;flex:none;background-size:2000% 1800%;background-repeat:no-repeat}.sm{width:36px;height:36px;margin-right:8px;vertical-align:middle}.lg{display:block;width:160px;height:160px}.nml [role=option]{display:flex;align-items:center;padding:5px 12px}.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:center;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px}.big-pic{display:block;width:112px;height:112px}.big-pic:not([style]){border:2px dashed var(--line);border-radius:8px}.id{display:grid;gap:6px;justify-items:start}.id h3{margin:0;font-size:24px;line-height:1.15;font-weight:900}.id .el{margin-left:-4px}.id .tag{margin:1px 2px 1px 0}#stats{grid-column:1/-1}#stats .nums{background:var(--bg)}
 dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4px 0}dt{font-weight:800}dd{margin:0}.ls{list-style:none;margin:4px 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
 .db tr.on{font-weight:inherit}.db td{vertical-align:top}.db td:nth-child(n+10):not(:last-child),.db th:nth-child(n+10):not(:last-child),.db :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(5)){text-align:left}.db td:nth-child(11),.db td:nth-child(13){white-space:normal;min-width:340px}.db td:nth-child(12){min-width:200px}.db td,.db th{padding-inline:10px}.sk td:nth-child(2),.sk th:nth-child(2){text-align:left}
 .filt{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -73,23 +73,29 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .mvn{display:flex;align-items:center;gap:6px}.mvn input{width:20px;height:20px;flex:none;margin:0 4px 0 0;accent-color:var(--accent)}.mvn .lk:not(.el){display:inline-flex;align-items:center;line-height:1.25}.mvn .el{flex:none}.mvt tr{cursor:pointer}.mvt tbody tr:hover{background:var(--soft)}.mvt td{height:47px}.mvt thead tr{cursor:auto}.tk{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}details+details{margin-top:12px}
 .sbt{display:flex;justify-content:space-between}.sbt b{font-weight:900;color:var(--accent)}.sb input{width:100%;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}.sbn{display:flex;justify-content:space-between;padding:0 5px;line-height:1.3}.sbn i{font-style:normal;width:10px;text-align:center}
 .lvc{display:grid;gap:4px;font-weight:700;font-size:14px;align-content:start}.asc{display:flex;align-items:center;gap:6px;cursor:pointer}.asc input{width:18px;height:18px;margin:0;accent-color:var(--accent)}.asc:has(:disabled){opacity:.5;cursor:default}
+.tmt :is(td,th){padding-inline:10px;vertical-align:top}.tmt :is(th,td):is(:nth-child(2),:nth-child(4),:nth-child(5)){text-align:left}.tmt td:nth-child(2) .lk{display:flex;align-items:center;min-width:170px;line-height:1.25}.tmt ol{list-style:none;margin:0;padding:0;min-width:330px}.tmt li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px}.tmt li>b{min-width:38px}.tmt li .lk{display:inline-flex;align-items:center}#p4 details{margin-top:20px}#rxc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#rxc[hidden],#rxc:empty{display:none}.rkt td,.rkt th{padding-inline:10px}.rkt th{white-space:nowrap}.rkt :is(td,th):is(:nth-child(2),:nth-child(4)){text-align:left}.rkt td:nth-child(2) .lk{display:flex;align-items:center;min-width:140px;line-height:1.25}.rkt .mvn{min-width:190px}.filt+.note{margin-top:14px}@media(max-width:640px){.rkf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .go{width:100%;min-height:46px;margin-top:16px;border:0;border-radius:8px;background:var(--accent);color:var(--on);font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs work</button></div>
+<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ranking</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs work</button></div>
 <div id="p1" role="tabpanel" aria-labelledby="t1">
 <section class="band hero">
 <h1>Lumi damage calculator</h1>
 <div class="cols">
 <div class="form">
 <h2 class="wide">Lumi</h2>
-<div class="wide pick"><label class="f">Name<input id="lumi" type="text" role="combobox" aria-expanded="false" aria-controls="names" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type or pick a name"></label><div id="names" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="wide pick"><label class="f">Name<input id="lumi" type="text" role="combobox" aria-expanded="false" aria-controls="names" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type or pick a name"></label><div id="names" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
 <div class="wide who"><div id="face"></div><div class="id" id="idn"></div><div id="stats"></div></div>
 <div class="lvc"><div class="sbt"><label for="lv">Level</label><label class="asc" id="ascbox"><input id="asc" type="checkbox">Ascended</label></div><input id="lv" type="number" min="1" max="150" value="150"></div>
 <label class="f sb"><span class="sbt"><span>Star Bonus</span><b id="starv"></b></span><input id="star" type="range" min="0" max="5" step="1" value="0"><span class="sbn" aria-hidden="true"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></label>
 <label class="f">Nature raises 10%<select id="nup"><option value="">Work / None</option><option value="a">Attack</option><option value="d">Defense</option><option value="h">HP</option></select></label>
 <label class="f">Nature lowers 10%<select id="ndn"><option value="">Work / None</option><option value="a">Attack</option><option value="d">Defense</option><option value="h">HP</option></select></label>
+<div class="form wide" id="trbox" hidden>
+<label class="c wide"><input id="tro" type="checkbox"><span id="trl"></span></label>
+<label class="f" id="trnx"><span id="trnl"></span><select id="trn"></select></label>
+<p class="wide note" style="margin:0" id="trh"></p>
+</div>
 <details class="wide"><summary>Advanced Settings</summary>
 <div class="form">
 <label class="f"><span><span class="si atk" aria-hidden="true"></span>Base attack</span><input id="ba" type="number" min="1"></label>
@@ -129,10 +135,12 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 <label class="f">Drops when it hit<input id="cn" type="number" min="0" max="5" value="2"></label>
 </div>
 <label class="f">Type matchup<select id="mu"><option value="0">From the types</option><option value="1.6">Strong, 1.6x</option><option value="1">Neutral, 1x</option><option value="0.625">Resisted, 0.625x</option></select></label>
-<label class="f">Weather<select id="wx"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option></select></label>
+<label class="f">Weather<select id="wx"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option><option value="rain">Rain</option></select></label>
+<label class="f">Field<select id="fd"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
 <h2 class="wide">Battle effects</h2>
 <label class="f">Your Attack Level<select id="atl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
 <label class="f">Your Defense Level<select id="dfl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
+<label class="f wide">Flicker Skill<select id="fk"><option value="">None</option><option value="inspire">Inspire: next skill +80% damage</option><option value="exert">Exert: exclusive skill costs HP, not SP</option></select></label>
 <div class="mini wide" aria-hidden="true"><span>Estimated damage</span><b id="mini"></b></div>
 </div>
 <div class="res">
@@ -140,6 +148,8 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 
 <output id="out">0</output>
 <p class="note">Critical hit: <b id="crit"></b></p>
+<p class="note" id="trv" hidden></p>
+<p class="note" id="fkn" hidden></p>
 <fieldset><legend>Defense drops already on the boss</legend><div id="ladder"></div></fieldset>
 <p id="warn" class="note"></p>
 <div class="tk">
@@ -172,11 +182,60 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 <div class="scroll"><table class="fx"><thead><tr><th>Factor</th><th>Now</th><th>What it does</th></tr></thead><tbody id="fx"></tbody></table></div>
 </details>
 <details><summary>Checked against your hits</summary>
-<p>Each estimate uses only the Lumi's base stats, level, nature and star bonus. 51 of the 54 match to the exact point. The other 3 are 1 point low, all on Sundoll in the sun with 3 or 4 drops.</p>
+<p>Each estimate uses only the Lumi's base stats, level, nature and star bonus. 70 of the 73 match to the exact point. The other 3 are 1 point low, all on Sundoll in the sun with 3 or 4 drops.</p>
 <div class="scroll"><table><thead><tr><th>Hit</th><th>Estimate</th><th>Actual</th><th>Off by</th></tr></thead><tbody id="hits"></tbody></table></div>
 </details>
 <details><summary>What is still a guess</summary>
-<p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below 0, the boss's Attack Level, your Defense Level, boss defense boosts, Armor Break, Frostbite, Charge Up, Polish, and every weather except Harsh Sunlight.</p>
+<p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below 0, the boss's Attack Level, your Defense Level, boss defense boosts, Armor Break, Charge Up, Polish, Nightfall, Rain, every field, and every trait except Charigon's, Muscletiger's and Glaivedrake's.</p>
+</details>
+</section>
+</div>
+<div id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+<section class="band">
+<h1 id="rkh">Boss ranking</h1>
+<p>Every Lumi with its best skill, or the best teams of three, against the boss you pick. All at level 150 with no nature.</p>
+<div class="form filt rkf">
+<label class="f">Show<select id="rv"><option value="">Single Lumis</option><option value="t">Teams of three</option></select></label>
+<label class="f">Boss<select id="rb"><option value="sundoll">Sundoll</option><option value="fighter">Barcrow</option><option value="ice">Ice boss</option><option value="level">Any boss, by level</option></select></label>
+<label class="f">Boss level<input id="rl" type="number" min="1" value="185"></label>
+
+<label class="f">Weather<select id="rw"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option><option value="rain">Rain</option></select></label>
+<label class="f">Field<select id="rf"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
+<label class="f" id="r1x" hidden>Boss type<select id="r1"></select></label>
+<label class="f" id="r2x" hidden>Second type<select id="r2"></select></label>
+<label class="f sol">Rank by<select id="rk"><option value="f">Damage in the whole fight</option><option value="h">One skill use</option><option value="s">Damage per SP</option></select></label>
+<label class="f" id="rfkx">Flicker Skill<select id="rfk"><option value="best">Whichever is best</option><option value="inspire">Inspire</option><option value="exert">Exert</option><option value="">None</option></select></label>
+<label class="f">Stars<select id="rs"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="f sol">Rarity<select id="ry"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option></select></label>
+<label class="f sol">Lumi type<select id="rt"></select></label>
+<label class="f sol">Search<input id="rq" type="text" autocomplete="off" placeholder="Lumi name"></label>
+<div class="pick tem" hidden><label class="f">Must include<input id="ri" type="text" role="combobox" aria-expanded="false" aria-controls="ril" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Any Lumi"></label><div id="ril" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="pick tem" hidden><label class="f">Leave out<input id="rxi" type="text" role="combobox" aria-expanded="false" aria-controls="rxil" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type or pick a name"></label><div id="rxil" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<input id="rx" type="hidden" value="glacirin">
+</div>
+<div class="tem" id="rxc" hidden></div>
+<p class="note" id="rc" role="status"></p>
+<div class="scroll box tem" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th>Team</th><th>Total damage</th><th>Who fights when</th><th>Flicker Skill</th></tr></thead><tbody id="tmb"></tbody></table></div>
+<div class="scroll box sol" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh"><table class="rkt"><thead><tr><th>#</th><th>Lumi</th><th id="rkl"></th><th>Best skill</th><th>SP</th><th>Skill damage</th><th>Basic attack</th><th id="rkf">Flicker Skill</th></tr></thead><tbody id="rkb"></tbody></table></div>
+<p class="note sol">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details.</p>
+<details><summary>How the ranking works</summary>
+<p>Every fight lasts 2 minutes. It starts with 3 SP and holds up to 10. Each basic attack gives SP, and the skill is used as soon as there is enough. The fight clock stops during skill animations. These were checked in test fights.</p>
+<p>Flicker Skills are counted in the total damage ranking. You start with one use and get another for every 30 Flicker energy. A skill gives as much energy as the SP you pay for it, plus any bonus from the skill or trait. Skills that spend all SP give energy for their base cost only. This was checked in test fights, and both Flicker Skills need the same 30.</p>
+<p>Inspire goes on the strongest hits, or on the next skill as soon as it is ready. Exert gives a free exclusive skill, used right away or saved for the end. The better choice counts. Exert costs 8% of max HP per SP and its cast gives only the bonus energy. The ranking assumes your Lumi heals enough to pay for it and to stay alive.</p>
+<p>Energy bonuses counted: Berry Feast, Chase Light, Starry Dream and Sujen Double Punch, and the traits of Glacirin, Merridoo, Noxcorn, Squifu, Squitails and Unicorn. Berry Feast, Chase Light, Sujen Double Punch, Noxcorn, Squifu and Unicorn were checked in fights, the rest follow the game's text. Also counted is what Gleaming Rainbow, Hydroblast, Milky Way, Petalfall Dance, Rainbow Convergence and Starfall gain from each Flicker Skill used, and the traits of Babyshell, Geniphant, Girlshell, Pincock - Variant and Princess Stina. Energy that depends on healing, taking damage or stealing from the boss is not counted.</p>
+<p>Defense drops and Attack Levels a skill always gives are counted, starting with the hit after it. Dragon Rage's drop counts for its own hit. Skills that spend all SP or grow with each use follow the game's text. A random number of hits uses the average.</p>
+<p>Skill and basic attack damage are averages that include crits. Every Lumi is given a 5% crit rate, estimated from 28 crits in 528 hits, plus what its trait adds. A crit chance written on a skill is taken as that skill's total.</p>
+<p>Traits counted: Barcrow, Beatweet, Bloom, Blundird, Bowlguin - Variant, Branchling, Charigon, Charlet, Charwyn, Chickadet, Chubee, Clobberprawn, Coldrake, Dumbird, Echofrog, Flamblades, Flameow, Flaricat, Florlet, Florwyn, Frostdrake, Fruflare, Frutafyre, Gambir, Glaivedrake, Glasnake, Gryling, Gryrion, Imp Lipu, Infernadra, Jolkat, Kycrow, Leafkat, Loongster, Lunalarc, Lynxling, Lynxtal, Meteofly, Moyu, Mudhorn, Muscletiger, Ohmcrow, Otterblade, Otterblue, Ottermet, Otterpink, Ottersteel, Pigsy Lipu, Pokerfowl, Princibee, Pycrow, Qing Long, Raztrich, Regaffin, Rhiniron, Rodcrow, Shlump, Shriegon, Shrielet, Shriewyn, Solitinja, Squifu - Variant, Tadpuff, Thornbloom, Torpedark, Wukong Dogdon, Xuan Wu, Zaphound, Zappup, Zoricate, Zorrat and Zoryx. Variants count when they share the trait.</p>
+<p>Effects a skill gives are counted too: Frostbite on the boss adds 10 power to skills per stack, Swift adds 10% attack speed per stack, and Wet takes 1 SP per stack off the next skill. Burn, Poisoned, Paralyzed and Leeched on the boss are tracked up to 5 stacks each, for the skills and traits that use them. They are assumed to stay on the boss. A chance to apply one counts as its average.</p>
+<p>Skills that grow with the fight are counted: with debuffs on the boss (such as Avalanche, Entrenched, Hellfire, Thunderclap and Vine Grip), with Swift, with Attack Levels (such as End of All, Head Smash and Uphill Fight), with SP saved (such as Aqua Jet and Tidal Force) and with basic attacks (Water Bullet and Water Shot). For Avalanche, each type of debuff gives one extra hit, and each extra hit is taken as 20% weaker than the one before. For Mudhorn and Rhiniron, Rhino Rush, Armored Horn, Double-Edge and Healing Strike are taken as melee skills. These follow the game's text and have not been checked in a fight.</p>
+<p>Weather and fields count from the hit after the one that sets them, and stay until another replaces them. The ones you pick above are there at the start. Glacirin, Xuan Wu and Qing Long replace them on entry. A Lumi can carry its exclusive skill and one learnable skill, so it may use one of them first to set the weather or field. The ranking then shows "after" and that skill's name. The timing was seen with Snow in a test fight, and the rest are assumed to work the same way.</p>
+<p>Teams of three share the SP bar, the Flicker energy and one Flicker Skill. The first switch is possible after 15 seconds and the next ones every 12 seconds, or right after a skill that resets the wait, such as Storm Strike. That Storm Strike also skips the first 15 seconds is assumed. Weather, fields, defense drops and debuffs on the boss stay when you switch. Attack Levels, Swift and Wet are lost. Two Lumis of the same kind, such as a Lumi and its variant, cannot be in one team.</p>
+<p>From teammates the team ranking counts entry traits, the Ice Blades Glaivedrake gains from any ally's Ice skill, Element Resonance, the cheaper Frostspike and Dark Star Ray, Sandlord passing on Attack Levels, Wet for Aequor, Clionia and Seabud and from Hydroblast, Jump Step and Xuan Wu, Otters fighting together, the entries Gambir, Gambir - Variant and Pokerfowl gain from, Geniphant, Glacirin, Jolkat, Leafkat and Qing Long helping from the bench, the SP Latteccino and Stealbat bring when they leave, the 15% Dancyduck - Variant gives the next Lumi, and Emperor Dogdon's bonuses for each type and each FRiENDS in Action Lumi on the team. Other help between teammates is not counted. The list comes from a quick search, so a slightly better team can be missed.</p>
+<p>Training, the trait of Kycrow, Barcrow, Ohmcrow, Pycrow and Rodcrow, gives every Lumi on the team a stack each time the crow's own skill hits a weakness. The third stack adds 50% crit rate, which lasts until that Lumi leaves the field. The 10% Pierce of the second stack is not counted.</p>
+<p>A Lumi you pick under "Must include" fights at least once or helps from the bench.</p>
+<p>Glacirin starts on the "Leave out" list. On paper its bench trait gives so much Flicker energy that Exert almost never runs out, and nobody has checked that in a fight.</p>
+<p>Not counted: other traits, Pierce, the damage Burn and Poisoned deal, claw marks left for teammates, anything that depends on HP or on being hit, and weather that is only set by chance. It also assumes perfect timing. Any skill, yours or the boss's, interrupts your current basic attack and restarts it, so a real fight does less.</p>
+<p>Left out of the total damage and per SP rankings: skills that cost HP, need low HP, defeat the user or make it leave the field.</p>
 </details>
 </section>
 </div>
@@ -219,7 +278,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 </div>
 <div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
 <section class="band"><h1>Needs work</h1>
-<p>What is still missing from the database.</p>
+<p>What is still missing from the database, and what still needs a test fight.</p>
 <div id="todo"></div></section>
 </div>
 
@@ -244,7 +303,9 @@ const bossF=(b,l)=>4141/Math.floor(grow(l)*100+1e-7),BA={fighter:160,sundoll:200
 const dropF=d=>1e4/Math.round(1e4/(1+.2*d));
 const BT={sundoll:['Grass'],fighter:['Brawler'],ice:['Ice']},BN={sundoll:'Sundoll',fighter:'Barcrow',ice:'the ice boss'};
 // weather adds 20% to two types. Sundoll's own passive cuts all damage it takes in sun
-const WX={sun:['Fire','Grass'],snow:['Ice','Brawler'],night:['Psychic','Dark'],storm:['Flying','Dragon']};
+const WX={sun:['Fire','Grass'],snow:['Ice','Brawler'],night:['Psychic','Dark'],storm:['Flying','Dragon'],rain:['Water','Electric']},
+ // a field also adds 20% to two types; assumed to multiply with weather
+ FL={grass:['Grass','Water'],star:['Fairy','Psychic'],elec:['Electric','Light']},fdF=(t,f)=>f&&FL[f].includes(t)?1.2:1;
 const wxF=(t,w,b)=>{const k=w===1?'sun':w;return k?(WX[k].includes(t)?1.2:1)*(k==='sun'&&b==='sundoll'?.85:1):1};
 // Attack Level: +20% each. Levels below 0 are assumed to divide the way defense drops do, down to half at -5
 const atkF=k=>k<0?1/dropF(-k):1+.2*k;
@@ -267,9 +328,42 @@ opts('qt',T,'All types');
 let cur='charigon';const byName=Object.fromEntries(ids.map(s=>[DB[s][0].toLowerCase(),s]));
 $('ladder').innerHTML=[0,1,2,3,4,5].map(d=>`<label class="rung"><input type="radio" name="drops" id="d${d}"><span>${d} ${d===1?'drop':'drops'}</span><span class="bar" id="w${d}"></span></label>`).join('');
 
+// traits that change damage. They unlock at level 10 once ascended. o: choices for the count (a number means 0 to that), d: starting choice, h: short explanation
+// f(count, {auto, w: weather, bal: boss Attack Level, al, dl: your levels, div: boss is Divine}) gives any of: m damage x, pw power x, al added Attack Levels, set Attack Level, dl added Defense Levels,
+// dmin fewest defense drops, st own-type bonus, crit crit rate, cx crit damage, ex extra hits [power, type], tk damage taken x, tks skill damage taken x
+const TR={},trait=(ids,o)=>ids.split(' ').forEach(s=>TR[s]=o),NY=['No','Yes'];
+trait('charigon',{h:'Adds 2 defense drops on entry. They are already picked under the estimate.',f:()=>({})});
+trait('pterolux',{h:'Boss Attack Level drops also count as defense drops, unless the boss is Divine. Your Attack or Defense Level rises to match the higher one.',f:(c,x)=>({set:Math.max(x.al,x.dl),dmin:x.div?0:Math.max(0,-x.bal)})});
+trait('zoricate zorrat zoryx',{h:'+25% crit rate.',f:()=>({crit:.25})});
+trait('gryling gryrion gryrion-variant regaffin',{h:'+50% crit rate in Storm.',f:(c,x)=>({crit:x.w==='storm'?.5:0})});
+trait('mega-tomato',{l:'In Stealth',o:NY,d:1,h:'+100% crit rate in Stealth, and Tomato Laser raises crit damage to 350%. Stealth ends when a skill hits it.',f:c=>c?{crit:1,cx:3.5}:{}});
+trait('chickadet',{l:'Skills already used',o:10,h:'Each skill used adds 25% to later skills, up to 250%.',f:(c,x)=>({m:x.auto?1:1+.25*c})});
+trait('brawnturion',{l:'Basic attacks since a skill hit it',o:30,h:'Each basic attack adds 10% damage and 10% defense until a skill hits it.',f:c=>({m:1+.1*c,tk:1/(1+.1*c)})});
+trait('muscletiger',{l:'Burn stacks gained',o:5,h:'Each Burn stack it gains adds 1 Attack Level. Fire of Wrath gives 2.',f:c=>({al:c})});
+trait('gooscle',{l:'Skill hits taken',o:5,h:'Each skill that hits it adds 1 Attack Level.',f:c=>({al:c})});
+trait('squifu-variant',{l:'Times it switched skills',o:5,h:'Using a different skill than last time adds 1 Attack and 1 Defense Level.',f:c=>({al:c,dl:c})});
+trait('loongster',{l:'Strong skills used',o:5,h:'Each skill that is strong against the boss adds 1 Attack Level.',f:c=>({al:c})});
+trait('raztrich',{l:'Swift stacks gained',o:10,h:'Every 2 Swift gained adds 1 Attack Level.',f:c=>({al:Math.floor(c/2)})});
+trait('clobberprawn',{l:'Times it gained Wet',o:5,h:'Gaining Wet adds 1 Attack Level.',f:c=>({al:c})});
+trait('thornbloom',{l:'Leeched on the boss',o:5,h:'Its Attack Level equals the boss\'s Leeched stacks. The Swift it also gains is not counted.',f:c=>({set:c})});
+trait('moyu',{l:'Boss has a debuff',o:NY,h:'+10% damage to a boss with a debuff.',f:c=>({m:c?1.1:1})});
+trait('glaivedrake',{l:'Ice Blades',o:5,h:'Each basic attack also hits once at 2 power per Ice Blade.',f:(c,x)=>x.auto?{ex:Array(c).fill([2,'Ice'])}:{}});
+trait('glaivedrake-variant',{l:'Ice Blades',o:5,h:'Each basic attack also hits once at 1 power per Ice Blade.',f:(c,x)=>x.auto?{ex:Array(c).fill([1,'Ice'])}:{}});
+trait('imp-lipu',{h:'Adds a 5 power Dark hit while the Boss Attack Level is below 0. Set that in Advanced Settings.',f:(c,x)=>x.bal<0?{ex:[[5,'Dark']]}:{}});
+trait('qing-long',{l:'Paralyzed on the boss',o:10,h:'Skills also deal a 10 power Electric hit per Paralyzed stack.',f:(c,x)=>c&&!x.auto?{ex:[[10*c,'Electric']]}:{}});
+trait('pigsy-lipu',{l:'Skill use',o:['1st, 3rd, 5th...','2nd, 4th, 6th...'],d:1,h:'Odd skill uses have no power and cost 1 less SP. Even ones get 50% more power and cost 1 more.',f:(c,x)=>({pw:x.auto?1:c?1.5:0})});
+trait('mudhorn rhiniron',{l:'The skill is melee',o:NY,h:'Melee skills get 60% more power. The skills are not marked as melee here yet, so choose it yourself.',f:(c,x)=>({pw:c&&!x.auto?1.6:1})});
+trait('wukong-dogdon',{h:'Every skill gets the own type bonus. Its basic attack is shown as it is before the first skill.',f:(c,x)=>x.auto?{}:{st:1.25}});
+trait('meteofly meteofly-variant',{h:'Hits once at 35 power when it enters.',f:()=>({}),wish:1});
+trait('cupony tubsteed tubtrotter',{l:'Its HP',o:['Above 50%','Below 50%'],h:'Takes 20% more damage above half HP and 40% less below it.',f:c=>({tk:c?.6:1.2})});
+trait('sunbelle sundoll sunymph',{h:'Takes 15% less damage in Harsh Sunlight.',f:(c,x)=>({tk:x.w==='sun'?.85:1})});
+trait('lynxling lynxtal lynxtal-variant',{l:'Claw Marks on the boss',o:60,h:'Counts Umbral Claw Marks for basic attacks, +5% damage each, and Frost Claw Marks for skills, +3% each.',f:(c,x)=>({m:1+(x.auto?.05:.03)*c})});
+trait('barcrow kycrow ohmcrow pycrow rodcrow',{l:'Training stacks',o:3,h:'Each strong skill gives a stack. The third adds 50% crit rate. The second adds 10% Pierce, which is not counted.',f:c=>({crit:c>2?.5:0})});
+trait('monk-rootie-steed-holo',{l:'First skill hit since it entered',o:NY,h:'The first skill that hits it does half damage.',f:c=>({tks:c?.5:1})});
+const trLv=()=>n('lv')>10||n('lv')===10&&$('asc').checked,trOn=()=>!!TR[cur]&&trLv()&&$('tro').checked;let trWas=false;
 // your measured Lumis start with their real nature and stars: [level, up, down, stars, extra damage reduction, base stats added]
 const MY={charigon:[150,'a','',0,0,0],infernadra:[150,'a','d',0,0,0],'sandy-sujen':[150,'a','',0,0,0],noxcorn:[150,'a','',3,0,0],'emperor-dogdon':[150,'a','',0,0,0],pterolux:[150,'a','',1,0,0],'little-red-peach':[150,'h','',0,0,3],lunalarc:[150,'a','',0,0,0],'monk-rootie-steed-holo':[150,'d','a',0,0,0],radibun:[150,'','a',0,0,0],clionia:[150,'a','',0,0,0],rainbowdeer:[150,'h','',2,0,0],'prismfly-variant':[150,'h','',0,0,0],'battlantis-variant':[150,'','a',0,0,0],stonesloth:[150,'','d',0,0,0],glaivedrake:[150,'d','h',0,0,0],floragon:[150,'h','',0,0,0]};
-const PER=['lv','nup','ndn','star','lred','ba','bd','bh','asc','xdmg'];
+const PER=['lv','nup','ndn','star','lred','ba','bd','bh','asc','xdmg','tro','trn'];
 const KEY='lumi-calc-2';let S={};try{S=JSON.parse((localStorage.getItem(KEY)||'{}').replace(/"Ground"/g,'"Earth"'))||{}}catch{}
 S.lumis=S.lumis||{};S.auto=S.auto||{};if(S.auto.stonesloth&&+S.auto.stonesloth[0]===10)delete S.auto.stonesloth;if(S.lumis.capy&&+S.lumis.capy[6]===85&&+S.lumis.capy[7]===85){S.lumis.capy[6]='84';S.lumis.capy[7]='80'}
 const pic=(s,c)=>{const p=DB[s][7].p;return p==null?`<span class="pic ${c}"></span>`:`<span class="pic ${c}" style="background-image:url(lumis-348.webp);background-position:${p%20/19*100}% ${Math.floor(p/20)/17*100}%"></span>`};
@@ -284,9 +378,10 @@ for(const k in S.lumis){const v=S.lumis[k];if(DB[k]&&+v[3]>5){if(+v[4]===+v[3])v
 // entries saved before the shown defense and HP boxes were removed still hold those two numbers
 if(!S.pv){for(const k in S.lumis)S.lumis[k].splice(8,2);S.pv=2}
 const setLumi=()=>{const s=cur,x=DB[s];$('lumi').value=x[0];const m=MY[s]||[150,'','',0,0,0],v=S.lumis[s];
- const def=[m[0],m[1],m[2],m[3],m[4],...x[2].map(q=>q===''?'':q+m[5]),'',0];PER.forEach((k,i)=>{const w=v?v[i]??def[i]:def[i];if($(k).type==='checkbox')$(k).checked=!!w;else $(k).value=w});
+ const tr=TR[s];$('trbox').hidden=!tr;if(tr){$('trl').textContent='Trait: '+x[7].t[0];$('trnx').hidden=!tr.o;$('trnl').textContent=tr.l||'';$('trn').innerHTML=(Array.isArray(tr.o)?tr.o:Array.from({length:(tr.o||0)+1},(_,i)=>i)).map((t,i)=>`<option value="${i}">${t}</option>`).join('')}else $('trn').innerHTML='<option value="0">0</option>';
+  const def=[m[0],m[1],m[2],m[3],m[4],...x[2].map(q=>q===''?'':q+m[5]),'',0,1,tr&&tr.d||0];PER.forEach((k,i)=>{const w=v?v[i]??def[i]:def[i];if($(k).type==='checkbox')$(k).checked=!!w;else $(k).value=w});
  $('move').innerHTML=moves().map((q,i)=>`<option value="${i}">${q[0]}${i===0&&!hasA(cur)?' (not recorded yet)':i<moves().length-1?`, ${q[1]} ${q[2]}`:''}</option>`).join('');setMove();
- $('d'+(s==='charigon'?2:0)).checked=true};
+ trWas=trOn();$('d'+(s==='charigon'&&trWas?2:0)).checked=true};
 
 const H=[["Charigon 10, auto, Sundoll 185, 2 drops","charigon",10,"a","",0,0,9,"Fire",2,0,"sundoll",185,8767],
 ["Charigon 10, auto, Sundoll 185, 3 drops, sun","charigon",10,"a","",0,0,9,"Fire",3,1,"sundoll",185,10221],
@@ -306,6 +401,12 @@ const H=[["Charigon 10, auto, Sundoll 185, 2 drops","charigon",10,"a","",0,0,9,"
 ["Charigon 140, auto, Barcrow 60, 2 drops","charigon",140,"a","",0,0,9,"Fire",2,0,"fighter",60,106881],
 ["Charigon 140, auto, ice boss 195, 2 drops","charigon",140,"a","",0,0,9,"Fire",2,0,"ice",195,15366],
 ["Charigon 140, auto, ice boss 155, 2 drops","charigon",140,"a","",0,0,9,"Fire",2,0,"ice",155,27954],
+["Muscletiger 10, auto, Barcrow 140","muscletiger",10,"h","d",0,0,12,"Fire",0,0,"fighter",140,10132,CAB2],
+["Muscletiger 10, Passion Crush, Barcrow 140","muscletiger",10,"h","d",0,0,90,"Fire",0,0,"fighter",140,75990,CAB2],
+["Glaivedrake 10, auto, Barcrow 140","glaivedrake",10,"d","h",0,0,10,"Ice",0,0,"fighter",140,4528,CAB2],
+["Glaivedrake 10, Glaive Spin, Barcrow 140","glaivedrake",10,"d","h",0,0,100,"Ice",0,0,"fighter",140,45279,CAB2],
+["Moolloon 1 (41 base defense), Air Turbulence, Barcrow 140","moolloon",1,"a","d",0,0,130,"Flying",0,0,"fighter",140,401533,CAB2,[85,41,80]],
+["Moolloon 1 (41 base defense), Air Turbulence with Inspire, Barcrow 140","moolloon",1,"a","d",80,0,130,"Flying",0,0,"fighter",140,722759,CAB2,[85,41,80]],
 ["Infernadra 20, auto, Barcrow 140","infernadra",20,"a","d",0,0,12,"Fire",0,0,"fighter",140,7182],
 ["Infernadra 20, auto, Sundoll 185","infernadra",20,"a","d",0,0,12,"Fire",0,0,"sundoll",185,5488],
 ["Infernadra 140, auto, Barcrow 140","infernadra",140,"a","d",0,0,12,"Fire",0,0,"fighter",140,14876],
@@ -341,7 +442,20 @@ const H=[["Charigon 10, auto, Sundoll 185, 2 drops","charigon",10,"a","",0,0,9,"
 ["Floragon 1, auto, Barcrow 140","floragon",1,"h","",0,0,12,"Grass",0,0,"fighter",140,5324,CAB2],
 ["Floragon 1, auto, Barcrow 140, 3 drops, 3 attack boosts","floragon",1,"h","",60,0,12,"Grass",3,0,"fighter",140,13630,CAB2],
 ["Infernadra 140, auto, Barcrow 140, 3 drops","infernadra",140,"a","d",0,0,12,"Fire",3,0,"fighter",140,23838,CAB2],
-["Infernadra 140, auto, Barcrow 140, 5 drops","infernadra",140,"a","d",0,0,12,"Fire",5,0,"fighter",140,29798,CAB2]];
+["Infernadra 140, auto, Barcrow 140, 5 drops","infernadra",140,"a","d",0,0,12,"Fire",5,0,"fighter",140,29798,CAB2],
+["Noxcorn 130, Milky Way, Barcrow 140","noxcorn",130,"a","",50,0,100,"Fairy",0,0,"fighter",140,345008,CAB2],
+["Noxcorn 130, Milky Way with Inspire, Barcrow 140","noxcorn",130,"a","",170,0,100,"Fairy",0,0,"fighter",140,621014,CAB2],
+["Princess Stina 130, auto, Barcrow 140","princess-stina",130,"h","",30,0,10,"Fairy",0,0,"fighter",140,20617,CAB2],
+["Princess Stina 130, Berry Feast with 10 SP, Barcrow 140","princess-stina",130,"h","",30,0,210,"Fairy",0,0,"fighter",140,432949,CAB2],
+["Pincock - Variant 130, auto, Barcrow 140","pincock-variant",130,"h","",50,0,9,"Flying",0,0,"fighter",140,22841,CAB2],
+["Pincock - Variant 130, auto, Barcrow 140, Storm","pincock-variant",130,"h","",50,0,9,"Flying",0,"storm","fighter",140,27409,CAB2],
+["Pincock - Variant 130, Wing Whirl - Variant with Inspire, Barcrow 140","pincock-variant",130,"h","",170,0,75,"Flying",0,0,"fighter",140,342616,CAB2],
+["Glaivedrake 10, auto, Barcrow 140, Snow","glaivedrake",10,"d","h",0,0,10,"Ice",0,"snow","fighter",140,5433,CAB2],
+["Glaivedrake 10, Glaive Spin, Barcrow 140, Snow, 5 Frostbite","glaivedrake",10,"d","h",0,0,150,"Ice",0,"snow","fighter",140,81502,CAB2],
+["Glaivedrake 10, auto, Barcrow 140, Snow, 3 drops, 3 attack boosts","glaivedrake",10,"d","h",60,0,10,"Ice",3,"snow","fighter",140,13910,CAB2],
+["Squifu 10, auto, Barcrow 140","squifu",10,"a","d",0,0,10,"Brawler",0,0,"fighter",140,7843,CAB2],
+["Unicorn 10, auto, Barcrow 140","unicorn",10,"d","",0,0,12,"Fairy",0,0,"fighter",140,11795,CAB2],
+["Unicorn 10, auto, Barcrow 140, 1 attack boost","unicorn",10,"d","",20,0,12,"Fairy",0,0,"fighter",140,14154,CAB2]];
 const est=r=>{const [,s,lv,up,dn,bon,add,p,t,dr,sun,b,bl,,cb,own]=r,x=DB[s],u=unit({lv,asc:lv===10,up,dn,b:own||x[2].map(q=>q+add),cab:cb||CAB});
  return u.base*p*bossF(b,bl)*dropF(dr)*(x[1].includes(t)?1.25:1)*eff(t,BT[b])*(1+bon/100)*1.0594*wxF(t,sun,b)};
 $('hits').innerHTML=H.map(r=>{const e=est(r),a=r[13];return `<tr><td>${r[0]}</td><td>${fmt(e)}</td><td>${fmt(a)}</td><td>${(Math.abs(e/a-1)*100).toFixed(2)}%</td></tr>`}).join('');
@@ -349,7 +463,7 @@ $('hits').innerHTML=H.map(r=>{const e=est(r),a=r[13];return `<tr><td>${r[0]}</td
 const f2=x=>(+x.toPrecision(4)).toString()+'x';
 function draw(){
  const has=n('ba')>0&&n('bd')>0&&n('bh')>0,num=fmt;{const fmt=v=>has?num(v):'?';
- const s=cur,x=DB[s],b=$('boss').value,t=$('mtype').value,sun=$('wx').value,own=$('own').checked?1:0,lv=Math.min(150,n('lv')||1),bl=n('blv');
+ const s=cur,x=DB[s],b=$('boss').value,t=$('mtype').value,sun=$('wx').value,fd=$('fd').value,own=$('own').checked?1:0,lv=Math.min(150,n('lv')||1),bl=n('blv');
  const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm'),rd:n('crd')};
  const u=unit({lv,asc:lv<150&&$('asc').checked,up:$('nup').value,dn:$('ndn').value,b:[n('ba')||1,n('bd')||1,n('bh')||1],cab});
  $('asc').disabled=lv%10!==0||lv>=150;$('ascbox').title=$('asc').disabled?'Only matters at level 10, 20 and so on, up to 140':'';$('custom').hidden=b!=='custom';$('lvbox').hidden=b==='custom';$('types').hidden=b!=='custom'&&b!=='level';
@@ -358,12 +472,20 @@ function draw(){
  const ds=BT[b]||[$('b1').value,$('b2').value],sb=starB(s,n('star')),sx=1+sb/100,xb=1+n('xdmg')/100,bon=sx*xb,cb=1+cab.dm/100,st=q=>x[1].includes(q)?1.25:1;
  $('starv').textContent=`+${sb}%`;$('star').setAttribute('aria-valuetext',`${n('star')} stars, +${sb}%`);
  const bf=b==='custom'?n('cd')/((u.base*(n('cp')||1)*dropF(Math.min(5,n('cn')))*st($('ct').value)*eff($('ct').value,ds)*bon*cb)||1):bossF(b,bl);
- const ty=+$('mu').value||eff(t,ds),w=wxF(t,sun,b),mv=$('move').value,auto=mv==='0',al=n('atl'),bb=n('bdl'),po=$('pol').checked,add=10*n('fbs')+($('chg').checked?40:0);
+ const ty=+$('mu').value||eff(t,ds),w=wxF(t,sun,b),fw=fdF(t,fd),mv=$('move').value,auto=mv==='0',al=n('atl'),bb=n('bdl'),po=$('pol').checked,add=10*n('fbs')+($('chg').checked?40:0),fk=$('fk').value,ins=fk==='inspire'?1.8:1;
  const pw=(q,a)=>a||!q?q:q+add,ab=q=>/^Armor Break/.test(q),df=(d,ig)=>{const k=Math.min(5,d)-bb;return ig&&k<0?1:defF(k)},ig=ab(moves()[+mv]?.[0]),p=pw(n('power'),auto),pf=auto&&po?2:1;
- const hit=(d,af,g)=>u.base*p*bf*df(d+own,g)*af*pf*st(t)*ty*bon*cb*w,at=d=>hit(d,atkF(al),ig);
- const all=[0,1,2,3,4,5].map(at),top=Math.max(...all,1),d=[0,1,2,3,4,5].find(i=>$('d'+i).checked)??0,e=Math.min(5,d+own);
+ const on=trOn(),tr=TR[s],tn=Math.floor(n('trn')),lim=v=>Math.max(-5,Math.min(5,v)),fxOf=a=>on?tr.f(tn,{auto:a,w:sun,bal:n('bal'),al,dl:n('dfl'),div:ds.includes('Divine')}):{};
+  const lvA=X=>lim(X.set??al+(X.al||0)),lvD=(X,d)=>Math.max(Math.min(5,d),Math.min(5,X.dmin||0));
+  // one move with the trait counted: power, is it the basic attack, type, matchup, drops at the hit, ignores boosts, critical
+  const full=(P,a,q,tm,d,g,cr,ni)=>{const X=fxOf(a),A=lvA(X),k=u.base*bf*df(lvD(X,d),g||cr)*atkF(cr?Math.max(0,A):A)*bon*cb*(X.m||1),one=(P,q,m)=>P*k*(X.st||st(q))*m*wxF(q,sun,b)*fdF(q,fd);
+   return (one(P*(X.pw??1),q,tm)*(a?po?2:1:ni?1:ins)+(X.ex||[]).reduce((v,[P,q])=>v+one(P,q,eff(q,ds)),0))*(cr?X.cx||1.5:1)};
+  const at=d=>full(p,auto,t,ty,d+own,ig),X=fxOf(auto),aL=lvA(X),dE=lvD(X,d0()+own),sE=X.st||st(t);function d0(){return [0,1,2,3,4,5].find(i=>$('d'+i).checked)??0}
+ const all=[0,1,2,3,4,5].map(at),top=Math.max(...all,1),d=d0(),e=dE,cv=full(p,auto,t,ty,d+own,true,true);
  all.forEach((v,i)=>{$('w'+i).textContent=fmt(v);$('w'+i).style.width=Math.max(28,v/top*100)+'%'});
- $('out').textContent=$('mini').textContent=fmt(all[d]);$('crit').textContent=fmt(hit(d,atkF(Math.max(0,al)),true)*1.5);
+ $('out').textContent=$('mini').textContent=fmt(all[d]);$('crit').textContent=fmt(cv);
+  if(tr){$('tro').disabled=!trLv();$('trn').disabled=!on;$('trh').textContent=!trLv()?'Traits unlock at level 10, once ascended.':tr.h}
+  {const c=X.crit?Math.min(1,X.crit+.05):0,v=c?`Average with ${Math.round(c*100)}% crit rate: <b>${fmt(all[d]*(1-c)+cv*c)}</b>`:on&&tr.wish?`Star Wish when it enters: <b>${fmt(full(35,false,'Psychic',eff('Psychic',ds),d,false,false,true))}</b>`:'';$('trv').hidden=!v;$('trv').innerHTML=v}
+  {const I=x[7],k=SK[I.k],c=/^(\d+) SP$/.exec(k?.[3]||''),isX=+mv===1&&!!I.s&&mid(mv)===I.k,v=fk==='exert'?!isX?'Exert only works on the exclusive skill.':!c||ALLSP[I.k]?'What Exert costs for this skill is not known.':`Exert: costs ${8*c[1]}% of max HP (${fmt(u.H*.08*c[1])}) instead of ${c[1]} SP. The damage is the same.`:fk==='inspire'&&auto?'Inspire does not change basic attacks.':'';$('fkn').hidden=!v;$('fkn').textContent=v}
  const rows=[
  ['Constant',K.toPrecision(3),'A fixed number that turns stats into damage. It is the same for every Lumi: 8/3, divided by 4141 so that a level 140 boss counts as 1.'],
  ['Level growth',+u.g.toFixed(3),'0.08 × (level + 10), then 1.1x for every ascension. Every stat grows by this much per base point.'],
@@ -371,16 +493,19 @@ function draw(){
  ['Defense shown ÷ defense from base',+u.rd.toFixed(1),'Part of the defense shown is the same for every Lumi, so a low base defense makes this bigger. It rises with your Cabinet\'s defense and the Season Level Bonus.'],
  ['HP shown ÷ HP from base',+u.rh.toFixed(1),'Works the same way with HP.'],
  ['Move power',p,'Damage is directly proportional to power. For skills, Frostbite adds 10 per stack and Charge Up adds 40.'],
- ['Attack Level',f2(atkF(al)),'Each level above 0 adds 20%. Levels below 0 lower it, down to half at -5. Critical hits ignore levels below 0.'],
+ ['Attack Level',f2(atkF(aL)),'Each level above 0 adds 20%. Levels below 0 lower it, down to half at -5. Critical hits ignore levels below 0.'],
  ['Polish',f2(pf),'Doubles basic attacks.'],
+ ['Inspire',f2(auto?1:ins),'The Flicker Skill. The next skill does 1.8x damage. Basic attacks are not changed.'],
  ['Boss factor',f2(bf),'A boss grows by the same level rule as your Lumis, times 100 and cut to a whole number. Damage is divided by that. Level 140 is 1. Higher levels are lower.'],
- ['Defense Level',f2(df(d+own,ig)),`${e} ${e===1?'drop':'drops'} at the hit${own?', counting the one this move adds':''}. Each drop adds 20% of the no-drop damage, up to 5 drops. Boosts on the boss cancel drops first, then each adds 20% defense. Critical hits and Armor Break ignore boosts.`],
- ['Own type',f2(st(t)),'1.25x when the move\'s type is one of the Lumi\'s types.'],
+ ['Defense Level',f2(df(e,ig)),`${e} ${e===1?'drop':'drops'} at the hit${own?', counting the one this move adds':''}. Each drop adds 20% of the no-drop damage, up to 5 drops. Boosts on the boss cancel drops first, then each adds 20% defense. Critical hits and Armor Break ignore boosts.`],
+ ['Own type',f2(sE),'1.25x when the move\'s type is one of the Lumi\'s types.'],
  ['Type matchup',f2(ty),'1.6x when strong, 0.625x when resisted. For a boss with two types, both are multiplied.'],
+ ...(on?[['Trait',p?f2(all[d]/(u.base*p*bf*df(e,ig)*atkF(aL)*pf*(auto?1:ins)*sE*ty*bon*cb*w*fw)):'-','What the trait adds beyond the levels, drops and own type bonus shown above. Its crit rate is not in the estimate.']]:[]),
  ['Star bonus',f2(sx),'10% per star. Holo and Royal Lumis start at 20%, Aura Lumis at 40%. 50% means 1.5x.'],
  ['Extra damage',f2(xb),'The extra damage % from Advanced Settings.'],
  ['Cabinet bonus',f2(cb),'The damage dealt bonus from your Flicker Cabinet. It applies to every Lumi.'],
- ['Weather',f2(w),'1.2x for Fire and Grass in Harsh Sunlight, Ice and Brawler in Snow, Psychic and Dark in Nightfall, and Flying and Dragon in Storm. Sundoll also cuts all damage it takes in sun to 0.85x.']];
+ ['Weather',f2(w),'1.2x for Fire and Grass in Harsh Sunlight, Ice and Brawler in Snow, Psychic and Dark in Nightfall, Flying and Dragon in Storm, and Water and Electric in Rain. Sundoll also cuts all damage it takes in sun to 0.85x.'],
+ ['Field',f2(fw),'1.2x for Grass and Water in Grassy Field, Fairy and Psychic in Star Field, and Electric and Light in Electric Field.']];
  $('fx').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
  const q=[];if(!has)q.push('Enter this Lumi\'s base attack, defense and HP under "Advanced Settings" to get an estimate.');
  
@@ -391,14 +516,14 @@ function draw(){
  if(b==='ice'&&(bl<155||bl>195))q.push('The ice boss was only measured from level 155 to 195.');
  if(b==='level')q.push('This assumes the boss follows the same level rule as Sundoll, Barcrow and the ice boss.'+(bl<60||bl>195?' This level is outside the measured range of 60 to 195.':''));
  $('warn').textContent=q.join(' ');
- const list=moves().slice(0,-1).map((m,i)=>{const mt=m[2]||'Normal',o=/^Dragon Rage/.test(m[0])?1:0;const q=pw(m[1],!i);return [i,m[0],q,mt,u.base*q*bf*df(d+o,ab(m[0]))*atkF(al)*(!i&&po?2:1)*st(mt)*eff(mt,ds)*bon*cb*wxF(mt,sun,b)]}).sort((p,q)=>q[4]-p[4]);
+ const list=moves().slice(0,-1).map((m,i)=>{const mt=m[2]||'Normal',o=/^Dragon Rage/.test(m[0])?1:0;const q=pw(m[1],!i);return [i,m[0],q,mt,full(q,!i,mt,eff(mt,ds),d+o,ab(m[0]))]}).sort((p,q)=>q[4]-p[4]);
  const sel=$('move').value,cu=String(moves().length-1),pick=(v,t)=>`<input type="radio" name="mvp" value="${v}" aria-label="${E(t)}"${sel===String(v)?' checked':''}>`,had=document.activeElement?.name==='mvp';
  $('mv').innerHTML=list.map(m=>`<tr${sel===String(m[0])?' class="on"':''}><td><div class="mvn">${pick(m[0],m[1])}<button type="button" class="lk" data-move="${m[0]}">${+m[0]?ico(mid(m[0])):''}${m[1]}</button>${el(m[3])}</div></td><td>${m[2]}</td><td>${fmt(m[4])}</td></tr>`).join('')+`<tr${sel===cu?' class="on"':''}><td><div class="mvn">${pick(cu,'Custom move')}Custom move</div></td><td>${sel===cu?p:'-'}</td><td>${sel===cu?fmt(all[d]):'-'}</td></tr>`;
  if(had)document.querySelector('[name=mvp]:checked')?.focus({preventScroll:true});
  $('pbox').hidden=!(sel===cu||sel==='0'&&(!x[4]||S.auto[s]));
- const red=(1-cab.rd/100)*Math.max(0,1-sb/100)*Math.max(0,1-n('lred')/100)*atkF(n('bal'))*defF(-n('dfl'))/u.D,me=x[1];
- $('ha').textContent=b==='sundoll'?fmt(taken(b,bl,9*1.25)*red*eff('Grass',me)*wxF('Grass',sun,'')):b==='fighter'?fmt(taken(b,bl,8*1.25)*red*eff('Brawler',me)*wxF('Brawler',sun,'')):b==='ice'?fmt(taken(b,bl,12*1.25)*red*eff('Ice',me)*wxF('Ice',sun,'')):'No data';
- $('hc').textContent=b==='sundoll'?fmt(taken(b,bl,40+10*n('fbu'))*red*eff('Fire',me)):'No data';
+ const red=(1-cab.rd/100)*Math.max(0,1-sb/100)*Math.max(0,1-n('lred')/100)*atkF(n('bal'))*defF(-lim(n('dfl')+(X.dl||0)))*(X.tk||1)/u.D,me=x[1];
+ $('ha').textContent=b==='sundoll'?fmt(taken(b,bl,9*1.25)*red*eff('Grass',me)*wxF('Grass',sun,'')*fdF('Grass',fd)):b==='fighter'?fmt(taken(b,bl,8*1.25)*red*eff('Brawler',me)*wxF('Brawler',sun,'')*fdF('Brawler',fd)):b==='ice'?fmt(taken(b,bl,12*1.25)*red*eff('Ice',me)*wxF('Ice',sun,'')*fdF('Ice',fd)):'No data';
+ $('hc').textContent=b==='sundoll'?fmt(taken(b,bl,40+10*n('fbu'))*red*(X.tks||1)*eff('Fire',me)):'No data';
 }}
 const reg=s=>(DB[s][7].o||[]).join(': ');
 {const a=[...new Set(Object.keys(DB).map(reg))],c=a.filter(x=>x.startsWith('Collab: ')).sort(),v=a.filter(x=>x.startsWith('Event: ')).sort(),o=['Main','S1','S2',...(c.length?['Collab',...c]:[]),...(v.length?['Event',...v]:[])].filter(x=>x==='Collab'||x==='Event'||a.includes(x));
@@ -416,7 +541,7 @@ function about(){
 <h3>Exclusive skill</h3>${ex?`<p>${skl(I.k,ex[0])}</p>`:`<p>${no}.</p>`}${form(cur,'h3')}
 <h3>Learnable skills</h3>${le?`<ul class="ls">${le.map(m=>`<li>${skl(slug(m[0]),m[0])}</li>`).join('')}</ul>`:`<p>${no}.</p>`}
 <h3>Evolution</h3>${evo(cur)||'<p>None recorded.</p>'}</div>
-<p class="note">${I.g===2?'Only its name, types and picture are recorded so far.':I.g===3?'Read from your own upgraded copy, so its real base stats may be lower.':I.g===4?(I.p==null?'Only its name is recorded so far.':'Only its name and picture are recorded so far.'):I.g===6?(I.fb?'Read from your screenshot of the game. Base stats are assumed to be the same as normal Floragon, and learnable skills are copied from it.':I.q?'Read from your screenshots of the game. Base stats are worked out from its level 1 values, so each could be off by about 1.':x[2][0]>1?'Read from your screenshots of the game. Base stats are the highest it can have.':'Read from your screenshots of the game. Its base stats are not recorded yet.'):I.g===7?'Read from the official Lumi Dex post. Base stats are the highest it can have.':I.g===5?'Read from your own copy. Base stats are the highest it can have.':'Read from the in-game Gallery. Base stats are the highest it can have.'} Trait and skill effects are not added to the damage estimate.</p>`;
+<p class="note">${I.g===2?'Only its name, types and picture are recorded so far.':I.g===3?'Read from your own upgraded copy, so its real base stats may be lower.':I.g===4?(I.p==null?'Only its name is recorded so far.':'Only its name and picture are recorded so far.'):I.g===6?(I.fb?'Read from your screenshot of the game. Base stats are assumed to be the same as normal Floragon, and learnable skills are copied from it.':I.q?'Read from your screenshots of the game. Base stats are worked out from its level 1 values, so each could be off by about 1.':x[2][0]>1?'Read from your screenshots of the game. Base stats are the highest it can have.':'Read from your screenshots of the game. Its base stats are not recorded yet.'):I.g===7?'Read from the official Lumi Dex post. Base stats are the highest it can have.':I.g===5?'Read from your own copy. Base stats are the highest it can have.':'Read from the in-game Gallery. Base stats are the highest it can have.'} ${TR[cur]?'Its trait is counted in the damage estimate. Skill effects are not.':'Trait and skill effects are not added to the damage estimate.'}</p>`;
 }
 function drawSk(){
  const q=$('kq').value.trim().toLowerCase(),t=$('kt').value,w=$('kw').value,ids=Object.keys(SK).filter(i=>{const k=SK[i];return (w==='all'||(w==='ex'?!k[6]:k[6]))&&(!t||k[1]===t)&&(!q||k[0].toLowerCase().includes(q)||(k[4]||'').toLowerCase().includes(q))});
@@ -431,21 +556,24 @@ function drawDb(){
  $('dbl').textContent=lv;$('cnt').textContent=r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}`:'No Lumi matches. Try a shorter name or another type.';
  $('dbt').innerHTML=r.map(([s,B,h])=>{const x=DB[s],I=x[7],m=auto(s),bad=B.some(q=>!(q>1)),le=learns(s);return `<tr${s===cur?' class="on"':''}><td>${pic(s,'sm')}</td><td><button type="button" class="lk" data-lumi="${s}">${x[0]}</button></td><td>${els(x[1])||'?'}</td><td>${I.y||'?'}</td><td>${I.o?`<span class="tag">${E(reg(s))}</span>`:'?'}${I.u?` <span class="tag">${I.u}</span>`:''}${I.w?` <span class="tag">${I.w}</span>`:''}</td><td>${bad?'?':B[0]}</td><td>${bad?'?':B[1]}</td><td>${bad?'?':B[2]}</td><td>${I.W||'?'}</td><td>${hasA(s)?`<div class="ba">${el(m[1])}<span><b>${m[0]} power</b><br>${I.i?`every ${I.i}s`:'interval ?'}, ${I.e||'?'} regen</span></div>`:'?'}</td><td>${I.t?`<strong>${E(I.t[0])}</strong>: ${E(I.t[1])}`:'?'}</td><td>${I.s?`${skl(I.k,I.s[0])}<div class="ba">${SK[I.k][1]==='?'?'':el(SK[I.k][1])}<span><b>${kPow(SK[I.k])} power</b><br>${SK[I.k][3]==='None'?'no cost':SK[I.k][3]?'costs '+E(SK[I.k][3]):'cost ?'}</span></div>`:'?'}</td><td>${le?le.map(m=>skl(slug(m[0]),m[0])).join(', '):'?'}</td><td>${bad?'?':fmt(h)}</td></tr>`}).join('');
 }
-const GLOB=['move','power','mtype','own','boss','blv','b1','b2','cd','cp','ct','cn','mu','wx','atl','dfl','bal','bdl','fbs','fbu','chg','pol','ca','cdf','chp','cdm','crd','sa','sd','sh'];
+const GLOB=['move','power','mtype','own','boss','blv','b1','b2','cd','cp','ct','cn','mu','wx','fd','atl','dfl','bal','bdl','fbs','fbu','chg','pol','fk','ca','cdf','chp','cdm','crd','sa','sd','sh'];
 const get=e=>e.type==='checkbox'?e.checked:e.value;
 if(S.g&&DB[S.g.lumi])cur=S.g.lumi;setLumi();
 if(S.g){GLOB.forEach(k=>{if(k in S.g){const e=$(k);if(e.type==='checkbox')e.checked=S.g[k];else e.value=S.g[k]}});if(!$('move').value)$('move').value='0';if($('d'+S.g.drop))$('d'+S.g.drop).checked=true}
-const save=()=>{S.g=Object.fromEntries(GLOB.map(k=>[k,get($(k))]));S.g.lumi=cur;S.g.drop=[0,1,2,3,4,5].find(d=>$('d'+d).checked)??0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{S.g=Object.fromEntries(GLOB.map(k=>[k,get($(k))]));S.r=Object.fromEntries(RID.map(k=>[k,$(k).value]));S.g.lumi=cur;S.g.drop=[0,1,2,3,4,5].find(d=>$('d'+d).checked)??0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const load=s=>{cur=s;setLumi();draw();drawDb();save()};
 document.addEventListener('input',e=>{
  const i=e.target.id;
- if(i==='lumi')return;
+ if(i==='lumi'||i==='ri'||i==='rxi')return;
  if(e.target.name==='mvp'){$('move').value=e.target.value;setMove();draw();return save()}
  if(i==='q'||i==='qt'||i==='qr'||i==='qy'||i==='qo'||i==='qm'||i==='qs')return drawDb();
  if(i==='kq'||i==='kt'||i==='kw')return drawSk();
+ if(RID.includes(i)){if(i==='rb')$('rl').value=({sundoll:185,ice:195})[e.target.value]||140;drawRank();return save()}
  if(i==='move')setMove();
  if((i==='power'||i==='mtype')&&$('move').value==='0'&&n('power')>0){S.auto[cur]=[n('power'),$('mtype').value];$('move').options[0].textContent=`Auto attack, ${n('power')} ${$('mtype').value}`}
  if(i==='lv'){if(n('lv')>150)$('lv').value=150;$('asc').checked=false}
+  // Charigon's 2 entry drops come and go with its trait
+  if(cur==='charigon'&&trOn()!==trWas){const d=[0,1,2,3,4,5].find(k=>$('d'+k).checked)??0;trWas=trOn();$('d'+Math.max(0,Math.min(5,d+(trWas?2:-2)))).checked=true}
  if(i==='boss')$('blv').value=({sundoll:185,ice:195})[e.target.value]||140;
  if(PER.includes(i))S.lumis[cur]=PER.map(k=>$(k).type==='checkbox'?($(k).checked?'1':''):$(k).value);
  draw();if(PER.includes(i)||/^(c(a|df|hp|dm)|s[adh])$/.test(i)||i==='power'||i==='mtype')drawDb();
@@ -471,6 +599,216 @@ list.addEventListener('mousedown',e=>e.preventDefault());
 list.addEventListener('click',e=>{const o=e.target.closest('[data-pick]');if(o)pick(o.dataset.pick)});
 box.addEventListener('blur',()=>{if(!list.hidden){const s=byName[box.value.trim().toLowerCase()];hide();if(s&&s!==cur)load(s)}box.value=DB[cur][0]})}
 $('reset').addEventListener('click',()=>{delete S.lumis[cur];delete S.auto[cur];load(cur)});
+// boss ranking: plays a whole fight for every Lumi and skill. SP starts at 3, tops out at 10 and rises with every basic attack; casting stops the clock but restarts the current basic attack, which this ignores (perfect timing). Traits unlock at level 10 once ascended, so every Lumi here has its trait
+const DROP1=new Set(['ahhh','born-from-fire','bursting-fireball','dogdon-uppercut','dragon-rage','dragonfire','ice-cleaver','nebula-impact','petal-cyclone']),
+ ATK1=new Set(['ahhh-variant','blind-charge','goma-punch','lipu-sneak-punch','sword-spin','synergy-strike']),
+ // skills that spend all SP: [most SP used, power at that SP, Attack Levels gained first]
+ ALLSP={'berry-feast':[10,k=>90+30*(k-6)],'luna-magic':[8,k=>60*(1+.4*(k-4))],'poker-phantom':[8,k=>60*(1+.4*(k-4))],cheers:[8,k=>15*k,k=>(k>3)+(k>6)],'tomato-juice':[5,k=>15*k,k=>+(k>3)],ketchup:[5,()=>15,k=>+(k>3)]},
+ // weather and fields a skill or an entry trait sets. They count from the next hit on (seen with Frostspike) and stay until replaced
+ SETW={'clear-skies':'sun','dark-star-ray':'night',frostspike:'snow',nightdome:'night','pray-for-rain':'rain',snowfall:'snow','storm-strike':'storm'},SETF={'lightning-storm':'elec','starry-dream':'star','verdant-growth':'grass'},ENTRY={glacirin:['snow',''],'xuan-wu':['rain',''],'qing-long':['','elec']},
+ WXSP={'blinding-light':['elec',3],wellspring:['grass',3],photosynthesis:['sun',3],'dragon-charge':['storm',3],'shadow-ambush':['night',3],'snowball-fight':['snow',3],'swift-storm':['storm',2],'thunder-orb':['rain',3]},
+  // average crit rate a skill has of its own: use number c, Attack Level A, boss types, weather
+  CR={},QC=()=>.20,
+ // stacks a skill gives, counted from the next hit on. Frostbite: +10 power to skills. Swift: +10% attack speed. Both up to 5. Wet: next skill costs 1 less SP each, then it is gone; WETN only when the user has none
+ FROST={frostspike:1,'ice-blade':1,'ice-cleaver':1,'ice-shard':1,'ice-shards':.4,'ice-shards-exclusive':.4,snowfall:1,'snowfall-exclusive':1},SWIFT={'burning-ambition':1,'magic-beam':1,'swift-strike':1,'sword-slash':1,'synergy-strike':1},
+ WET={'brute-charge':2,'calf-splash':1,'homing-torpedo':1,hydroblast:1,'jump-step':1,'pray-for-rain':1},WETN={deluge:3,'tidal-surge':5,wave:2},
+ // Burn a skill puts on its own user
+ BURNU={'blazing-hooves':2,'fire-of-wrath':2,ignite:1,'passion-crush':1,scorch:1},
+ // other debuffs a skill puts on the boss, up to 5 stacks each. A chance counts as its average
+ BU={'blazing-hooves':2,'born-from-fire':1,'bursting-fireball':1,'clear-skies':1,fireball:.2,'fireball-exclusive':.2,'fireball-pyrozard':.2,'fireblade-assault':1,'flame-breath':1,'flaming-ball':1,'flaming-breath':1,'fruit-rush':.5,ignite:1,'jumbo-burger':1,'hotdog-roast':.5,scorch:2,'searing-edge':1,spark:.5,'thorn-charge':.75,'thorn-charge-variant':.75},
+ PO={applewave:1,'bamboo-barrage':1,'gale-slash':1,poison:2,'poisonous-mushroom':1,'shadow-ball':.2,'shadow-ball-exclusive':.2,'shadow-dance':1,'shadow-dart':.5,'spider-web':.75},
+ PA={'bee-punch':1,'burning-ambition':1,'electric-orb':.2,'electric-orb-electlime':.2,'electric-orb-voltazard':.2,'hive-toss':1,'lightning-storm':1,'paralyzing-current':2,'spider-web':.75,'thundercloud-spike':1,'wrath-of-thunder':1},
+ LE={applewave:1,'born-from-fire':1,budding:2,'fruit-rush':.5,'flying-petals':1,'leech-seed':2,'petal-cyclone':1,'petal-vortex':1,'petal-vortex-variant':1,'rootie-flying-punch':1,'thorn-charge':.75,'thorn-charge-variant':.75,'verdant-growth':1},
+ // defense drops that only happen sometimes, as an average
+ DROPC={'fruit-rush':.5,'thorn-charge':.75,'thorn-charge-variant':.75},
+ // skills that count as melee or ranged for a trait, going by their description
+ MELEE=new Set(['rhino-rush','armored-horn','double-edge','healing-strike']),RANGED=new Set(['echo','splashy-water-orb','ice-shards','pray-for-rain']),
+ // skills whose condition the fight keeps track of
+ KNOWN_IF=new Set(['aqua-jet','avalanche','blazing-inferno','blooming-flowers','deadly-claw','deadly-claw-variant','dying-fire','end-of-all','entrenched','feather-knife','fireblade-assault','flashing-scythe','flashing-scythe-variant','flashing-ufo','flying-lick','flying-scythe','fruit-rush','thorn-charge','thorn-charge-variant','head-smash','hellfire','homing-torpedo','lightning-raid','lily-bloom','nine-toothed-rake','card-dealer-variant','one-empire','petal-vortex','petal-vortex-variant','snuffle-water-gun','steel-claw-strike','thorns-cage','thunderclap','tidal-force','tidal-force-variant','uphill-fight','vine-grip','water-bullet','water-shot']),
+ // Flicker energy a skill adds on top of the SP paid for it, and skills that change with the number of Flicker Skills used
+ FLE={'sujen-double-punch':5,'starry-dream':10},FLU=new Set(['starfall','petalfall-dance','gleaming-rainbow','milky-way','rainbow-convergence','hydroblast']),
+ GONE=/Available when|turns defeated|User leaves|and leaves(?! (Glimmerlight|Prismatic|Glowfire))|then leaves|User to leave/,
+ MORE=/(increas\w*|more|extra)[^.]*\b(DMG|damage|Power|attack\(s\)|hit)|(DMG|damage|Power)[^.]*increas|(DMG|Power) (by|for)|CRIT|hits of DMG when|attacks? (an extra|1 (more|extra))|number of hits changes|SP cost (is )?(reduced|decreases?|-1)|reduces? SP cost|less SP|SP decreases|refunds|Attack Level by|Defense Level by 1 and|to reduce its Defense/i;
+for(const k of ['good-fortune','helmet-bash','crystal-spikes','leaf-dart','maple-dart','flying-leaf','synergy-strike','berry-missile','berry-missile-florazard','berry-missile-graslime','berry-missile-succupurr'])CR[k]=QC;
+CR['panda-crush']=(c,A,ds,w)=>+(w==='sun');CR['underground-smack']=(c,A,ds)=>+!ds.some(t=>t==='Flying'||t==='Earth');CR.primed=CR['lightning-raid-variant']=c=>+!c;CR['swift-cyclone-variant']=(c,A,ds,w)=>w==='storm'?.5:0;CR['bam-bam']=(c,A)=>+(A>=3);
+const MAYBE=new Set(['slam-dunk','rough-spot','rainbow-missile']),RAMP={'twinkling-star':[c=>4+c,c=>40*(1+c)],echo:[()=>5,c=>60*Math.min(3,c+1)]};
+// for teams: who gains Wet on the bench, and skills that reset the switch cooldown (some only when strong against the boss)
+// Lumis from the FRiENDS in Action collab, for Emperor Dogdon
+const FIA=new Set(ids.filter(s=>JSON.stringify(DB[s][7]).includes('FRiENDS')));
+const CROW=new Set(['barcrow','kycrow','ohmcrow','pycrow','rodcrow']),STREAM=new Set(['aequor','aequor-variant','clionia','seabud']),RESET={'storm-strike':()=>1,'yapping-holo':()=>1,'dart-flash':v=>v>1,'fork-flash':v=>v>1,'icicle-flash':v=>v>1,'nunchuck-flash':v=>v>1,'rod-flash':v=>v>1};
+const ranked=o=>{const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh')},ds=BT[o.b]||[o.t1,o.t2],bf=bossF(o.b,o.l)*(1+n('cdm')/100),out=[],len=120;
+ for(const s of ids){const x=DB[s],I=x[7],a=auto(s);if(!x[2].every(q=>q>1)||!I.i||!I.e||!a[0])continue;
+  const B=unit({lv:150,b:x[2],cab}).base*bf*(1+starB(s,o.stars)/100),[eW,eF]=ENTRY[s]||[],w0=eW||o.w,f0=eF||o.f,tf={},T1=t=>tf[t+W+F]??=B*(x[1].includes(t)?1.25:1)*eff(t,ds)*wxF(t,W,o.b)*fdF(t,F),d0=s==='charigon'?2:0,gl=s==='glaivedrake'?[2,1.1]:s==='glaivedrake-variant'?[1,1.2]:0,ly=s.startsWith('lynx'),iv=()=>I.i/(gl&&W==='snow'?gl[1]:1);let best=null,W=w0,F=f0,TM={},TR=0,TL=0,D={bu:0,po:0,pa:0,le:0};
+   const zap=/^zap(hound|hound-variant|pup)$/.test(s),thorn=s==='thornbloom',poll=thorn||s==='bloom'||s==='bloom-variant',bee=s==='chubee'||s==='princibee',beat=s.startsWith('beatweet'),flame=/^(flamblades|flameow|flaricat)$/.test(s),ott=s.startsWith('otter')&&s!=='otterknight',horn=s==='mudhorn'||s==='rhiniron',zor=/^zor(icate|rat|yx)$/.test(s)?.25:0,gry=/^(gryling|gryrion|gryrion-variant|regaffin)$/.test(s),shrg=/^shriegon/.test(s),mete=s.startsWith('meteofly'),sand=s.startsWith('sandlord');
+   // traits that only need the Lumi itself
+   const bc=()=>.05+(zor||(gry&&W==='storm'?.5:0))+(TR-TL>2?.5:0)+(TM.leafkat||s==='leafkat'?(.2+.1*(TM.grass||1))*Math.min(1,D.le):0),pig=s==='pigsy-lipu',wu=s==='wukong-dogdon',shr=()=>shrg&&W==='rain'?2:0,shuf=/^(gambir|gambir-variant|pokerfowl)$/.test(s),avg=q=>1+.5*Math.min(1,q),lim=v=>Math.max(-5,Math.min(5,v));
+  // SP a skill costs before Wet and the like. Frostspike and Dark Star Ray cost 1 less for each of your Lumi of their type, the user included
+  const spc=(id,v)=>{const g=WXSP[id];return Math.max(1,v-(g&&(g[0]===W||g[0]===F)?g[1]:0)-shr()-(id==='frostspike'?TM.ice??+x[1].includes('Ice'):id==='dark-star-ray'?TM.dark??+x[1].includes('Dark'):0))},night=k=>k.id==='milky-way'&&W==='night';
+  // the other skill it can carry to set weather or a field first: the exclusive skill plus one learnable skill
+  const setters=x[5].map((m,i)=>({id:i===0&&I.s&&I.s[0]===m[0]?I.k:slug(m[0]),m,i,ex:!!(i===0&&I.s&&I.s[0]===m[0])})).filter(q=>q.m[1]&&SK[q.id]&&(SETW[q.id]||SETF[q.id])).map(q=>({...q,sp:+/^\d+/.exec(SK[q.id][3])[0]}));
+  // what Exert can make free: the exclusive skill, unless it spends all SP, costs HP or takes the user off the field
+  const xm=x[5][0],xk=SK[I.k],xs=/^(\d+) SP$/.exec(xk?.[3]||''),ex=I.s&&xm&&xm[0]===I.s[0]&&xm[1]&&xs&&!GONE.test(xk[4]||'')&&!ALLSP[I.k]?{id:I.k,m:xm,res:/^element-resonance/.test(I.k)&&/of that type/.test(xk[4]),flip:/^frost-(claw|spike)/.test(I.k),ramp:RAMP[I.k],fb:I.k==='focus-blast'}:null;
+  x[5].forEach((m,i)=>{const id=i===0&&I.s&&I.s[0]===m[0]?I.k:slug(m[0]),k=SK[id];if(!k||!m[1])return;
+   const sp=/^(\d+) SP$/.exec(k[3]||''),gone=!sp||GONE.test(k[4]||'');if(gone&&o.by!=='h')return;
+   const all=ALLSP[id],res=/^element-resonance/.test(id)&&/of that type/.test(k[4]),flip=/^frost-(claw|spike)/.test(id),ramp=RAMP[id],wsp=WXSP[id];W=w0;F=f0;
+   const c0=()=>sp?spc(id,+sp[1]):0,cost0=c0(),mine=!!(i===0&&I.s&&I.s[0]===m[0]),fb=id==='focus-blast';
+   // one skill as the fight sees it. n counts its own uses
+   const M={id,m,all,res,flip,ramp,fb};
+   // f: '' none. Inspire: 'inspire' saves it for the strongest hits, 'soon' uses it when ready. Exert: 'now' or 'late'. X is the skill Exert makes free. O is a skill used first, and again if needed, to keep its weather or field up
+   // z: the fight so far when a teammate had the field before, t1: when this Lumi leaves, quick: it leaves as soon as a skill resets the switch cooldown
+   const play=(K,f='',O=null,z=null,t1=len,quick=false)=>{W=z?eW||z.W:w0;F=z?eF||z.F:f0;TM=z?z.T:{};TR=z?z.tr:0;TL=z?z.tl[s]||0:0;D=z?{...z.D}:{bu:0,po:0,pa:0,le:0};const en=(z?.mem[s]||0)+1,shufN=en>6?4:en>3?3:en>1?2:1,up=z?z.up:1,emp=s==='emperor-dogdon'?1+.2*(TM.types??x[1].length):1;let S=Math.min(10,(z?z.S:3)+(s==='lunalarc'?1:0)),d=(z?z.d:0)+d0,A=z?z.A:0,c=0,tot=(z?z.tot:0)+(mete?35*T1('Psychic')*dropF(Math.min(5,z?z.d:0)):0),first=0,sw=0,ice=z?z.ice:0,blades=gl?Math.min(5,Math.floor(ice/2)):0,fr=z?z.fr:0,WB=z?z.wb:0,wet=Math.min(5,(z&&STREAM.has(s)?z.sk:0)+WB-(z?.wl[s]||0)),ub=0,bn=0,bh=0,ag=0,fc=0,fm=0,um=0,ch=z?z.ch:1,ring=z?z.ring:0,uses=z?z.uses:0,arm=0,last='',rst=0,e=z?z.t:0,nc=0;if(zap)D.pa=Math.min(5,D.pa+1);const SW=()=>Math.min(5,poll?D.le:sw),kinds=()=>Math.min(1,fr)+Math.min(1,D.bu)+Math.min(1,D.po)+Math.min(1,D.pa)+Math.min(1,D.le),put=(q,n)=>{D[q]=Math.min(5,D[q]+n)},
+      // Wet gained, with what traits add to it
+      gw=g=>{if(g){wet+=g+(s==='shrielet'||s==='shriewyn'?1:0);if(s==='torpedark')sw++;if(s==='clobberprawn')A++}},dm=()=>(s==='moyu'?1+.1*Math.min(1,kinds()):1)*(ott?1+.05*(TM.otter||1):1),
+      cut=()=>id==='end-of-all'?Math.min(5,Math.max(0,Math.floor(A+Math.min(5,d)))):id==='entrenched'?kinds():id==='lily-bloom'?D.le:id==='dying-fire'?D.bu:id==='blazing-inferno'?ub:0;
+     if(thorn)A=D.le;const num={},rs=z?{...z.rs}:{},log=z?[...z.log]:[],X=f==='now'||f==='late'?ex:null;
+     const N=k=>num[k.id]||0,cost=(c,n)=>Math.min(10,Math.max(1,(all?K:ramp?ramp[0](n)-shr():uses&&(id==='milky-way'||id==='rainbow-convergence')?Math.max(Math.min(2,c0()),c0()-uses):c0())-cut()-(fb?Math.max(0,A):0)-(shuf&&!c?shufN:0)-wet+(pig?c%2?1:-1:0))),ocost=c=>Math.min(10,Math.max(1,spc(O.id,O.sp)-(shuf&&!c?shufN:0)-wet+(pig?c%2?1:-1:0))),off=()=>!!O&&(SETW[O.id]?W!==SETW[O.id]:F!==SETF[O.id]),pow=(k,n)=>k.all?k.all[1](K):k.ramp?k.ramp[1](n):k.res?k.m[1]+10*(rs[k.m[2]]||0):k.id==='spinning-iceblade'?k.m[1]*3.5:(night(k)?k.m[1]*1.25:k.m[1])*(k.id==='swift-cyclone'&&W==='storm'?1.25:1)*(k.id==='starfall'?1+Math.min(4,.4*uses):k.id==='petalfall-dance'?1+.2*uses:k.id==='gleaming-rainbow'&&uses>1?1.5:1);
+    const lv=()=>dropF(Math.min(5,d))*atkF(Math.min(5,A)),ty=(k,t)=>k.flip?(N(k)%2?'Dark':'Ice'):night(k)&&t===k.m[2]?'Dark':t;
+    // one Flicker Skill used: what traits give for it
+    const used=()=>{uses++;if(s==='geniphant'||TM.geniphant)S=Math.min(10,S+1);else if(s==='babyshell'||s==='girlshell')gw(2);else if(s==='princess-stina'){sw+=.5;wet+=.5}};
+    // Flicker energy: the SP paid plus what the skill and trait add. 30 give one more use
+    const fill=(k,v,n)=>{const i=k.id;ring+=Math.max(0,k.all?v-(K-cost0):v)*(i==='chase-light'?2:1)+(FLE[i]||0)+(i==='berry-feast'?6*(K-cost0):0)+(s==='merridoo'||s==='unicorn'||s==='noxcorn'?6:0)+(s==='noxcorn'?2*kinds():0)+(i==='pure-water-variant'?8*Math.floor(wet/2):0)+(s==='glacirin'||TM.glacirin?4*fr:0)+((s==='squifu'||s==='squitails')&&last&&last!==i?8:0);last=i;while(ring>=30-1e-6){ring-=30;ch++}};
+    // what a skill gains from the state of the fight. v: SP paid, o: SP it costs normally
+    const more=(k,v,n)=>{const i=k.id,o=k===M&&sp?+sp[1]:0,less=v&&o?Math.max(0,o-v):0,first=!Object.keys(rs).length;switch(i){
+     case 'aqua-jet':return 1+.15*less;case 'tidal-force':return 1+.2*less;case 'tidal-force-variant':return v&&v<4?1+.25*less:1;case 'snuffle-water-gun':return 1+.1*less;
+     case 'avalanche':return (1-.8**(1+kinds()))*5;case 'vine-grip':return 1+.2*D.le;case 'blooming-flowers':case 'thorns-cage':return 1+.4*D.le;case 'dying-fire':return 1+D.po;
+     case 'hellfire':return 1+.2*(D.bu+D.po);case 'flying-lick':return 1+.1*(D.bu+D.po);case 'flashing-ufo':return 1+.15*(D.bu+D.po);
+     case 'steel-claw-strike':return 1+.2*SW();case 'homing-torpedo':return 1+.1*SW();case 'feather-knife':return 1+Math.min(3,Math.floor(SW()));case 'deadly-claw':return SW()>=5?2:1;case 'deadly-claw-variant':return SW()>=4?2:1;
+     case 'water-bullet':return 1+Math.min(1.8,.06*bn);case 'water-shot':return 1+Math.min(2.4,.08*bn);case 'uphill-fight':return 1+.2*Math.max(0,A);case 'head-smash':return A>=4?2:1;
+     case 'flashing-scythe':return first?1.5:1;case 'flashing-scythe-variant':case 'flying-scythe':return first?1.25:1;case 'nine-toothed-rake':return c%2?3.5:1;
+     case 'card-dealer-variant':return 1+[.1,.3,.5,.7,1][Math.min(5,en)-1];case 'one-empire':return 1+(TM.fia||1)}
+     return 1};
+    const cast=(k,v=0)=>{if(++nc>4*len){S=-1e9;ch=ring=0;return}const id=k.id,n=N(k),ch0=ch,boost=more(k,v,n)*(MELEE.has(id)&&horn?1.6:1),prev=last;fill(k,v,n);if(k.all&&k.all[2])A+=k.all[2](K);if(id==='dragon-rage')d++;const q=ty(k,k.m[2]),cr=(bh>2?1:0)+bc()+(CR[id]?CR[id](n,A,ds,W):0)+(id==='lightning-raid'?.5*D.pa:id==='deadly-claw'&&SW()>=3||id==='one-empire'&&TM.types>4?1:0),l=lv()*avg(cr),g0=(pow(k,n)*boost+10*fr)*(1+.03*fm)*(id==='wave'?1+wet:1)*dm()*(pig?c%2?1.5:0:1)*(s==='chickadet'?1+.25*Math.min(10,c):1)*T1(q)*(wu&&!x[1].includes(q)?1.25:1)*(id===I.k?emp:1)*up*l,h=g0+((s==='imp-lipu'&&id==='imp-strike'&&n?5*T1('Dark'):0)+(TM.qing||s==='qing-long'?10*(D.pa+(id==='wrath-of-thunder'?1:0))*T1('Electric')*up:0))*l;if(bh>2)bh=0;if(k===M&&!first)first=h;tot+=h;if(f==='inspire')log.push([g0*.8,ch0,arm]);rs[q]=(rs[q]||0)+1;if(CROW.has(s)&&eff(q,ds)>1)TR++;if(RESET[id]?.(eff(q,ds)))rst=1;if(arm){tot+=g0*.8;arm=0}c++;num[id]=n+1;
+      const A0=A,b0=PO[id]||0,wasWet=wet;let bu=BU[id]||0,le=LE[id]||0,pa=(PA[id]||0)+(beat?.5:0)+(bee?.15:0);const dr=DROPC[id]||0;d+=dr;if(id==='head-smash')A+=2*Math.min(1,cr);if(id==='flying-leaf')A+=Math.min(1,cr);else if(id==='maple-dart')A+=3*Math.min(1,cr);if(k.fb)A--;
+      if(s==='muscletiger')A+=BURNU[id]||0;ub=Math.min(5,ub+(BURNU[id]||0));const g=(WET[id]||(wet?0:WETN[id]||0))+(id==='hydroblast'?Math.min(3,Math.floor(uses/2)):0);
+      if(id==='pure-water'||id==='wave-rush')le+=wet;else if(id==='converge-water'||id==='pure-water-variant')le+=Math.floor(wet/2);else if(id==='waterlog')bu+=v?wet:0;
+      if(id==='hydroblast'||id==='jump-step')WB+=g;if(s==='xuan-wu'&&v)WB+=wet;wet=0;gw(g);if(RANGED.has(id)&&(s==='echofrog'||s==='tadpuff'))gw(1);if((s==='loongster'||s==='shlump')&&eff(q,ds)>1){gw(2);if(s==='loongster')A++}
+      if(s==='squifu-variant'&&prev&&prev!==id)A++;if(s==='bowlguin-variant')S=Math.min(10,S+.55);if(id==='thunderclap')S=Math.min(10,S+Math.floor(D.pa));
+      if(id==='starchaser'&&s==='meteofly'&&!n)A+=2;if(fc>0){A+=.5;fc--}if(id==='fluttering-colors-variant')fc=5;
+      // debuffs on the boss, with what traits add
+      if((id==='blooming-flowers'||id==='thorns-cage'||id==='lily-bloom'))D.le=0;if(id==='dying-fire')D.bu=D.po=0;
+      if((s==='charlet'||s==='charwyn')&&bu)bu+=Math.min(1,bu);if((s==='blundird'||s==='dumbird')&&c===1)bu+=2;if((s==='florlet'||s==='florwyn')&&le)le+=Math.min(1,le);if(s==='fruflare'&&le)bu+=Math.min(1,le);
+      {const n=Math.min(1,dr+(DROP1.has(id)||id.startsWith('petal-vortex')?1:0));if(s==='frutafyre')le+=n;else if(s==='frutafyre-variant')pa+=n}
+      if(s==='glasnake'){bu+=.075;put('po',.075)}else if(s==='glasnake-variant'){pa+=.075;le+=.075}
+      put('bu',bu);put('po',b0);put('pa',pa);put('le',le);if(bu){if(flame)sw+=Math.min(1,bu);if(s==='infernadra')d+=Math.min(1,bu)}if(id==='fireblade-assault')sw+=Math.floor(D.bu/2);
+      if(id==='frost-claw-variant'){fr=Math.min(5,fr+Math.floor(fm/2));fm=0}
+      {const g=id==='ice-shard'&&W==='snow'?3:FROST[id]||0;fr=Math.min(5,fr+g+(g&&(s==='coldrake'||s==='frostdrake')?1:0))}if(SWIFT[id]){sw++;if(s==='raztrich'&&sw%2===0)A++}
+      if(id==='glaive-spin'){A+=blades;d+=blades}if(q==='Ice'){ice+=W==='snow'?2:1;if(gl)blades=Math.min(5,Math.floor(ice/2))}
+     if(id==='petal-vortex'){d+=D.le;A+=D.le}else if(id==='petal-vortex-variant'){d+=D.le;A+=D.le/2}else if(id==='gloves-off')A+=n%2?2:0;else if(id==='gloves-off-variant')A+=n%2?0:2;else if(DROP1.has(id)&&id!=='dragon-rage')d++;if(ATK1.has(id))A++;if(s==='raztrich-variant'){ag+=Math.max(0,A-A0);while(ag>=2){ag-=2;sw++}}A=thorn?D.le:lim(A);W=SETW[id]||W;F=SETF[id]||F};
+    if(gone){cast(M);if(pig)cast(M);return {tot,first,cost:0}}
+    const free=()=>{while(X&&ch>0){ch--;used();cast(X)}};
+    const ready=()=>{if(off()&&!(X&&X.id===O.id))return;if(f==='now')free();else if(f==='soon'&&ch>0&&!arm){ch--;arm=1;used()}};
+    const go=()=>{ready();for(let v,y;!(quick&&rst)&&(y=off(),S+1e-6>=(v=y?ocost(c):cost(c,N(M))));){S-=v;cast(y?O:M,v);ready()}};
+    // Pincock - Variant's trait uses the Flicker Skill once for free on entry
+    if(s==='pincock-variant'&&f){if(X){used();cast(X)}else{arm=1;used()}}
+    go();for(let q;!(quick&&rst)&&(q=e+iv()/(1+.1*SW()))<=t1+1e-6;){e=q;const bt=flip?ty(M,''):a[1];tot+=((a[0]+(gl?gl[0]*blades:0))*T1(bt)*(1+.05*um)*(wu&&c&&m[2]!==a[1]?.8:1)+(s==='imp-lipu'&&id==='imp-strike'&&c?5*T1('Dark'):0))*dm()*up*lv()*avg((bh>2?1:0)+bc());bn++;if(s==='branchling')bh=bh>2?1:bh+1;if(bee)put('pa',.15);else if(s==='glasnake'){put('bu',.075);put('po',.075)}else if(s==='glasnake-variant'){put('pa',.075);put('le',.075)}if(ly)bt==='Dark'?um++:fm++;S=Math.min(10,S+I.e+(gl?.1*blades:0)+(TM.jolkat||s==='jolkat'?.1*Math.min(1,D.pa):0)+(s==='solitinja'?.1*Math.min(1,D.bu):0));go()}
+    if(z&&nc>4*len)return null; // on paper this never stops
+    if(z&&(quick||t1<len))return quick&&!rst?null:{S:Math.min(10,S+(s==='stealbat'?1:s==='latteccino'&&!z.mem[s]?2:0)),mem:{...z.mem,[s]:en},D,wb:WB,wl:{...z.wl,[s]:WB},tr:TR,tl:{...z.tl,[s]:TR},up:s==='dancyduck-variant'?1.15:1,d:Math.min(5,d),fr,ch,ring,uses,t:quick?e:t1,tot,ice,rs,log,W,F,sk:c,A:sand?A:0,T:TM};
+    if(f==='late')free();
+    // Inspire: the strongest hits, never more uses than were ready by then
+    if(f==='inspire'){const on=new Set;for(const i of log.map((_,i)=>i).sort((p,q)=>log[q][0]-log[p][0])){on.add(i);let u=0;if(log.some((v,j)=>(u+=on.has(j))>v[1])||log[i][2])on.delete(i);else tot+=log[i][0]}uses+=on.size}
+    return {tot,first,uses,f,D,cost:shuf?cost(1,1):pig?cost(1,1):(A=wet=0,cost(0,0))}};
+   if(o.opts){if(!gone)for(const O of [null,...setters.filter(q=>q.id!==id&&q.ex!==mine&&!(SETW[q.id]?SETW[id]:SETF[id]))])for(let K=all?cost0:0;K<=(all?all[0]:0);K++)out.push({s,id,O,K,ex,name:k[0],lk:!mine?id:O&&!O.ex?O.id:'',reset:!!(RESET[id]||O&&RESET[O.id]),run:(f,z,t1,q)=>play(K,f,O,z,t1,q)});W=w0;F=f0;TM={};TR=TL=0;D={bu:0,po:0,pa:0,le:0};return}
+   const fs=o.by!=='f'?['']:['',...(o.fk==='inspire'||o.fk==='best'?['inspire','soon']:[]),...(ex&&(o.fk==='exert'||o.fk==='best')?['now','late']:[])];
+   const tries=(all?Array.from({length:all[0]-cost0+1},(_,j)=>cost0+j):[0]).flatMap(K=>{return [null,...(o.by==='f'?setters.filter(q=>q.id!==id&&q.ex!==mine&&!(SETW[q.id]?SETW[id]:SETF[id])):[])].flatMap(O=>{const b={...play(K,'',O),op:O,dark:night(M)};return fs.map(f=>f?{...play(K,f,O),first:b.first,cost:b.cost,op:O,dark:b.dark}:b)})});W=w0;F=f0;TM={};TR=TL=0;D={bu:0,po:0,pa:0,le:0};
+   for(const p of tries){const v=o.by==='f'?p.tot:o.by==='h'?p.first:p.first/p.cost;
+    if(!best||v>best.v)best={s,v,id,fk:p.uses?p.f==='soon'?'inspire':p.f:'',uses:p.uses,xn:ex&&id!==ex.id?ex.m[0]:'',name:k[0],op:p.op?[p.op.id,SK[p.op.id][0]]:null,type:p.dark?'Dark':m[2],sp:gone?k[3]:p.cost,hit:p.first,auto:a[0]*T1(a[1])*dropF(d0)*avg(bc()),more:!all&&!CR[id]&&!fb&&!(gl&&id==='glaive-spin')&&!ramp&&!res&&!KNOWN_IF.has(id)&&id!=='spinning-iceblade'&&id!=='swift-cyclone'&&!p.dark&&(MAYBE.has(id)||MORE.test((k[4]||'').replace(/reduc(e|ing) its (Attack|Defense) Level by \d( and Defense Levels by \d)?/g,'')))&&!ATK1.has(id)&&!wsp&&!(p.uses&&FLU.has(id))}}});
+  if(best)out.push(best)}
+ return o.opts?out:out.sort((p,q)=>q.v-p.v)};
+// team ranking. SP, Flicker energy, weather, field and what is on the boss are shared; a Lumi's own boosts end when it leaves. First switch at 15 s, then every 12 s
+const KIN=[['crysion','skollfang'],['muscledog','cyclodoge'],['bloom','thornbloom'],['ennefox','storm-ennefox'],['nimbuselk','lilirius','rainbowdeer'],['stealbat','lunalarc'],['mustinja','solitinja'],['unicorn','noxcorn'],['stina','princess-stina']],
+ kind=s=>{const b=s.replace(/-variant$/,'');return KIN.find(k=>k.includes(b))?.[0]||b};
+// plans found so far for the same boss and settings, so a search with "Must include" and one without help each other
+let KNOWN={};const found=({inc,out,...o})=>{const k=JSON.stringify([o,[...out].sort(),['ca','cdf','chp','sa','sd','sh','cdm'].map(n)]);if(KNOWN.k!==k)KNOWN={k,m:new Map};return KNOWN.m};
+const teams=async(o,live,say)=>{
+ const len=120,wd=o.raw||1,pause=()=>new Promise(r=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}),every=ranked({...o,by:'f',opts:1}).filter(q=>!o.out.has(q.s)),
+  // a variant that fights exactly like another Lumi is searched once and swapped in at the end
+  look=s=>{const x=DB[s],I=x[7];return JSON.stringify([x[1],x[2],kind(s),I.i,I.e,I.t?.[0],every.filter(q=>q.s===s).map(q=>[q.id,q.K,q.O?.id])])},seen={},same=[...new Set([o.inc,...every.map(q=>q.s)])].filter(s=>{if(!s||!every.some(q=>q.s===s))return false;const k=look(s);return seen[k]?false:seen[k]=1}),all=every.filter(q=>same.includes(q.s)),fin=found(o),
+  flags=m=>({ice:m.filter(s=>s==='*Ice'||DB[s]?.[1].includes('Ice')).length,dark:m.filter(s=>s==='*Dark'||DB[s]?.[1].includes('Dark')).length,types:new Set(m.flatMap(s=>s[0]==='*'?[s.slice(1)]:DB[s][1])).size,grass:m.filter(s=>DB[s]?.[1].includes('Grass')).length,otter:m.filter(s=>/^otter/.test(s)).length,fia:m.filter(s=>FIA.has(s)).length,leafkat:m.includes('leafkat'),jolkat:m.includes('jolkat'),qing:m.includes('qing-long'),glacirin:m.includes('glacirin'),geniphant:m.includes('geniphant')}),
+  zero=()=>({mem:{},D:{bu:0,po:0,pa:0,le:0},wb:0,wl:{},tr:0,tl:{},up:1,S:3,d:0,A:0,tot:0,sk:0,ice:0,fr:0,ch:1,ring:0,uses:0,t:0,rs:{},log:[],W:o.w,F:o.f,T:{}}),
+  fits=(m,s)=>m.includes(s)||m.length<3&&!m.some(k=>kind(k)===kind(s)),
+  ok=(n,q)=>q.s!==n.segs.at(-1)?.q.s&&fits(n.mem,q.s)&&!(q.lk&&n.lk[q.s]&&n.lk[q.s]!==q.lk),
+  add=(n,q,f,t1,quick)=>{const mem=n.mem.includes(q.s)?n.mem:[...n.mem,q.s],z=q.run(f,{...n.z,T:flags(mem)},t1,quick);return z&&{z,mem,lk:q.lk?{...n.lk,[q.s]:q.lk}:n.lk,segs:[...n.segs,{q,t:n.z.t,dt:quick||t1>=len?0:t1-n.z.t,quick}]}},
+  done=(n,q,f)=>{const r=add(n,q,f,len);if(!r)return 0;r.f=f;r.v=r.z.tot;const k=[...r.mem].sort().join()+f;if(!(fin.get(k)?.v>=r.v))fin.set(k,r);return r.v};
+ if(o.inc&&!every.some(q=>q.s===o.inc))return [];
+ const redo=(r,mem,f=r.f)=>{let z=zero(),segs=[];for(const [i,g] of r.segs.entries()){const t=z.t,end=i===r.segs.length-1;if(!end&&!g.quick&&t+g.dt>=len-1)return null;z=g.q.run(f,{...z,T:flags(mem)},end||g.quick?len:t+g.dt,!end&&g.quick);if(!z)return null;segs.push({...g,t})}return {...r,segs,z,mem,f,v:z.tot}};
+ // who can stand in for a Lumi: itself or its variant
+ const kin={};for(const s of new Set(every.map(q=>q.s)))(kin[kind(s)]??=[]).push(s);
+ const swap=(r,s,s2)=>{if(s===s2)return r;const segs=r.segs.map(g=>g.q.s!==s?g:{...g,q:every.find(q=>q.s===s2&&q.id===g.q.id&&q.K===g.q.K&&q.O?.id===g.q.O?.id)});return segs.some(g=>!g.q)?null:redo({...r,segs},r.mem.map(m=>m===s?s2:m))};
+ const start=(mem=[])=>({z:zero(),mem,lk:{},segs:[]});let step=0;const modes=o.fk==='best'?['now','late','inspire']:o.fk==='inspire'?['inspire']:o.fk==='exert'?['now','late']:[''],alt={inspire:'soon'};let tick=performance.now();const rest=async()=>{if(performance.now()-tick>30){await pause();tick=performance.now()}return live()};
+ const sig=z=>[z.W,z.F,Math.round(z.fr),Math.round(z.d),(z.D.bu>.5)+(z.D.po>.5)+(z.D.pa>.5)+(z.D.le>.5),z.ch,Math.min(3,z.tr),z.up].join(),pools={};
+ const grow=(n,list,f)=>{const out=[];for(const q of list){if(!ok(n,q))continue;done(n,q,f);if(q.reset){const r=add(n,q,f,len,true);if(r&&r.z.t<len-5)out.push(r)}const t0=n.z.t+(!n.segs.length?15:n.segs.at(-1).q.s==='monk-rootie-steed-holo'?9:12);for(const j of [0,12,24,48]){if(t0+j>=len-4)break;const r=add(n,q,f,t0+j);if(r)out.push(r)}}return out};
+ // keep the best few of each situation, then the ones with the best finish
+ const trim=async(a,size,f,ends,wide=3)=>{const b={},c={};for(const n of a)(b[sig(n.z)]??=[]).push(n);
+  a=Object.values(b).flatMap(l=>{const m={};return l.sort((x,y)=>y.z.tot+y.z.S*2e4-x.z.tot-x.z.S*2e4||0).filter(n=>{const k=n.z.t;return (m[k]=(m[k]||0)+1)<=4*wd})});
+  for(const n of a){if(!await rest())return [];n.e=Math.max(0,...ends.filter(q=>ok(n,q)).map(q=>done(n,q,f)))}
+  a.sort((x,y)=>y.e-x.e);const keep=n=>{const k=n.mem.join();return (c[k]=(c[k]||0)+1)<=wide};
+  return o.inc?[...a.filter(n=>n.mem.includes(o.inc)&&keep(n)).slice(0,size),...a.filter(n=>!n.mem.includes(o.inc)&&n.mem.length<3&&keep(n)).slice(0,size/2)]:a.filter(keep).slice(0,size)};
+ // turn by turn: every plan so far, one switch longer
+ const more=async(beam,pool,size,f,ends,wide)=>{for(let lvl=1;beam.length&&lvl<(wd>1?6:5);lvl++){const raw=[];for(const n of beam){raw.push(...grow(n,pool,f));if(!await rest())return}beam=await trim(raw,size,f,ends,wide)}};
+ // an empty place: someone who helps from the bench, or the Lumi asked for
+ const finish=async()=>{
+ let list=[...fin.values()].sort((a,b)=>b.v-a.v);const inc=o.inc,has=new Map,put=r=>{const k=[...r.mem].sort().join();if(!(has.get(k)?.v>=r.v))has.set(k,r)};
+ if(inc)list=[...list.filter(r=>r.mem.includes(inc)).slice(0,300),...list.filter(r=>!r.mem.includes(inc)&&fits(r.mem,inc)).slice(0,100)];
+ for(let r of list.slice(0,400)){if(!await rest())return;r=redo(r,r.mem)||r;for(const f of modes.flatMap(m=>[m,alt[m]]))if(f&&f!==r.f){const b=redo(r,r.mem,f);if(b&&b.v>r.v)r=b}if(r.mem.length<3){const need=r.segs.flatMap(g=>[g.q.id,g.q.O?.id,g.q.ex?.id]),c=inc&&!r.mem.includes(inc)?[inc]:[...(['glacirin','geniphant'].filter(s=>all.some(q=>q.s===s))),...(r.z.D.le>.5?['leafkat']:[]),...(r.z.D.pa>.5?['jolkat','qing-long']:[]).filter(s=>all.some(q=>q.s===s)),...(need.includes('frostspike')?['*Ice']:[]),...(need.includes('dark-star-ray')?['*Dark']:[])];
+   for(const s of new Set(c))if(!r.mem.includes(s)&&fits(r.mem,s)){const b=redo(r,[...r.mem,s]);if(b&&b.v>r.v*1.001)put(b)}}if(!inc||r.mem.includes(inc))put(r)}
+ // the best teams once more, trying every other skill each Lumi could use at each turn. The plainer plan wins a tie
+ const plain=r=>r.segs.filter(g=>g.q.O).length;
+ for(const [k,r0] of [...has].sort((a,b)=>b[1].v-a[1].v).slice(0,90)){let r=r0;for(let go=1,n=0;go&&n<3;n++){go=0;for(let i=0;i<r.segs.length;i++)for(const q of all){if(q.s!==r.segs[i].q.s||q===r.segs[i].q)continue;if(r.segs[i].quick&&!q.reset)continue;const segs=r.segs.map((g,j)=>j===i?{...g,q}:g);if(new Set(segs.filter(g=>g.q.s===q.s&&g.q.lk).map(g=>g.q.lk)).size>1)continue;const b=redo({...r,segs},r.mem);if(b&&(b.v>r.v+1||b.v>r.v-1&&plain(b)<plain(r))){r=b;go=1}}if(!await rest())return}has.set(k,r)}
+ // the same plan with a member's variant in its place, if it has the same skills
+ for(const r of [...has.values()].sort((a,b)=>b.v-a.v).slice(0,60))for(const s of r.mem)for(const s2 of kin[kind(s)]||[])if(s2!==s&&s!==inc){const b=swap(r,s,s2);if(b)put(b)}
+ // a team is only listed when nobody in it is dead weight
+ const L=[...has.values()].sort((a,b)=>b.v-a.v),out=[];for(const r of L){if(!out.some(p=>p.v>=r.v&&p.mem.length<r.mem.length&&p.mem.every(s=>r.mem.includes(s))))out.push(r);if(out.length===(o.max||50))break}
+ return out};
+ for(const f of modes){
+  // skills worth trying: the best finishers in a range of situations, and whatever sets those up
+  const pool=new Set,cuts=[{},{d:5},{fr:5},{uses:6},{W:'snow',fr:5,ice:8,d:3},{tr:3,d:3},{D:{bu:5,po:5,pa:5,le:5}},...['sun','snow','night','storm','rain'].map(W=>({W})),...['grass','star','elec'].map(F=>({F}))];let ends=[];
+  for(const [i,c] of cuts.entries())for(const t of [15,len*.65]){const z={...zero(),S:6,t,...c},n={},top=all.map(q=>[q,q.run(f,{...z,T:flags([q.s])},len)?.tot||0]).sort((a,b)=>b[1]-a[1]).filter(([q])=>(n[q.s]=(n[q.s]||0)+1)<2).slice(0,14*wd).map(a=>a[0]);top.forEach(q=>pool.add(q));if(i<6)ends.push(...top.slice(0,4));if(!await rest())return}
+  ends=[...new Set(ends)];
+  pools[f]=pool;
+  if(o.inc)all.filter(q=>q.s===o.inc).forEach(q=>pool.add(q));
+  let raw=[];for(const q of all){raw.push(...grow(start(),[q],f));if(!await rest())return}{const b={};for(const n of [...raw].sort((x,y)=>y.z.tot-x.z.tot)){const k=[n.z.W,n.z.F,n.z.fr,n.z.d,Math.min(3,n.z.tr),n.z.up].join();if((b[k]=(b[k]||0)+1)<3)pool.add(n.segs[0].q)}}
+  await more(await trim(raw,30*wd,f,ends),pool,30*wd,f,ends);
+  if(!live())return;
+  say(++step/modes.length)}
+ // the best teams once more, each on its own, so plans where a Lumi comes back are not crowded out
+ for(const r of [...fin.values()].sort((a,b)=>b.v-a.v).filter(r=>r.mem.length>1&&(!o.inc||r.mem.includes(o.inc))).slice(0,40*wd)){const f=r.f;const own=all.filter(q=>r.mem.includes(q.s)),ends=[...pools[f]].filter(q=>r.mem.includes(q.s));await more(await trim(own.flatMap(q=>grow(start(),[q],f)),12*wd,f,ends,99),own,12*wd,f,ends,99);if(!live())return;
+  // and with a helper on the bench from the start
+  if(r.mem.length===2)for(const h of ['geniphant','glacirin',...(own.some(q=>q.id==='frostspike'||q.O?.id==='frostspike'||q.ex?.id==='frostspike')?['*Ice']:[])])if((h[0]==='*'||all.some(q=>q.s===h))&&fits(r.mem,h)&&(!o.inc||r.mem.includes(o.inc)))await more(await trim(own.flatMap(q=>grow(start([h]),[q],f)),8*wd,f,ends,99),own,8*wd,f,ends,99)}
+ return finish()};
+const RID=['rv','ri','rx','rb','rl','r1','r2','rw','rf','rk','rfk','rs','ry','rt','rq'];
+let run=0,wait;
+const outs=()=>$('rx').value.split(',').filter(s=>DB[s]);
+const fill=L=>{$('tmb').closest('.scroll').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>`).join('')}${r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td><b>${fmt(r.v)}</b></td><td><ol>${r.segs.map(g=>`<li><b>${Math.floor(Math.round(g.t)/60)}:${String(Math.round(g.t)%60).padStart(2,'0')}</b>${E(DB[g.q.s][0])}: ${skl(g.q.id,g.q.name)}${g.q.O?`<span class="note">after ${E(SK[g.q.O.id][0])}</span>`:''}</li>`).join('')}</ol></td><td>${r.f?`${/^i|^s/.test(r.f)?'Inspire':'Exert'}, ${r.z.uses} ${r.z.uses===1?'use':'uses'}${r.f==='late'?'<br><span class="note">saved for the end</span>':''}`:'-'}</td></tr>`).join('')};
+const drawTeams=()=>{const v=i=>$(i).value,me=++run,live=()=>me===run&&!$('p4').hidden,inc=byName[v('ri').trim().toLowerCase()],out=new Set(outs());clearTimeout(wait);
+ $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
+ $('rc').textContent='Looking for teams…';$('tmb').closest('.scroll').style.opacity=.45;
+ wait=setTimeout(async()=>{const L=await teams({b:v('rb'),l:Math.max(1,n('rl')),t1:v('r1'),t2:v('r2'),w:v('rw'),f:v('rf'),stars:n('rs'),fk:v('rfk'),inc,out},live,p=>{if(live()&&p<1)$('rc').textContent=`Looking for teams… ${Math.round(p*100)}%`});if(!L||!live())return;
+  $('tmb').closest('.scroll').style.opacity='';$('rc').textContent=v('ri').trim()&&!inc?`No Lumi is called "${v('ri').trim()}", so these are the best teams of all.`:L.length?`The best ${L.length} teams${inc?` with ${DB[inc][0]}`:''}.`:inc?`${DB[inc][0]} cannot be ranked yet: its stats or a skill that works in a team are missing.`:'No team found.';
+  fill(L)},60)};
+// name boxes with a pick list. Nothing is searched until a Lumi is picked
+const picker=(id,done)=>{const box=$(id),list=$(id+'l');let opts=[],at=0,was='';
+ const mark=k=>{at=k;[...list.children].forEach((o,i)=>o.classList.toggle('at',i===k));const o=opts.length?list.children[k]:null;if(o){box.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'})}else box.removeAttribute('aria-activedescendant')},
+  hide=()=>{list.hidden=true;box.setAttribute('aria-expanded','false');box.removeAttribute('aria-activedescendant')},
+  show=q=>{q=q.trim().toLowerCase();const n=s=>DB[s][0].toLowerCase();opts=ids.filter(s=>n(s).includes(q)).sort((a,b)=>(q?n(b).startsWith(q)-n(a).startsWith(q):0)||n(a).localeCompare(n(b)));
+   list.innerHTML=opts.map((s,k)=>`<div role="option" id="${id}${k}" data-pick="${s}" aria-selected="false">${pic(s,'sm')}${E(DB[s][0])}</div>`).join('')||'<p>No Lumi has that name.</p>';list.hidden=false;box.setAttribute('aria-expanded','true');if(q)mark(0);else at=-1},
+  pick=s=>{hide();box.value=was=done(s)};
+ box.addEventListener('focus',()=>{was=box.value});
+ box.addEventListener('click',()=>{if(list.hidden){box.select();show('')}});
+ box.addEventListener('input',()=>show(box.value));
+ box.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(list.hidden)show('');else if(opts.length)mark(at<0?0:(at+(k==='ArrowDown'?1:-1)+opts.length)%opts.length)}else if(k==='Enter'&&!list.hidden){e.preventDefault();if(!box.value.trim())pick(opts[at]||'');else if(opts[at])pick(opts[at])}else if(k==='Escape'&&!list.hidden){e.preventDefault();hide();box.value=was}});
+ list.addEventListener('mousedown',e=>e.preventDefault());
+ list.addEventListener('click',e=>{const o=e.target.closest('[data-pick]');if(o)pick(o.dataset.pick)});
+ // leaving the box: cleared, or a name that fits, counts as picked
+ box.addEventListener('blur',()=>{if(list.hidden)return;const q=box.value.trim();if(!q){hide();if(was)pick('')}else if(q!==was&&opts.length)pick(byName[q.toLowerCase()]||opts[0]);else{hide();box.value=was}})};
+picker('ri',s=>{$('ri').value=s?DB[s][0]:'';if(s)$('rx').value=outs().filter(q=>q!==s).join();drawRank();save();return $('ri').value});
+picker('rxi',s=>{if(s){$('rx').value=[...new Set([...outs(),s])].join();if(byName[$('ri').value.toLowerCase()]===s)$('ri').value='';drawRank();save()}return ''});
+$('rxc').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b)return;$('rx').value=outs().filter(s=>s!==b.dataset.back).join();drawRank();save();$('rxi').focus()});
+const drawRank=()=>{const v=i=>$(i).value,by=v('rk'),q=v('rq').trim().toLowerCase(),any=v('rb')==='level',tm=v('rv')==='t';$('r1x').hidden=$('r2x').hidden=!any;for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;if(tm){$('rfkx').hidden=false;return drawTeams()}run++;clearTimeout(wait);const fl=by==='f'&&!!v('rfk');$('rfkx').hidden=by!=='f';$('rkf').hidden=!fl;
+ const all=ranked({b:v('rb'),l:Math.max(1,n('rl')),t1:v('r1'),t2:v('r2'),w:v('rw'),f:v('rf'),stars:n('rs'),by,fk:v('rfk')}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
+ const r=all.filter(r=>{const x=DB[r.s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!q||x[0].toLowerCase().includes(q))});
+ $('rkl').textContent={f:'Total damage',h:'Per SP',s:'Per SP'}[by];
+ $('rc').textContent=(r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}.`:'No Lumi matches.')+(left?` ${left} more cannot be ranked until their stats are recorded.`:'');
+ $('rkb').innerHTML=r.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button></td><td><b>${by==='f'?fmt(r.v):+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div>${r.op?`<div class="note">after ${E(r.op[1])}</div>`:''}</td><td>${/^\d+$/.test(r.sp)?r.sp:E(r.sp||'?')}</td><td>${fmt(r.hit)}</td><td>${fmt(r.auto)}</td>${fl?`<td>${r.fk?`${r.fk==='inspire'?'Inspire':'Exert'}, ${r.uses} ${r.uses===1?'use':'uses'}${r.fk!=='inspire'&&r.xn?`<br><span class="note">on ${E(r.xn)}</span>`:''}`:'-'}</td>`:''}</tr>`).join('')};
 const none='Not recorded yet',lumis=a=>`<ul class="ls">${a.map(s=>`<li><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button></li>`).join('')}</ul>`;
 const lumiCard=s=>{const ev=evo(s);const x=DB[s],I=x[7],a=auto(s),q=v=>v||'?';
  return `<div class="head">${pic(s,'')}<div><h3 id="ch" tabindex="-1">${E(x[0])}</h3><p>${els(x[1])||'Types not recorded yet'}</p>${I.y?`<span class="tag">${I.y}</span> `:''}${I.o?`<span class="tag">${E(reg(s))}</span>`:''}${I.u?` <span class="tag">${I.u}</span>`:''}${I.w?` <span class="tag">${I.w}</span>`:''}</div></div>
@@ -530,6 +868,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.use){closeFrom(0);$('move').value=d.use;setMove();draw();save();document.querySelector('[name=mvp]:checked')?.focus({preventScroll:true})}});
 let tab;
 $('kt').innerHTML='<option value="">All types</option>'+T.map(t=>`<option>${t}</option>`).join('');
+$('rt').innerHTML='<option value="">All types</option>'+T.map(t=>`<option>${t}</option>`).join('');$('r1').innerHTML=$('b1').innerHTML;$('r2').innerHTML=$('b2').innerHTML;
+if(S.r)RID.forEach(k=>{if(k in S.r)$(k).value=S.r[k]});
 draw();drawDb();drawSk();
 {const by=f=>ids.filter(s=>f(DB[s][7],DB[s]));
 const G=[
@@ -547,12 +887,19 @@ const G=[
 ['Missing attack details','Needs its basic attack, and the SP cost, type and power of Gift Delivery.',['gifrrel']],
 ['Headless Knight','Headless is a special Lumi with unique effects.',['headless-knight']],
 ['Where to get them'],
-['No "Obtained from" tag','How to get these is not recorded.',by(I=>['Variant','Holo','Aura','Royal'].includes(I.y)&&!I.w),1]];
-const ls=a=>`<ul class="ls">${a.map(x=>`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season not recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
+['No "Obtained from" tag','How to get these is not recorded.',by(I=>['Variant','Holo','Aura','Royal'].includes(I.y)&&!I.w),1],
+['Still to test'],
+['Skills that spend all SP','Damage and Flicker energy at each SP amount.',['luna-magic','poker-phantom','cheers','ketchup','tomato-juice']],
+['Avalanche','Extra hits for each debuff on the boss, and how much weaker each one is.',['avalanche']],
+['Skills that grow with Flicker Skill uses','Damage gained per use.',['starfall','petalfall-dance']],
+['Damage traits','Each needs a Lumi at level 10 with the ascension.',['zoricate','raztrich','infernadra','wukong-dogdon','shriegon']],
+['Flicker energy traits','Each needs a Lumi at level 10 with the ascension.',['squitails','geniphant']],
+['Flicker energy skill','Should give 10 extra Flicker energy.',['starry-dream']]];
+const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season not recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${h}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${h}</h2>`).join('');
-const TB=[1,3,2];tab=k=>{const same=!$('p'+k).hidden;for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0)};
+const TB=[1,4,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0)};
 TB.forEach(k=>$('t'+k).onclick=()=>tab(k));
-document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=TB.findIndex(i=>!$('p'+i).hidden),k=TB[(c+(e.key==='ArrowRight'?1:2))%3];tab(k);$('t'+k).focus()}});}
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=TB.findIndex(i=>!$('p'+i).hidden),k=TB[(c+(e.key==='ArrowRight'?1:TB.length-1))%TB.length];tab(k);$('t'+k).focus()}});}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
