@@ -1,0 +1,1135 @@
+[
+ {
+  "name": "Sundoll",
+  "mode": "Boss Challenge",
+  "types": [
+   "Grass"
+  ],
+  "levels": [
+   105,
+   145,
+   185
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Sunshine",
+    "text": "While User is on the team and not defeated, if the weather is Harsh Sunlight, damage taken by all allied Lumi (field + bench) is reduced by 15%."
+   }
+  ],
+  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
+  "basic_attack": {
+   "type": null,
+   "power": null
+  },
+  "skills": [
+   {
+    "name": "Sunny Day",
+    "type": "Grass",
+    "power": 0,
+    "sp": 3,
+    "text": "Restores 20% of Max HP to an allied Lumi with the lowest HP on the field, increasing its Defense Level by 1 in Harsh Sunlight."
+   },
+   {
+    "name": "Photosynthesis",
+    "type": "Grass",
+    "power": 120,
+    "sp": 8,
+    "text": "Grows plants to attack target enemy Lumi. Reduces SP cost by 3 in Harsh Sunlight."
+   },
+   {
+    "name": "Clear Skies",
+    "type": "Fire",
+    "power": 40,
+    "sp": 5,
+    "text": "Changes weather to Harsh Sunlight, attacks all enemy Lumi (field), and applies 1 stack(s) of Burn to all enemy Lumi (field)."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Squeekick - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lynxtal - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Frostdrake",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Coldrake",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lynxtal",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lynxling",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Kycrow",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Barcrow",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Squeekick",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Zipcub",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Prismfly - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Emperor Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sujen",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Holo",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rootie",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pigsy Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sandy Sujen",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Wukong Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Monk Rootie & Steed Holo",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Imp Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": null,
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "open until about 7:55 AM Pacific, 2026-12-24"
+  },
+  "test_hits": [],
+  "cabinet": null,
+  "picture": null,
+  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
+  "read_on": "2026-12-24"
+ },
+ {
+  "name": "Rimedeer",
+  "mode": "Boss Challenge",
+  "types": [
+   "Ice"
+  ],
+  "levels": [
+   115,
+   155,
+   195
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Spirit of Snow",
+    "text": "When taking skill damage, applies 1 stack(s) of Frostbite to the attacker."
+   }
+  ],
+  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" Team of 3 Lumis. Score is determined by the damage dealt.",
+  "basic_attack": {
+   "type": null,
+   "power": null
+  },
+  "skills": [
+   {
+    "name": "Frostspike",
+    "type": "Ice",
+    "power": 40,
+    "sp": 6,
+    "text": "For each of your Ice-type Lumi, this skill costs 1 less SP. Changes weather to Snow, attacks all enemy Lumi (field), and applies 1 stack(s) of Frostbite to them."
+   },
+   {
+    "name": "Ice Shard",
+    "type": "Ice",
+    "power": 20,
+    "sp": 4,
+    "text": "Unleashes ice shards at target enemy Lumi, applying 1 stack(s) of Frostbite or 3 stacks if in Snow."
+   },
+   {
+    "name": "Avalanche",
+    "type": "Ice",
+    "power": 25,
+    "sp": 3,
+    "text": "Attacks target enemy Lumi. Each of its debuffs grants 1 extra attack(s). Each extra attack deals 20% less DMG."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Beatweet - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Squifu - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glimmerfly",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glowfly",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Squifu",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Squitails",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Geozard",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Voltazard",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Beatweet",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Burgercat",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Prismfly",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gifrrel",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehorn",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Berrihorn",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Men",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Man",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehawk",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Socklette",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Giftrab",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Snowbun",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Koi Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Gray Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Cow Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Black Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Siamese Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Orange Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Calico Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Pink Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": false
+    },
+    {
+     "name": "Prismfly - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Emperor Dogdon",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sujen",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Holo",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rootie",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pigsy Lipu",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sandy Sujen",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Wukong Dogdon",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Monk Rootie & Steed Holo",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Imp Lipu",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": "Team badge read \"Score +100%\" with one bonus Lumi in the team. Total with two or three not seen yet.",
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "open until about 7:30 AM Pacific, 2026-12-31"
+  },
+  "test_hits": [],
+  "cabinet": null,
+  "picture": null,
+  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
+  "read_on": "2026-12-24"
+ },
+ {
+  "name": "Barcrow",
+  "mode": "Boss Challenge",
+  "types": [
+   "Brawler"
+  ],
+  "levels": [
+   60,
+   100,
+   140
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Training",
+    "text": "When a skill deals counter DMG, all allied Lumi (field + bench) gain 1 stack(s) of Training."
+   }
+  ],
+  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
+  "basic_attack": {
+   "type": null,
+   "power": null
+  },
+  "skills": [
+   {
+    "name": "Swift Strike",
+    "type": "Steel",
+    "power": 50,
+    "sp": 4,
+    "text": "Attacks target enemy Lumi. User gains 1 stack(s) of Swift."
+   },
+   {
+    "name": "Warm Up",
+    "type": "Brawler",
+    "power": 0,
+    "sp": 3,
+    "text": "Increases User's Attack Level by 2."
+   },
+   {
+    "name": "Focus Blast",
+    "type": "Brawler",
+    "power": 70,
+    "sp": 5,
+    "text": "Unleashes a gas bomb at target enemy Lumi. When User's Attack Level is above 0, each level reduces SP cost by 1. Reduces User's Attack Level by 1 after use."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Cheruryn - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Raztrich - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cheruryn",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cherubud",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Babyshell",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Girlshell",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rodcrow",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Raztrich",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Garwing",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Garlet",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cheruryndra",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Prismfly - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Emperor Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sujen",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Holo",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rootie",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pigsy Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sandy Sujen",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Wukong Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Monk Rootie & Steed Holo",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Imp Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": null,
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "expired; challenge button still active"
+  },
+  "test_hits": [],
+  "cabinet": null,
+  "picture": null,
+  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
+  "read_on": "2026-12-24"
+ },
+ {
+  "name": "Meteofly",
+  "mode": "Boss Challenge",
+  "types": [
+   "Psychic",
+   "Flying"
+  ],
+  "levels": [
+   85,
+   125,
+   165
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Star Wish",
+    "text": "Performs a Psychic-type attack at 35 Power on target enemy Lumi upon entry, and makes User fall Asleep. Restores 20% of Max HP to User when Asleep expires."
+   }
+  ],
+  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
+  "basic_attack": {
+   "type": null,
+   "power": null
+  },
+  "skills": [
+   {
+    "name": "Starchaser",
+    "type": "Psychic",
+    "power": 80,
+    "sp": 6,
+    "text": "Attacks target enemy Lumi. If User is Asleep, increases User's Attack Level by 2 and Defense Level by 2, and removes Asleep."
+   },
+   {
+    "name": "Nightdome",
+    "type": "Psychic",
+    "power": 40,
+    "sp": 5,
+    "text": "Changes weather to Nightfall, attacks all enemy Lumi (field), and applies Asleep to all Lumi on the field."
+   },
+   {
+    "name": "Wind Bullet",
+    "type": "Flying",
+    "power": 55,
+    "sp": 4,
+    "text": "Unleashes a wind bullet at target enemy Lumi, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Stellarion - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Bowlguin - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Batrix",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Nibbat",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Stellarion",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sagittot",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pycrow",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Ohmcrow",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Moonbaa",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Stormhog",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sythbat",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sagittron",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Prismfly - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Emperor Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sujen",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Holo",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rootie",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pigsy Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sandy Sujen",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Wukong Dogdon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Monk Rootie & Steed Holo",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Imp Lipu",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": null,
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "expired; challenge button still active"
+  },
+  "test_hits": [],
+  "cabinet": null,
+  "picture": null,
+  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
+  "read_on": "2026-12-24"
+ },
+ {
+  "name": "Screamhog",
+  "mode": "Boss Challenge",
+  "types": [],
+  "levels": [],
+  "passives": [],
+  "rules": null,
+  "basic_attack": {
+   "type": null,
+   "power": null
+  },
+  "skills": [],
+  "stats_shown": null,
+  "score_bonus": null,
+  "test_hits": [],
+  "cabinet": null,
+  "picture": null,
+  "source_screen": "Arena > Boss Challenge, still locked; opens about 8 AM Pacific on 2026-12-24",
+  "read_on": "2026-12-24"
+ }
+]

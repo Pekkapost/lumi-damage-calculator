@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "skills_file": "skill-database.json",
  "priority": "Only the in-game Gallery, the user's own Lumis and values the user gave. No fan site data.",
  "notes": [
@@ -1526,34 +1526,73 @@
   "berrihorn": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Berrihorn_140001.png",
    "name": "Berrihorn",
-   "types": [],
+   "types": [
+    "Grass",
+    "Ice"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 83,
+    "atk": 80,
+    "def": 96,
+    "hp": 95,
+    "work": 61
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Grass",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Evergreen Blessing",
+    "description": "For every 5 Basic Attack(s) User takes, it gains 1 stack(s) of Bud. For every 1 instance(s) of Skill DMG taken, it gains 1 stack(s) of Thriving."
+   },
+   "exclusive_skill": {
+    "name": "Berry Leap",
+    "sp_cost": "4 SP",
+    "type": "Grass",
+    "power": 60,
+    "skill_id": "berry-leap"
+   },
+   "learnable_skills": [
+    {
+     "name": "Berry Missile",
+     "skill_id": "berry-missile"
+    },
+    {
+     "name": "Leech Seed",
+     "skill_id": "leech-seed"
+    },
+    {
+     "name": "Hail",
+     "skill_id": "hail"
+    },
+    {
+     "name": "Avalanche",
+     "skill_id": "avalanche"
+    },
+    {
+     "name": "Ice Shard",
+     "skill_id": "ice-shard"
+    },
+    {
+     "name": "Frost Crystal",
+     "skill_id": "frost-crystal"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 61,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": null,
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": null,
    "evolution": {
@@ -1721,6 +1760,77 @@
     "source": "the user",
     "evolves": false
    }
+  },
+  "black-sharkitty": {
+   "image": "lumi-pictures/Black-Sharkitty.jpg",
+   "name": "Black Sharkitty",
+   "types": [
+    "Dark"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 87,
+    "atk": 98,
+    "def": 98,
+    "hp": 88,
+    "work": 64
+   },
+   "basic_attack": {
+    "type": "Dark",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Into the Abyss",
+    "description": "While User is on the team and not defeated, it gains 2 Cat Treat(s) whenever your Lumi use a skill. Whenever a Cat Treat is consumed, the current Lumi restores 2% HP."
+   },
+   "exclusive_skill": {
+    "name": "Shadow Bite",
+    "sp_cost": "30% Max HP",
+    "type": "Dark",
+    "power": 30,
+    "skill_id": "shadow-bite"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Shadow Ball",
+     "skill_id": "shadow-ball"
+    },
+    {
+     "name": "Warm Up",
+     "skill_id": "warm-up"
+    },
+    {
+     "name": "Call for Help",
+     "skill_id": "call-for-help"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Poison Swamp",
+     "skill_id": "poison-swamp"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 64,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
   },
   "blazelym": {
    "image": "lumi-gallery-data/images/Blazelym_109401.png",
@@ -3134,6 +3244,77 @@
     "source": "the user",
     "evolves": false
    }
+  },
+  "calico-sharkitty": {
+   "image": "lumi-pictures/Calico-Sharkitty.jpg",
+   "name": "Calico Sharkitty",
+   "types": [
+    "Light"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 85,
+    "atk": 66,
+    "def": 66,
+    "hp": 76,
+    "work": 132
+   },
+   "basic_attack": {
+    "type": "Light",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Calico Chew",
+    "description": "When assigned to Beverage Stand, Chewy Corn Munch crafting speed +45%."
+   },
+   "exclusive_skill": {
+    "name": "Calico Headbutt",
+    "sp_cost": "4 SP",
+    "type": "Light",
+    "power": 60,
+    "skill_id": "calico-headbutt"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Wave",
+     "skill_id": "wave"
+    },
+    {
+     "name": "Luster Ball",
+     "skill_id": "luster-ball"
+    },
+    {
+     "name": "Sanctify",
+     "skill_id": "sanctify"
+    },
+    {
+     "name": "Tidal Surge",
+     "skill_id": "tidal-surge"
+    },
+    {
+     "name": "Blinding Light",
+     "skill_id": "blinding-light"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 132,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
   },
   "capy": {
    "image": "lumi-gallery-data/images/Capy_100101.png",
@@ -4900,6 +5081,77 @@
     ],
     "source": null
    }
+  },
+  "cow-sharkitty": {
+   "image": "lumi-pictures/Cow-Sharkitty.jpg",
+   "name": "Cow Sharkitty",
+   "types": [
+    "Normal"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 85,
+    "atk": 66,
+    "def": 66,
+    "hp": 76,
+    "work": 132
+   },
+   "basic_attack": {
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Moo Berry",
+    "description": "When assigned to Beverage Stand, Berry Cheesy Delight crafting speed +45%."
+   },
+   "exclusive_skill": {
+    "name": "Cow Headbutt",
+    "sp_cost": "4 SP",
+    "type": "Normal",
+    "power": 60,
+    "skill_id": "cow-headbutt"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Baton Pass",
+     "skill_id": "baton-pass"
+    },
+    {
+     "name": "Charge Up",
+     "skill_id": "charge-up"
+    },
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Swift Strike",
+     "skill_id": "swift-strike"
+    },
+    {
+     "name": "Polish",
+     "skill_id": "polish"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 132,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
   },
   "crackle": {
    "image": "lumi-gallery-data/images/Crackle_116501.png",
@@ -9208,20 +9460,20 @@
     "work": 66
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Fire",
+    "atk_regen": 0.7,
+    "power": 9,
+    "atk_interval": 0.9
    },
    "trait": {
     "name": "Gift Collection",
-    "description": "While User is on the team and not defeated, User gains a Bauble whenever a debuff is applied to your and ally's Lumi (field), and gains a Candy Cane whenever a buff or stat boost is applied to them."
+    "description": "While User is on the team and not defeated, for every 1 debuff(s) applied to your and ally's Lumi (field), User gains 1 Bauble(s), up to 10. For every 1 buff(s) or stat boost(s) applied to your and ally's Lumi (field), User gains 1 Candy Cane(s), up to 10."
    },
    "exclusive_skill": {
     "name": "Gift Delivery",
-    "sp_cost": null,
-    "type": null,
-    "power": null,
+    "sp_cost": "6 SP",
+    "type": "Fire",
+    "power": 90,
     "skill_id": "gift-delivery"
    },
    "learnable_skills": [
@@ -9275,40 +9527,151 @@
     "source": "official Lumi Master Instagram, Lumi Dex post of 2026-12-22",
     "rarity_source": "official Lumi Master Instagram",
     "obtained_from": "Event Shop",
-    "obtained_from_source": "official Lumi Master Instagram"
+    "obtained_from_source": "official Lumi Master Instagram",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 103: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    }
   },
-  "gingerbread-man": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Man_142101.png",
-   "name": "Gingerbread Man",
-   "types": [],
+  "giftrab": {
+   "image": "lumi-pictures/Giftrab.jpg",
+   "name": "Giftrab",
+   "types": [
+    "Fairy"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 84,
+    "atk": 66,
+    "def": 75,
+    "hp": 66,
+    "work": 129
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Fairy",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Bubble Blowing",
+    "description": "When assigned to Fishery, aquafarming speed +40%."
+   },
+   "exclusive_skill": {
+    "name": "Generous Gift",
+    "sp_cost": "4 SP",
+    "type": "Fairy",
+    "power": 55,
+    "skill_id": "generous-gift"
+   },
+   "learnable_skills": [
+    {
+     "name": "Wind Bullet",
+     "skill_id": "wind-bullet"
+    },
+    {
+     "name": "Cleansing Wind",
+     "skill_id": "cleansing-wind"
+    },
+    {
+     "name": "Primed",
+     "skill_id": "primed"
+    },
+    {
+     "name": "Round Trip",
+     "skill_id": "round-trip"
+    },
+    {
+     "name": "Storm Strike",
+     "skill_id": "storm-strike"
+    },
+    {
+     "name": "Tornado",
+     "skill_id": "tornado"
+    }
+   ],
    "extra": {
-    "work": null,
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "work": 129,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 71: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+   },
+   "rarity": null,
+   "evolution": null
+  },
+  "gingerbread-man": {
+   "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Man_142101.png",
+   "name": "Gingerbread Man",
+   "types": [
+    "Normal"
+   ],
+   "region": "Event",
+   "collab": null,
+   "event": "Star Wish Festival",
+   "base_stats": {
+    "rating": 83,
+    "atk": 85,
+    "def": 96,
+    "hp": 90,
+    "work": 61
+   },
+   "basic_attack": {
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Revenge",
+    "description": "User takes 200% more DMG. When defeated, applies Revenge to target enemy Lumi."
+   },
+   "exclusive_skill": {
+    "name": "Gingerbread Charge",
+    "sp_cost": "2 SP",
+    "type": "Normal",
+    "power": 30,
+    "skill_id": "gingerbread-charge"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Double-Edge",
+     "skill_id": "double-edge"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Earth Retreat",
+     "skill_id": "earth-retreat"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    },
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    }
+   ],
+   "extra": {
+    "work": 61,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": null,
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": null,
    "evolution": {
@@ -9321,34 +9684,72 @@
   "gingerbread-men": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Men_142201.png",
    "name": "Gingerbread Men",
-   "types": [],
+   "types": [
+    "Normal"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 86,
+    "atk": 90,
+    "def": 96,
+    "hp": 95,
+    "work": 63
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Revenge",
+    "description": "User takes 200% more DMG. When defeated, applies Revenge to target enemy Lumi, then summons Gingerbread Man."
+   },
+   "exclusive_skill": {
+    "name": "Sweet Smash",
+    "sp_cost": "3 SP",
+    "type": "Normal",
+    "power": 45,
+    "skill_id": "sweet-smash"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Double-Edge",
+     "skill_id": "double-edge"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Earth Retreat",
+     "skill_id": "earth-retreat"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    },
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 63,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": null,
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 95: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": null,
    "evolution": {
@@ -9361,34 +9762,72 @@
   "gingerbread-mob": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Mob_139701.png",
    "name": "Gingerbread Mob",
-   "types": [],
+   "types": [
+    "Normal"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 95,
+    "def": 96,
+    "hp": 100,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Revenge",
+    "description": "User takes 200% more DMG. When defeated, applies Revenge to target enemy Lumi, then summons Gingerbread Men."
+   },
+   "exclusive_skill": {
+    "name": "Icing Command",
+    "sp_cost": "4 SP",
+    "type": "Normal",
+    "power": 60,
+    "skill_id": "icing-command"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Double-Edge",
+     "skill_id": "double-edge"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Earth Retreat",
+     "skill_id": "earth-retreat"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    },
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": null,
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 100: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": null,
    "evolution": {
@@ -9401,28 +9840,64 @@
   "gingerbread-mob-variant": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Gingerbread_Mob_Variant_139704.png",
    "name": "Gingerbread Mob - Variant",
-   "types": [],
+   "types": [
+    "Normal"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 95,
+    "def": 96,
+    "hp": 100,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Revenge - Variant",
+    "description": "User takes 200% more DMG. When defeated, applies Revenge to target enemy Lumi, then summons Gingerbread Men - Variant."
+   },
+   "exclusive_skill": {
+    "name": "Icing Command - Variant",
+    "sp_cost": "4 SP",
+    "type": "Normal",
+    "power": 60,
+    "skill_id": "icing-command-variant"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Double-Edge",
+     "skill_id": "double-edge"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Earth Retreat",
+     "skill_id": "earth-retreat"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    },
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
@@ -9430,7 +9905,9 @@
     "rarity_source": "its name",
     "region_source": "the user",
     "obtained_from": "Stellarization",
-    "obtained_from_source": "official Lumi Master Instagram"
+    "obtained_from_source": "official Lumi Master Instagram",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 100: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": "Variant",
    "evolution": {
@@ -10355,6 +10832,77 @@
     ],
     "source": null
    }
+  },
+  "gray-sharkitty": {
+   "image": "lumi-pictures/Gray-Sharkitty.jpg",
+   "name": "Gray Sharkitty",
+   "types": [
+    "Normal"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 87,
+    "atk": 98,
+    "def": 88,
+    "hp": 98,
+    "work": 64
+   },
+   "basic_attack": {
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Sharkitty Hunt",
+    "description": "User gains 4 Cat Treat(s) and 1 Attack Level(s) upon entry. User's basic attacks each consume 1 Cat Treat(s). While carrying Cat Treats, User deals 15% more DMG."
+   },
+   "exclusive_skill": {
+    "name": "Sharkitty Bite",
+    "sp_cost": "4 SP",
+    "type": "Normal",
+    "power": 40,
+    "skill_id": "sharkitty-bite"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Baton Pass",
+     "skill_id": "baton-pass"
+    },
+    {
+     "name": "Charge Up",
+     "skill_id": "charge-up"
+    },
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Swift Strike",
+     "skill_id": "swift-strike"
+    },
+    {
+     "name": "Polish",
+     "skill_id": "polish"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 64,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
   },
   "gryling": {
    "image": "lumi-gallery-data/images/Gryling_106301.png",
@@ -12593,6 +13141,77 @@
     "source": "the user",
     "evolves": false
    }
+  },
+  "koi-sharkitty": {
+   "image": "lumi-pictures/Koi-Sharkitty.jpg",
+   "name": "Koi Sharkitty",
+   "types": [
+    "Fairy"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 89,
+    "atk": 88,
+    "def": 98,
+    "hp": 105,
+    "work": 65
+   },
+   "basic_attack": {
+    "type": "Fairy",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Koi Prayer",
+    "description": "User gains 4 Cat Treat(s) and 1 stack(s) of Prayer upon entry. User's Basic Attacks each consume 1 Cat Treat(s). Whenever User has a debuff or stat degrade, it consumes 1 Cat Treat(s) to remove that effect."
+   },
+   "exclusive_skill": {
+    "name": "Koi Tail Whip",
+    "sp_cost": "4 SP",
+    "type": "Fairy",
+    "power": 60,
+    "skill_id": "koi-tail-whip"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Rainbow Missile",
+     "skill_id": "rainbow-missile"
+    },
+    {
+     "name": "Starry Dream",
+     "skill_id": "starry-dream"
+    },
+    {
+     "name": "Spray",
+     "skill_id": "spray"
+    },
+    {
+     "name": "Chase Light",
+     "skill_id": "chase-light"
+    },
+    {
+     "name": "Starfall",
+     "skill_id": "starfall"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 65,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
   },
   "komodeon": {
    "image": "lumi-gallery-data/images/MISSING_Rare_S2_2_117401.png",
@@ -17251,6 +17870,77 @@
     "source": "shown in the game or given by the user"
    }
   },
+  "orange-sharkitty": {
+   "image": "lumi-pictures/Orange-Sharkitty.jpg",
+   "name": "Orange Sharkitty",
+   "types": [
+    "Brawler"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 87,
+    "atk": 88,
+    "def": 98,
+    "hp": 98,
+    "work": 64
+   },
+   "basic_attack": {
+    "type": "Brawler",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Orange Fortune",
+    "description": "User gains 4 Cat Treat(s) and 1 Defense Level(s) upon entry. Each time User takes a basic attack, it consumes 1 Cat Treat(s). While carrying Cat Treats, User takes 15% less DMG, and gains 2 Cat Treat(s) when taking Skill DMG."
+   },
+   "exclusive_skill": {
+    "name": "Orange Roll",
+    "sp_cost": "30% Max HP",
+    "type": "Brawler",
+    "power": 30,
+    "skill_id": "orange-roll"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Earth Barrier",
+     "skill_id": "earth-barrier"
+    },
+    {
+     "name": "Healing Strike",
+     "skill_id": "healing-strike"
+    },
+    {
+     "name": "Call for Help",
+     "skill_id": "call-for-help"
+    },
+    {
+     "name": "Fall Asleep",
+     "skill_id": "fall-asleep"
+    },
+    {
+     "name": "Weight Drop",
+     "skill_id": "weight-drop"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 64,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
+  },
   "otterblade": {
    "image": "lumi-gallery-data/images/Otterblade_115501.png",
    "name": "Otterblade",
@@ -18324,37 +19014,147 @@
     "evolves": false
    }
   },
-  "pinehorn": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Pinehorn_140101.png",
-   "name": "Pinehorn",
-   "types": [],
+  "pinehawk": {
+   "image": "lumi-pictures/Pinehawk.jpg",
+   "name": "Pinehawk",
+   "types": [
+    "Flying"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 85,
+    "atk": 80,
+    "def": 33,
+    "hp": 95,
+    "work": 132
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Flying",
+    "atk_regen": 0.8,
+    "power": 11,
+    "atk_interval": 1.1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Pine Timber",
+    "description": "When assigned to Wood Workshop, Plank crafting speed +40%."
+   },
+   "exclusive_skill": {
+    "name": "Chime Cyclone",
+    "sp_cost": "4 SP",
+    "type": "Flying",
+    "power": 60,
+    "skill_id": "chime-cyclone"
+   },
+   "learnable_skills": [
+    {
+     "name": "Berry Missile",
+     "skill_id": "berry-missile"
+    },
+    {
+     "name": "Wind Bullet",
+     "skill_id": "wind-bullet"
+    },
+    {
+     "name": "Leech Seed",
+     "skill_id": "leech-seed"
+    },
+    {
+     "name": "Round Trip",
+     "skill_id": "round-trip"
+    },
+    {
+     "name": "Photosynthesis",
+     "skill_id": "photosynthesis"
+    },
+    {
+     "name": "Cleansing Wind",
+     "skill_id": "cleansing-wind"
+    }
+   ],
    "extra": {
-    "work": null,
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "work": 132,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+   },
+   "rarity": null,
+   "evolution": null
+  },
+  "pinehorn": {
+   "image": "lumi-gallery-data/images/events_unconfirmed/Pinehorn_140101.png",
+   "name": "Pinehorn",
+   "types": [
+    "Grass",
+    "Ice"
+   ],
+   "region": "Event",
+   "collab": null,
+   "event": "Star Wish Festival",
+   "base_stats": {
+    "rating": 86,
+    "atk": 80,
+    "def": 96,
+    "hp": 105,
+    "work": 63
+   },
+   "basic_attack": {
+    "type": "Grass",
+    "atk_regen": 0.9,
+    "power": 12,
+    "atk_interval": 1.2
+   },
+   "trait": {
+    "name": "Evergreen Blessing",
+    "description": "For every 5 Basic Attack(s) User takes, it gains 1 stack(s) of Bud. For every 1 instance(s) of Skill DMG taken, it gains 1 stack(s) of Thriving."
+   },
+   "exclusive_skill": {
+    "name": "Swaying Pine",
+    "sp_cost": "4 SP",
+    "type": "Grass",
+    "power": 50,
+    "skill_id": "swaying-pine"
+   },
+   "learnable_skills": [
+    {
+     "name": "Berry Missile",
+     "skill_id": "berry-missile"
+    },
+    {
+     "name": "Leech Seed",
+     "skill_id": "leech-seed"
+    },
+    {
+     "name": "Hail",
+     "skill_id": "hail"
+    },
+    {
+     "name": "Avalanche",
+     "skill_id": "avalanche"
+    },
+    {
+     "name": "Ice Shard",
+     "skill_id": "ice-shard"
+    },
+    {
+     "name": "Frost Crystal",
+     "skill_id": "frost-crystal"
+    }
+   ],
+   "extra": {
+    "work": 63,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": null,
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": null,
    "evolution": {
@@ -18448,6 +19248,77 @@
     "source": "the user",
     "evolves": false
    }
+  },
+  "pink-sharkitty": {
+   "image": "lumi-pictures/Pink-Sharkitty.jpg",
+   "name": "Pink Sharkitty",
+   "types": [
+    "Fairy"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 87,
+    "atk": 98,
+    "def": 88,
+    "hp": 98,
+    "work": 64
+   },
+   "basic_attack": {
+    "type": "Fairy",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Cat Treat Fest",
+    "description": "While User is on the team and not defeated, it gains 5 Cat Treat(s) whenever your Lumi use a Flicker Skill. Each Cat Treat consumed grants 1 Flickergy."
+   },
+   "exclusive_skill": {
+    "name": "Pink Bite",
+    "sp_cost": "3 SP",
+    "type": "Fairy",
+    "power": 30,
+    "skill_id": "pink-bite"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Earth Barrier",
+     "skill_id": "earth-barrier"
+    },
+    {
+     "name": "Luster Ball",
+     "skill_id": "luster-ball"
+    },
+    {
+     "name": "Sanctify",
+     "skill_id": "sanctify"
+    },
+    {
+     "name": "Flicker Assist",
+     "skill_id": "flicker-assist"
+    },
+    {
+     "name": "Magic Trick",
+     "skill_id": "magic-trick"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 64,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
   },
   "pinkasaur-peach": {
    "image": "lumi-gallery-data/images/events/Pinkasaur_Peach_1000601.png",
@@ -20340,34 +21211,73 @@
   "reinhorn": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Reinhorn_140201.png",
    "name": "Reinhorn",
-   "types": [],
+   "types": [
+    "Grass",
+    "Ice"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 85,
+    "def": 96,
+    "hp": 110,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Grass",
+    "atk_regen": 0.9,
+    "power": 12,
+    "atk_interval": 1.2
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Evergreen Blessing",
+    "description": "For every 5 Basic Attack(s) User takes, it gains 1 stack(s) of Bud. For every 1 instance(s) of Skill DMG taken, it gains 1 stack(s) of Thriving."
+   },
+   "exclusive_skill": {
+    "name": "Sleigh Bell Echo",
+    "sp_cost": "5 SP",
+    "type": "Grass",
+    "power": 50,
+    "skill_id": "sleigh-bell-echo"
+   },
+   "learnable_skills": [
+    {
+     "name": "Berry Missile",
+     "skill_id": "berry-missile"
+    },
+    {
+     "name": "Leech Seed",
+     "skill_id": "leech-seed"
+    },
+    {
+     "name": "Hail",
+     "skill_id": "hail"
+    },
+    {
+     "name": "Avalanche",
+     "skill_id": "avalanche"
+    },
+    {
+     "name": "Ice Shard",
+     "skill_id": "ice-shard"
+    },
+    {
+     "name": "Frost Crystal",
+     "skill_id": "frost-crystal"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": null,
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": null,
    "evolution": {
@@ -20380,28 +21290,65 @@
   "reinhorn-variant": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Reinhorn_Variant_140204.png",
    "name": "Reinhorn - Variant",
-   "types": [],
+   "types": [
+    "Grass",
+    "Ice"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 85,
+    "def": 96,
+    "hp": 110,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Grass",
+    "atk_regen": 0.9,
+    "power": 12,
+    "atk_interval": 1.2
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Evergreen Blessing - Variant",
+    "description": "For every 5 Basic Attack(s) taken, User gains 1 stack(s) of Bud - Variant. For every 1 instance(s) of Skill DMG taken, it gains 1 stack(s) of Thriving - Variant. For every 1 debuff(s) applied, it gains 1 stack(s) of Bud - Variant and Thriving - Variant."
+   },
+   "exclusive_skill": {
+    "name": "Sleigh Bell Echo - Variant",
+    "sp_cost": "5 SP",
+    "type": "Grass",
+    "power": 50,
+    "skill_id": "sleigh-bell-echo-variant"
+   },
+   "learnable_skills": [
+    {
+     "name": "Berry Missile",
+     "skill_id": "berry-missile"
+    },
+    {
+     "name": "Leech Seed",
+     "skill_id": "leech-seed"
+    },
+    {
+     "name": "Hail",
+     "skill_id": "hail"
+    },
+    {
+     "name": "Avalanche",
+     "skill_id": "avalanche"
+    },
+    {
+     "name": "Ice Shard",
+     "skill_id": "ice-shard"
+    },
+    {
+     "name": "Frost Crystal",
+     "skill_id": "frost-crystal"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
@@ -20409,7 +21356,9 @@
     "rarity_source": "its name",
     "region_source": "the user",
     "obtained_from": "Gallery Reward",
-    "obtained_from_source": "official Lumi Master Instagram"
+    "obtained_from_source": "official Lumi Master Instagram",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": "Variant",
    "evolution": {
@@ -22965,6 +23914,77 @@
     "source": "worked out from skills and Gallery order; confirmed by the user"
    }
   },
+  "siamese-sharkitty": {
+   "image": "lumi-pictures/Siamese-Sharkitty.jpg",
+   "name": "Siamese Sharkitty",
+   "types": [
+    "Ice"
+   ],
+   "region": "Collab",
+   "collab": "Sharkitty",
+   "event": null,
+   "base_stats": {
+    "rating": 85,
+    "atk": 76,
+    "def": 66,
+    "hp": 66,
+    "work": 132
+   },
+   "basic_attack": {
+    "type": "Ice",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Siamese Latte",
+    "description": "When assigned to Beverage Stand, Green Leaf Latte crafting speed +45%."
+   },
+   "exclusive_skill": {
+    "name": "Siamese Headbutt",
+    "sp_cost": "4 SP",
+    "type": "Ice",
+    "power": 60,
+    "skill_id": "siamese-headbutt"
+   },
+   "learnable_skills": [
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Shadow Ball",
+     "skill_id": "shadow-ball"
+    },
+    {
+     "name": "Warm Up",
+     "skill_id": "warm-up"
+    },
+    {
+     "name": "Call for Help",
+     "skill_id": "call-for-help"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Poison Swamp",
+     "skill_id": "poison-swamp"
+    }
+   ],
+   "extra": {
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "collab_source": "logo on the Lumi card",
+    "work": 132,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+   },
+   "rarity": null,
+   "evolution": null
+  },
   "sissie": {
    "image": "lumi-pictures/Sissie_125201.png",
    "name": "SISSIE",
@@ -23353,37 +24373,146 @@
     "evolves": false
    }
   },
-  "socklette": {
-   "image": "lumi-pictures/Socklette_139601.png",
-   "name": "Socklette",
-   "types": [],
+  "snowbun": {
+   "image": "lumi-pictures/Snowbun.jpg",
+   "name": "Snowbun",
+   "types": [
+    "Ice"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 87,
+    "atk": 65,
+    "def": 60,
+    "hp": 85,
+    "work": 138
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Ice",
+    "atk_regen": 1,
+    "power": 13,
+    "atk_interval": 1.3
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Constant Temperature",
+    "description": "Cooling speed +35%."
+   },
+   "exclusive_skill": {
+    "name": "Snowman Spin",
+    "sp_cost": "6 SP",
+    "type": "Ice",
+    "power": 100,
+    "skill_id": "snowman-spin"
+   },
+   "learnable_skills": [
+    {
+     "name": "Ice Shards",
+     "skill_id": "ice-shards"
+    },
+    {
+     "name": "Armor Break",
+     "skill_id": "armor-break"
+    },
+    {
+     "name": "Ice Shard",
+     "skill_id": "ice-shard"
+    },
+    {
+     "name": "Warm Up",
+     "skill_id": "warm-up"
+    },
+    {
+     "name": "Avalanche",
+     "skill_id": "avalanche"
+    },
+    {
+     "name": "Call for Help",
+     "skill_id": "call-for-help"
+    }
+   ],
    "extra": {
-    "work": null,
+    "lowest_base_stats": null,
+    "gallery": null,
+    "rarity_source": null,
+    "picture_note": "card picture from the game screen; no cut-out picture yet",
+    "work": 138,
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 70: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+   },
+   "rarity": null,
+   "evolution": null
+  },
+  "socklette": {
+   "image": "lumi-pictures/Socklette_139601.png",
+   "name": "Socklette",
+   "types": [
+    "Fairy"
+   ],
+   "region": "Event",
+   "collab": null,
+   "event": "Star Wish Festival",
+   "base_stats": {
+    "rating": 84,
+    "atk": 95,
+    "def": 94,
+    "hp": 85,
+    "work": 62
+   },
+   "basic_attack": {
+    "type": "Fairy",
+    "atk_regen": 0.8,
+    "power": 11,
+    "atk_interval": 1.1
+   },
+   "trait": {
+    "name": "Surprise in Sock",
+    "description": "Randomly applies 1 stack(s) of Wet or Swift to both your and ally's Lumi (field) upon entry."
+   },
+   "exclusive_skill": {
+    "name": "Sock Swing",
+    "sp_cost": "5 SP",
+    "type": "Fairy",
+    "power": 20,
+    "skill_id": "sock-swing"
+   },
+   "learnable_skills": [
+    {
+     "name": "Rainbow Missile",
+     "skill_id": "rainbow-missile"
+    },
+    {
+     "name": "Magic Trick",
+     "skill_id": "magic-trick"
+    },
+    {
+     "name": "Starry Dream",
+     "skill_id": "starry-dream"
+    },
+    {
+     "name": "Scorch",
+     "skill_id": "scorch"
+    },
+    {
+     "name": "Baton Pass",
+     "skill_id": "baton-pass"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    }
+   ],
+   "extra": {
+    "work": 62,
     "lowest_base_stats": null,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "rarity_source": null,
     "picture_note": "head and shoulders; name confirmed by the user",
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "festival_note": "Screen shows ATK 100: \"During Star Wish Festival: ATK +5\". Stored without the +5."
    },
    "rarity": null,
    "evolution": {

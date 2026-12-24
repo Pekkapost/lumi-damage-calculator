@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "notes": [
   "null means not recorded yet.",
   "Read from the in-game Gallery, the user's own Lumis, or given by the user. No fan site data.",
@@ -174,6 +174,7 @@
     "Brawnturion",
     "Clobberprawn",
     "Cupony",
+    "Cyclodoge",
     "Dogdon",
     "Emperor Dogdon",
     "Fistune",
@@ -183,10 +184,10 @@
     "Muscledog",
     "Puncheroo",
     "Puncheroo - Variant",
+    "Snowbun",
     "Strutter",
     "Tubsteed",
-    "Tubtrotter",
-    "Cyclodoge"
+    "Tubtrotter"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -228,6 +229,7 @@
    "effect": "Attacks target enemy Lumi. Each of its debuffs grants 1 extra attack(s). Each extra attack deals 20% less DMG.",
    "deals_damage": true,
    "learned_by": [
+    "Berrihorn",
     "Bowlguin",
     "Bowlguin - Variant",
     "Coldrake",
@@ -237,7 +239,9 @@
     "Crystalym",
     "Cryswolf",
     "Frostdrake",
+    "Glacirin",
     "Glaivedrake",
+    "Glaivedrake - Variant",
     "Headless Knight",
     "Icitle",
     "Kycrow",
@@ -245,13 +249,15 @@
     "Muskit",
     "Muskyx",
     "Mustinja",
+    "Pinehorn",
+    "Reinhorn",
+    "Reinhorn - Variant",
     "Rimedeer",
     "Rimedeer - Variant",
     "Skollfang",
-    "Tinkdeer",
-    "Glacirin",
-    "Glaivedrake - Variant",
-    "Solitinja"
+    "Snowbun",
+    "Solitinja",
+    "Tinkdeer"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -309,6 +315,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/bam-bam.png"
   },
+  "bamboo-barrage": {
+   "name": "Bamboo Barrage",
+   "type": "Dark",
+   "power": 30,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi with 100% Pierce effect and applies 1 stack(s) of Poisoned to all Lumi of target enemy.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Solitinja"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-bamboo-barrage.png"
+  },
   "bamboo-punch": {
    "name": "Bamboo Punch",
    "type": "Grass",
@@ -335,13 +355,17 @@
     "Capy",
     "Capy Goma",
     "Chickadet",
+    "Cow Sharkitty",
     "Dimmey",
     "Flufferfly",
+    "Flufferfly - Variant",
     "Flufferpillar",
     "Fluffocoon",
+    "Gifrrel",
     "Glimmerfly",
     "Glowfly",
     "Goma",
+    "Gray Sharkitty",
     "Kiddie Peach",
     "Lipu",
     "Little Red Peach",
@@ -356,6 +380,7 @@
     "Prismfly - Variant",
     "Radibun",
     "Radibun - Variant",
+    "SISSIE the Gnome",
     "Sagittot",
     "Sagittron",
     "Screamhog",
@@ -363,14 +388,12 @@
     "Shadowbun",
     "Shadowbun - Variant",
     "Shinibun",
-    "SISSIE the Gnome",
+    "Socklette",
     "Stellarion",
     "Stellarion - Variant",
     "Zoricate",
     "Zorrat",
-    "Zoryx",
-    "Flufferfly - Variant",
-    "Gifrrel"
+    "Zoryx"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -488,6 +511,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/berry-jump.png"
   },
+  "berry-leap": {
+   "name": "Berry Leap",
+   "type": "Grass",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Berrihorn"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
   "berry-missile": {
    "name": "Berry Missile",
    "type": "Grass",
@@ -496,21 +533,40 @@
    "effect": "Throws fruit at target enemy Lumi, with a 25% CRIT chance.",
    "deals_damage": true,
    "learned_by": [
+    "Berrihorn",
+    "Inkspire",
+    "LIL TOMATO",
+    "Luckicopter",
+    "Mushcluck",
+    "OLD TOMATO",
+    "Pinehawk",
+    "Pinehorn",
+    "Pineowl",
+    "Rarrot",
+    "Reinhorn",
+    "Reinhorn - Variant",
+    "Sunbelle",
     "Sundoll",
     "Sunymph",
-    "Mushcluck",
-    "Luckicopter",
-    "Pineowl",
-    "Inkspire",
-    "Rarrot",
-    "LIL TOMATO",
-    "TEEN TOMATO",
-    "OLD TOMATO",
-    "Sunbelle"
+    "TEEN TOMATO"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/berry-missile.png"
+  },
+  "berry-missile-florazard": {
+   "name": "Berry Missile",
+   "type": "Grass",
+   "power": 50,
+   "sp_cost": "4 SP",
+   "effect": "Throws fruit at target enemy Lumi, with a 25% CRIT chance.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Florazard"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-berry-missile-florazard.png"
   },
   "berry-missile-graslime": {
    "name": "Berry Missile",
@@ -613,18 +669,19 @@
    "effect": "Unleashes light at all enemy Lumi (field), with SP cost reduced by 3 in Electric Field.",
    "deals_damage": true,
    "learned_by": [
+    "Calico Sharkitty",
     "Hexdeer",
     "Lamphin",
     "Little Red Peach",
     "Lunabelle",
     "Lunabelle - Variant",
     "MICO",
+    "Neboodle",
     "Nimbuselk",
     "Peach",
     "Rainbowdeer",
     "Trideer",
-    "Twinklix",
-    "Neboodle"
+    "Twinklix"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -709,29 +766,36 @@
    "effect": "Removes all traps from the field.",
    "deals_damage": false,
    "learned_by": [
-    "Nibbat",
-    "Batrix",
-    "Sythbat",
-    "Squeekick",
-    "Blundird",
-    "Ennefox",
-    "Rodcrow",
-    "Pycrow",
-    "Ohmcrow",
-    "Kycrow",
-    "Barcrow",
-    "Geozard",
-    "Voltazard",
-    "Pigsy Lipu",
-    "Monk Rootie & Steed Holo",
-    "Lunalarc",
-    "Squeekick - Variant",
-    "Florazard",
     "Aquazard",
-    "Pyrozard",
+    "Barcrow",
+    "Batrix",
+    "Black Sharkitty",
+    "Blundird",
     "Dumbird",
+    "Ennefox",
+    "Florazard",
+    "Geozard",
+    "Gingerbread Man",
+    "Gingerbread Men",
+    "Gingerbread Mob",
+    "Gingerbread Mob - Variant",
+    "Hexfox",
+    "Kycrow",
+    "Lunalarc",
+    "Monk Rootie & Steed Holo",
+    "Nibbat",
+    "Ohmcrow",
+    "Pigsy Lipu",
+    "Pycrow",
+    "Pyrozard",
+    "Rodcrow",
+    "Siamese Sharkitty",
+    "Socklette",
+    "Squeekick",
+    "Squeekick - Variant",
+    "Sythbat",
     "Trifox",
-    "Hexfox"
+    "Voltazard"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -864,6 +928,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/calf-splash.png"
   },
+  "calico-headbutt": {
+   "name": "Calico Headbutt",
+   "type": "Light",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi, restoring 15% of User's Max HP.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Calico Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
   "call-for-help": {
    "name": "Call for Help",
    "type": "Brawler",
@@ -875,6 +953,7 @@
     "Aqualime",
     "Barcrow",
     "Berripaca",
+    "Black Sharkitty",
     "Blazelym",
     "Boxeroo",
     "Branchling",
@@ -895,12 +974,15 @@
     "Firox",
     "Graslime",
     "Hexdeer",
+    "Lucelym",
     "Luxlime",
     "MICO",
     "Mushcluck",
     "Mycelym",
+    "Neboodle",
     "Nimbuselk",
     "Noclime",
+    "Orange Sharkitty",
     "Otterblade",
     "Otterblue",
     "Ottermet",
@@ -914,9 +996,11 @@
     "Rocktle",
     "Roclym",
     "Rootie",
+    "SISSIE",
     "Sandlord",
     "Sandlord - Variant",
-    "SISSIE",
+    "Siamese Sharkitty",
+    "Snowbun",
     "Squeekick",
     "Squeekick - Variant",
     "Strutter",
@@ -926,9 +1010,7 @@
     "Tubsteed",
     "Tubtrotter",
     "Umbralym",
-    "Volcrab",
-    "Neboodle",
-    "Lucelym"
+    "Volcrab"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -998,6 +1080,8 @@
    "effect": "Increases Power for User's next skill (excluding Charge Up) by 40. Expires upon leaving.",
    "deals_damage": false,
    "learned_by": [
+    "Aerikat",
+    "Aquazard",
     "Bloom",
     "Bloom - Variant",
     "Bloomveil",
@@ -1007,17 +1091,26 @@
     "Chickadet",
     "Clawtinel",
     "Clawtower",
+    "Cow Sharkitty",
     "Cupony",
     "Dogdon",
     "Dreamtapir",
     "Emperor Dogdon",
+    "Fierikat",
+    "Florazard",
     "Geozard",
+    "Gray Sharkitty",
+    "Jolkat",
     "Kiddie Peach",
+    "Leafkat",
     "Lipu",
     "MEGA TOMATO",
     "Peach",
+    "Petrokat",
     "Pigsy Lipu",
     "Psykat",
+    "Pyrozard",
+    "Rainkat",
     "Sagittot",
     "Sagittron",
     "Sharkat",
@@ -1032,16 +1125,7 @@
     "Tubsteed",
     "Tubtrotter",
     "Twinklix",
-    "Voltazard",
-    "Fierikat",
-    "Leafkat",
-    "Rainkat",
-    "Jolkat",
-    "Petrokat",
-    "Aerikat",
-    "Florazard",
-    "Aquazard",
-    "Pyrozard"
+    "Voltazard"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -1080,13 +1164,14 @@
     "Jellibae",
     "Jellibow",
     "Jellistel",
+    "Koi Sharkitty",
     "Lazferret",
     "Pincock",
     "Pincock - Variant",
     "Pokerfowl",
     "Princess STINA",
-    "Sandy Sujen",
     "SISSIE the Gnome",
+    "Sandy Sujen",
     "Squifu",
     "Squifu - Variant",
     "Squitails",
@@ -1168,6 +1253,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/cherry-wiggle.png"
   },
+  "chime-cyclone": {
+   "name": "Chime Cyclone",
+   "type": "Flying",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Stirs up a whirlwind to attack target enemy Lumi.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Pinehawk"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
   "cleansing-wind": {
    "name": "Cleansing Wind",
    "type": "Flying",
@@ -1176,34 +1275,36 @@
    "effect": "Unleashes cleansing wind to reset the Attack and Defense Levels of all Lumi on the field.",
    "deals_damage": true,
    "learned_by": [
-    "Whiscrow",
-    "Travail",
-    "Luckicopter",
-    "Uberbeak",
-    "Moolloon",
-    "Gryling",
-    "Gryrion",
-    "Pineowl",
-    "Inkspire",
-    "Pokerfowl",
+    "Aerikat",
+    "Blundird",
+    "Dumbird",
     "Gambir",
-    "Pincock",
-    "Libret",
-    "Librowl",
-    "Stellalibra",
+    "Gambir - Variant",
     "Garlet",
     "Garwing",
-    "Moonbaa",
-    "Blundird",
-    "Rodcrow",
-    "Holo",
-    "Monk Rootie & Steed Holo",
+    "Giftrab",
+    "Gryling",
+    "Gryrion",
     "Gryrion - Variant",
-    "Gambir - Variant",
+    "Holo",
+    "Inkspire",
+    "Libret",
+    "Librowl",
+    "Luckicopter",
+    "Monk Rootie & Steed Holo",
+    "Moolloon",
+    "Moonbaa",
+    "Pincock",
     "Pincock - Variant",
-    "Aerikat",
-    "Dumbird",
-    "Regaffin"
+    "Pinehawk",
+    "Pineowl",
+    "Pokerfowl",
+    "Regaffin",
+    "Rodcrow",
+    "Stellalibra",
+    "Travail",
+    "Uberbeak",
+    "Whiscrow"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -1281,6 +1382,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/corn-cob.png"
+  },
+  "cow-headbutt": {
+   "name": "Cow Headbutt",
+   "type": "Normal",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi, increasing User's Attack Level by 1.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Cow Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "crackling-shock": {
    "name": "Crackling Shock",
@@ -1524,20 +1639,24 @@
    "effect": "Charges into target enemy Lumi, User loses HP equal to 20% of the damage dealt.",
    "deals_damage": true,
    "learned_by": [
+    "Aquazard",
     "Capy",
     "Capy Goma",
     "Cinderbear",
+    "Florazard",
     "Geozard",
+    "Gingerbread Man",
+    "Gingerbread Men",
+    "Gingerbread Mob",
+    "Gingerbread Mob - Variant",
     "Kiddie Peach",
     "Lipu",
     "Mudhorn",
+    "Pyrozard",
     "Rhiniron",
     "Sharkat",
     "Travail",
-    "Voltazard",
-    "Florazard",
-    "Aquazard",
-    "Pyrozard"
+    "Voltazard"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -1742,6 +1861,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/drowsy-bubbles.png"
   },
+  "dying-fire": {
+   "name": "Dying Fire",
+   "type": "Divine",
+   "power": 50,
+   "sp_cost": "8 SP",
+   "effect": "For every 1 stack(s) of Burn on target enemy Lumi, this skill costs 1 less SP. Attacks target enemy Lumi. For every 1 stack(s) of Poisoned on it, deals 1 extra hit, then removes Burn and Poisoned from it.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Inferallion"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-dying-fire.png"
+  },
   "earth-barrier": {
    "name": "Earth Barrier",
    "type": "Earth",
@@ -1759,6 +1892,7 @@
     "Clawtower",
     "Clumberry",
     "Cobouflage",
+    "Cyclodoge",
     "Eggsplode",
     "Fistune",
     "Gergnaw",
@@ -1767,8 +1901,12 @@
     "Ironhorn",
     "Ironhorn - Variant",
     "Keydent",
+    "Komodeon",
     "Moolloon",
     "Muscledog",
+    "Orange Sharkitty",
+    "Petrokat",
+    "Pink Sharkitty",
     "Rarrot",
     "Rimedeer",
     "Rimedeer - Variant",
@@ -1779,18 +1917,15 @@
     "Rootie",
     "Royal Slime",
     "Rushalo",
+    "SISSIE",
     "Sandy Sujen",
     "Screamhog",
     "Screamhog - Variant",
-    "SISSIE",
     "Snoozpider",
     "Stonesloth",
     "TaoTao",
     "Terralime",
     "Tinkdeer",
-    "Komodeon",
-    "Petrokat",
-    "Cyclodoge",
     "Xuan Wu"
    ],
    "exclusive_to": [],
@@ -1808,11 +1943,16 @@
     "Boxmole",
     "Geozard",
     "Gergnaw",
+    "Gingerbread Man",
+    "Gingerbread Men",
+    "Gingerbread Mob",
+    "Gingerbread Mob - Variant",
     "Ironhorn",
     "Ironhorn - Variant",
     "Keydent",
     "Mudhorn",
     "Pan Pan",
+    "Petrokat",
     "Rarrot",
     "Rhiniron",
     "Rockilla",
@@ -1822,10 +1962,9 @@
     "Sandy Sujen",
     "Snoozpider",
     "Stonesloth",
+    "TIKI",
     "TaoTao",
     "Terralime",
-    "TIKI",
-    "Petrokat",
     "Xuan Wu"
    ],
    "exclusive_to": [],
@@ -1840,17 +1979,23 @@
    "effect": "Places a trap at target enemy Lumi's position. The target enemy's Lumi take DMG equal to 10% of their Max HP upon entry.",
    "deals_damage": false,
    "learned_by": [
-    "Terralime",
-    "Roclym",
-    "Rocktle",
-    "Rochelon",
-    "Screamhog",
-    "Hooksting",
-    "Shadosting",
     "Astrasting",
-    "Screamhog - Variant",
+    "Cow Sharkitty",
     "Crowrax",
-    "Petrokat"
+    "Gingerbread Man",
+    "Gingerbread Men",
+    "Gingerbread Mob",
+    "Gingerbread Mob - Variant",
+    "Gray Sharkitty",
+    "Hooksting",
+    "Petrokat",
+    "Rochelon",
+    "Rocktle",
+    "Roclym",
+    "Screamhog",
+    "Screamhog - Variant",
+    "Shadosting",
+    "Terralime"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -1962,6 +2107,90 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/element-resonance.png"
   },
+  "element-resonance-aerikat": {
+   "name": "Element Resonance",
+   "type": "Flying",
+   "power": 75,
+   "sp_cost": "5 SP",
+   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Aerikat"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-element-resonance-aerikat.png"
+  },
+  "element-resonance-fierikat": {
+   "name": "Element Resonance",
+   "type": "Fire",
+   "power": 75,
+   "sp_cost": "5 SP",
+   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Fierikat"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-element-resonance-fierikat.png"
+  },
+  "element-resonance-jolkat": {
+   "name": "Element Resonance",
+   "type": "Electric",
+   "power": 75,
+   "sp_cost": "5 SP",
+   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Jolkat"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-element-resonance-jolkat.png"
+  },
+  "element-resonance-leafkat": {
+   "name": "Element Resonance",
+   "type": "Grass",
+   "power": 75,
+   "sp_cost": "5 SP",
+   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Leafkat"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-element-resonance-leafkat.png"
+  },
+  "element-resonance-petrokat": {
+   "name": "Element Resonance",
+   "type": "Earth",
+   "power": 75,
+   "sp_cost": "5 SP",
+   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Petrokat"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-element-resonance-petrokat.png"
+  },
+  "element-resonance-rainkat": {
+   "name": "Element Resonance",
+   "type": "Water",
+   "power": 75,
+   "sp_cost": "5 SP",
+   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Rainkat"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-element-resonance-rainkat.png"
+  },
   "element-resonance-sharkat": {
    "name": "Element Resonance",
    "type": "Normal",
@@ -2054,15 +2283,17 @@
     "Dreamtapir",
     "Drowcrab",
     "Flufferfly",
+    "Flufferfly - Variant",
     "Flufferpillar",
     "Fluffocoon",
     "Geniphant",
     "Hushhare",
     "Kiddie Peach",
     "Lipu",
+    "MOYU",
     "Meteofly",
     "Meteofly - Variant",
-    "MOYU",
+    "Orange Sharkitty",
     "Psykat",
     "Rootie",
     "SISSIE",
@@ -2070,8 +2301,7 @@
     "Somina",
     "Spookling",
     "Wizpiggy",
-    "Wizpiggy - Variant",
-    "Flufferfly - Variant"
+    "Wizpiggy - Variant"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -2091,20 +2321,6 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/feather-knife.png"
-  },
-  "fire-run": {
-   "name": "Fire & Run",
-   "type": "Fire",
-   "power": 30,
-   "sp_cost": "3 SP",
-   "effect": "Attacks target enemy Lumi and leaves.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Blundird"
-   ],
-   "source": "in-game Gallery",
-   "icon": "lumi-gallery-data/images/skills/fire-run.png"
   },
   "fire-of-wrath": {
    "name": "Fire of Wrath",
@@ -2136,6 +2352,20 @@
    "exclusive_to": [],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/fire-of-wrath.png"
+  },
+  "fire-run": {
+   "name": "Fire & Run",
+   "type": "Fire",
+   "power": 30,
+   "sp_cost": "3 SP",
+   "effect": "Attacks target enemy Lumi and leaves.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Blundird"
+   ],
+   "source": "in-game Gallery",
+   "icon": "lumi-gallery-data/images/skills/fire-run.png"
   },
   "fire-vortex": {
    "name": "Fire Vortex",
@@ -2191,6 +2421,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/fireball-exclusive.png"
+  },
+  "fireball-pyrozard": {
+   "name": "Fireball",
+   "type": "Fire",
+   "power": 55,
+   "sp_cost": "4 SP",
+   "effect": "Launches a fireball at target enemy Lumi, with a 20% chance to apply 1 stack(s) of Burn.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Pyrozard"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-fireball-pyrozard.png"
   },
   "fireblade-assault": {
    "name": "Fireblade Assault",
@@ -2320,16 +2564,17 @@
     "Jellistel",
     "Merridoo",
     "Noxcorn",
+    "Pink Sharkitty",
+    "SISSIE the Gnome",
+    "STINA",
     "Sandlord",
     "Sandlord - Variant",
     "Sandy Sujen",
-    "SISSIE the Gnome",
-    "STINA",
     "Sujen",
+    "Sunbelle",
     "Sundoll",
     "Sunymph",
-    "Unicorn",
-    "Sunbelle"
+    "Unicorn"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -2418,6 +2663,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/flying-leaf.png"
+  },
+  "flying-lick": {
+   "name": "Flying Lick",
+   "type": "Dark",
+   "power": 40,
+   "sp_cost": "3 SP",
+   "effect": "Attacks target enemy Lumi. For every 1 stack(s) of Burn and Poisoned on the target, this attack deals 10% increased DMG.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Levipup"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-flying-lick.png"
   },
   "flying-petals": {
    "name": "Flying Petals",
@@ -2654,19 +2913,23 @@
    "effect": "Places a Frostbite trap at target enemy Lumi's position. The target enemy's Lumi gain 1 stack(s) of Frostbite upon entry.",
    "deals_damage": false,
    "learned_by": [
-    "Cryolime",
-    "Crystalym",
-    "Tinkdeer",
-    "Rimedeer",
-    "Cryswolf",
-    "Crysion",
+    "Berrihorn",
     "Coldrake",
+    "Cryolime",
+    "Crysion",
+    "Crystalym",
+    "Cryswolf",
     "Frostdrake",
-    "Glaivedrake",
-    "Skollfang",
-    "Rimedeer - Variant",
     "Glacirin",
-    "Glaivedrake - Variant"
+    "Glaivedrake",
+    "Glaivedrake - Variant",
+    "Pinehorn",
+    "Reinhorn",
+    "Reinhorn - Variant",
+    "Rimedeer",
+    "Rimedeer - Variant",
+    "Skollfang",
+    "Tinkdeer"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -2757,173 +3020,47 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/garlic-grenade.png"
   },
-  "bamboo-barrage": {
-   "name": "Bamboo Barrage",
-   "type": "Dark",
-   "power": 30,
-   "sp_cost": "4 SP",
-   "effect": "Attacks target enemy Lumi with 100% Pierce effect and applies 1 stack(s) of Poisoned to all Lumi of target enemy.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Solitinja"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-bamboo-barrage.png"
-  },
-  "dying-fire": {
-   "name": "Dying Fire",
-   "type": "Divine",
-   "power": 50,
-   "sp_cost": "8 SP",
-   "effect": "For every 1 stack(s) of Burn on target enemy Lumi, this skill costs 1 less SP. Attacks target enemy Lumi. For every 1 stack(s) of Poisoned on it, deals 1 extra hit, then removes Burn and Poisoned from it.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Inferallion"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-dying-fire.png"
-  },
-  "element-resonance-fierikat": {
-   "name": "Element Resonance",
-   "type": "Fire",
-   "power": 75,
-   "sp_cost": "5 SP",
-   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Fierikat"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-element-resonance-fierikat.png"
-  },
-  "flying-lick": {
-   "name": "Flying Lick",
-   "type": "Dark",
-   "power": 40,
-   "sp_cost": "3 SP",
-   "effect": "Attacks target enemy Lumi. For every 1 stack(s) of Burn and Poisoned on the target, this attack deals 10% increased DMG.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Levipup"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-flying-lick.png"
-  },
-  "element-resonance-leafkat": {
-   "name": "Element Resonance",
-   "type": "Grass",
-   "power": 75,
-   "sp_cost": "5 SP",
-   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Leafkat"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-element-resonance-leafkat.png"
-  },
-  "element-resonance-rainkat": {
-   "name": "Element Resonance",
-   "type": "Water",
-   "power": 75,
-   "sp_cost": "5 SP",
-   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Rainkat"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-element-resonance-rainkat.png"
-  },
-  "element-resonance-jolkat": {
-   "name": "Element Resonance",
-   "type": "Electric",
-   "power": 75,
-   "sp_cost": "5 SP",
-   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Jolkat"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-element-resonance-jolkat.png"
-  },
-  "element-resonance-petrokat": {
-   "name": "Element Resonance",
-   "type": "Earth",
-   "power": 75,
-   "sp_cost": "5 SP",
-   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Petrokat"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-element-resonance-petrokat.png"
-  },
-  "element-resonance-aerikat": {
-   "name": "Element Resonance",
-   "type": "Flying",
-   "power": 75,
-   "sp_cost": "5 SP",
-   "effect": "Launches an energy ball of User's type at target enemy Lumi. Each time all allied Lumi (field + bench) uses a skill of that type, this skill's Power increases by 10.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Aerikat"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-element-resonance-aerikat.png"
-  },
-  "berry-missile-florazard": {
-   "name": "Berry Missile",
-   "type": "Grass",
-   "power": 50,
-   "sp_cost": "4 SP",
-   "effect": "Throws fruit at target enemy Lumi, with a 25% CRIT chance.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Florazard"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-berry-missile-florazard.png"
-  },
-  "fireball-pyrozard": {
-   "name": "Fireball",
-   "type": "Fire",
+  "generous-gift": {
+   "name": "Generous Gift",
+   "type": "Fairy",
    "power": 55,
    "sp_cost": "4 SP",
-   "effect": "Launches a fireball at target enemy Lumi, with a 20% chance to apply 1 stack(s) of Burn.",
+   "effect": "Attacks target enemy Lumi, gaining 5 extra Flickergy.",
    "deals_damage": true,
    "learned_by": [],
    "exclusive_to": [
-    "Pyrozard"
+    "Giftrab"
    ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-fireball-pyrozard.png"
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "gift-delivery": {
    "name": "Gift Delivery",
-   "type": null,
-   "power": null,
-   "sp_cost": null,
-   "effect": "Consumes all Baubles and Candy Canes, each triggering one of the following effects: Bauble: Deals Fire-type DMG. Candy Cane: Removes debuffs and stat degrades from each of your Lumi. If they have none, they restore a portion of their Max HP.",
+   "type": "Fire",
+   "power": 90,
+   "sp_cost": "6 SP",
+   "effect": "Consumes all Baubles and Candy Canes, each triggering one of the following effects:\nBauble: Deals 1 hit(s) of Fire-type DMG at 30 Power.\nCandy Cane: Removes 1 stack(s) of debuffs and stat degrades from each of your Lumi. If they have none, they restore 2.5% of Max HP.",
    "deals_damage": true,
    "learned_by": [],
    "exclusive_to": [
     "Gifrrel"
    ],
-   "source": "official Lumi Master Instagram",
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
    "icon": "lumi-pictures/skill-gift-delivery.png"
+  },
+  "gingerbread-charge": {
+   "name": "Gingerbread Charge",
+   "type": "Normal",
+   "power": 30,
+   "sp_cost": "2 SP",
+   "effect": "Randomly reduces target enemy Lumi's Attack or Defense Level by 1, then attacks target enemy Lumi and User turns defeated.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Gingerbread Man"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "glaive-spin": {
    "name": "Glaive Spin",
@@ -3024,28 +3161,6 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/good-fortune.png"
   },
-  "hail": {
-   "name": "Hail",
-   "type": "Ice",
-   "power": 120,
-   "sp_cost": "7 SP",
-   "effect": "Unleashes hail at all enemy Lumi (field), dealing damage 3 times.",
-   "deals_damage": true,
-   "learned_by": [
-    "Bowlguin",
-    "Shlump",
-    "Loongster",
-    "Tinkdeer",
-    "Rimedeer",
-    "Icitle",
-    "Gooscle",
-    "Rimedeer - Variant",
-    "Bowlguin - Variant"
-   ],
-   "exclusive_to": [],
-   "source": "in-game Gallery",
-   "icon": "lumi-gallery-data/images/skills/hail.png"
-  },
   "ha-ha": {
    "name": "Ha—Ha—",
    "type": "Earth",
@@ -3059,6 +3174,32 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/ha-ha.png"
+  },
+  "hail": {
+   "name": "Hail",
+   "type": "Ice",
+   "power": 120,
+   "sp_cost": "7 SP",
+   "effect": "Unleashes hail at all enemy Lumi (field), dealing damage 3 times.",
+   "deals_damage": true,
+   "learned_by": [
+    "Berrihorn",
+    "Bowlguin",
+    "Bowlguin - Variant",
+    "Gooscle",
+    "Icitle",
+    "Loongster",
+    "Pinehorn",
+    "Reinhorn",
+    "Reinhorn - Variant",
+    "Rimedeer",
+    "Rimedeer - Variant",
+    "Shlump",
+    "Tinkdeer"
+   ],
+   "exclusive_to": [],
+   "source": "in-game Gallery",
+   "icon": "lumi-gallery-data/images/skills/hail.png"
   },
   "head-smash": {
    "name": "Head Smash",
@@ -3127,8 +3268,10 @@
     "Branchling",
     "Emperor Dogdon",
     "Gooscle",
+    "Komodeon",
     "Mudhorn",
     "Muscletiger",
+    "Orange Sharkitty",
     "Rhiniron",
     "Rochelon",
     "Rocktle",
@@ -3138,8 +3281,7 @@
     "Squitails",
     "Zoricate",
     "Zorrat",
-    "Zoryx",
-    "Komodeon"
+    "Zoryx"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -3186,6 +3328,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/helmet-bash.png"
+  },
+  "hexfox-fire": {
+   "name": "Hexfox Fire",
+   "type": "Fairy",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi. Each stack of Fated Fire on User increases DMG by 10% and grants 1 extra Flickergy.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Hexfox"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-hexfox-fire.png"
   },
   "hive-toss": {
    "name": "Hive Toss",
@@ -3355,23 +3511,28 @@
    "effect": "Unleashes ice shards at target enemy Lumi, applying 1 stack(s) of Frostbite or 3 stacks if in Snow.",
    "deals_damage": true,
    "learned_by": [
+    "Berrihorn",
     "Bowlguin",
-    "Tinkdeer",
-    "Rimedeer",
-    "Icitle",
+    "Bowlguin - Variant",
+    "Coldrake",
+    "Crysion",
     "Cryspaw",
     "Cryswolf",
-    "Crysion",
-    "Coldrake",
     "Frostdrake",
-    "Glaivedrake",
-    "Kycrow",
-    "Skollfang",
-    "Rimedeer - Variant",
-    "Bowlguin - Variant",
+    "Gifrrel",
     "Glacirin",
+    "Glaivedrake",
     "Glaivedrake - Variant",
-    "Gifrrel"
+    "Icitle",
+    "Kycrow",
+    "Pinehorn",
+    "Reinhorn",
+    "Reinhorn - Variant",
+    "Rimedeer",
+    "Rimedeer - Variant",
+    "Skollfang",
+    "Snowbun",
+    "Tinkdeer"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -3400,25 +3561,26 @@
    "deals_damage": true,
    "learned_by": [
     "Bowlguin",
-    "Tadpuff",
-    "Echofrog",
-    "Tinkdeer",
-    "Rimedeer",
+    "Bowlguin - Variant",
+    "Clawtinel",
+    "Clawtower",
+    "Crysion",
     "Cryspaw",
     "Cryswolf",
-    "Crysion",
+    "Echofrog",
+    "LIL TOMATO",
     "Lynxling",
     "Lynxtal",
-    "Clawtower",
-    "Clawtinel",
-    "Skollfang",
-    "Rimedeer - Variant",
-    "Bowlguin - Variant",
     "Lynxtal - Variant",
-    "LIL TOMATO",
-    "TEEN TOMATO",
+    "MEGA TOMATO",
     "OLD TOMATO",
-    "MEGA TOMATO"
+    "Rimedeer",
+    "Rimedeer - Variant",
+    "Skollfang",
+    "Snowbun",
+    "TEEN TOMATO",
+    "Tadpuff",
+    "Tinkdeer"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -3451,6 +3613,34 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/icicle-flash.png"
+  },
+  "icing-command": {
+   "name": "Icing Command",
+   "type": "Normal",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Reduces target enemy Lumi's Attack Level by 2 and Defense Level by 1, then attacks target enemy Lumi and User turns defeated.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Gingerbread Mob"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
+  "icing-command-variant": {
+   "name": "Icing Command - Variant",
+   "type": "Normal",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Reduces target enemy Lumi's Attack Level by 1 and Defense Level by 2, then attacks target enemy Lumi and User turns defeated.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Gingerbread Mob - Variant"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "icy-cross-claw": {
    "name": "Icy Cross Claw",
@@ -3619,6 +3809,34 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/king-s-command.png"
   },
+  "koi-tail-whip": {
+   "name": "Koi Tail Whip",
+   "type": "Fairy",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi. For every 1 Cat Treat(s) User carries, this skill gains 5 Power, up to 40 extra Power. If User carries no Cat Treats, it gains 4 Cat Treat(s) and leaves.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Koi Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
+  "komodeon-sweep": {
+   "name": "Komodeon Sweep",
+   "type": "Royal",
+   "power": 50,
+   "sp_cost": "5 SP",
+   "effect": "Attacks target enemy Lumi and gains Evolution Power based on the Evolution type.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Komodeon"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-komodeon-sweep.png"
+  },
   "landslide": {
    "name": "Landslide",
    "type": "Earth",
@@ -3768,6 +3986,7 @@
     "Applebat",
     "Battlantis",
     "Battlantis - Variant",
+    "Berrihorn",
     "Bloom",
     "Bloom - Variant",
     "Bloomveil",
@@ -3775,6 +3994,8 @@
     "Clionia",
     "Cobouflage",
     "Floragon",
+    "Floragon - Variant",
+    "Florazard",
     "Florlet",
     "Florwyn",
     "Fruflare",
@@ -3787,19 +4008,21 @@
     "Graslime",
     "Hatchmantis",
     "Infernadra",
+    "Leafkat",
+    "Lilirius",
     "Luckicopter",
     "Mushcluck",
     "Mycelym",
     "Pan Pan Goma",
+    "Pinehawk",
+    "Pinehorn",
     "Pineowl",
-    "Seabud",
+    "Reinhorn",
+    "Reinhorn - Variant",
     "SISSIE the Gnome",
+    "Seabud",
     "Succupurr",
-    "Thornbloom",
-    "Lilirius",
-    "Leafkat",
-    "Florazard",
-    "Floragon - Variant"
+    "Thornbloom"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -3819,6 +4042,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/light-blade-assault.png"
+  },
+  "light-bulb-moment": {
+   "name": "Light-bulb Moment",
+   "type": "Psychic",
+   "power": 30,
+   "sp_cost": "3 SP",
+   "effect": "User attacks target enemy Lumi, then leaves.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Inkspire"
+   ],
+   "source": "in-game Gallery",
+   "icon": "lumi-gallery-data/images/skills/light-bulb-moment.png"
   },
   "light-cleave": {
    "name": "Light Cleave",
@@ -3847,20 +4084,6 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/light-rabbit-charge.png"
-  },
-  "light-bulb-moment": {
-   "name": "Light-bulb Moment",
-   "type": "Psychic",
-   "power": 30,
-   "sp_cost": "3 SP",
-   "effect": "User attacks target enemy Lumi, then leaves.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Inkspire"
-   ],
-   "source": "in-game Gallery",
-   "icon": "lumi-gallery-data/images/skills/light-bulb-moment.png"
   },
   "lightning-raid": {
    "name": "Lightning Raid",
@@ -3911,6 +4134,20 @@
    "exclusive_to": [],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/lightning-storm.png"
+  },
+  "lily-bloom": {
+   "name": "Lily Bloom",
+   "type": "Divine",
+   "power": 240,
+   "sp_cost": "10 SP",
+   "effect": "Attacks all enemy Lumi (field). For every 1 stack(s) of Leeched on all enemy Lumi (field), this skill's SP decreases by 1 and User restores 5% of Max HP. Removes all Leeched from all enemy Lumi (field).",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Lilirius"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-lily-bloom.png"
   },
   "lipu-sneak-punch": {
    "name": "Lipu Sneak Punch",
@@ -3976,9 +4213,11 @@
    "effect": "Launches a light ball at target enemy Lumi, with a 50% chance to reduce its Attack Level by 1.",
    "deals_damage": true,
    "learned_by": [
-    "Lunabelle",
+    "Calico Sharkitty",
     "Lamphin",
+    "Lunabelle",
     "Lunabelle - Variant",
+    "Pink Sharkitty",
     "Princess STINA"
    ],
    "exclusive_to": [],
@@ -4025,6 +4264,7 @@
     "Dreamtapir",
     "Geniphant",
     "Girlshell",
+    "Glacirin",
     "Glimmerfly",
     "Glowfly",
     "Jellibae",
@@ -4032,20 +4272,21 @@
     "Jellistel",
     "Merridoo",
     "Noxcorn",
+    "Pink Sharkitty",
     "Princess STINA",
     "Prismfly",
     "Prismfly - Variant",
     "Royal Slime",
-    "Sandlord",
-    "Sandlord - Variant",
     "SISSIE the Gnome",
     "STINA",
+    "Sandlord",
+    "Sandlord - Variant",
+    "Socklette",
     "Sujen",
     "Super Peach",
     "Unicorn",
     "Wizpiggy",
-    "Wizpiggy - Variant",
-    "Glacirin"
+    "Wizpiggy - Variant"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -4265,6 +4506,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/mystic-chime.png"
   },
+  "nebula-impact": {
+   "name": "Nebula Impact",
+   "type": "Light",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi, reducing its Defense Level by 1.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Neboodle"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-nebula-impact.png"
+  },
   "night-light": {
    "name": "Night Light",
    "type": "Light",
@@ -4390,6 +4645,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/one-empire.png"
+  },
+  "orange-roll": {
+   "name": "Orange Roll",
+   "type": "Brawler",
+   "power": 30,
+   "sp_cost": "30% Max HP",
+   "effect": "Exertion Skill: Attacks target enemy Lumi. If User carries Cat Treats, it gains 1 Defense Level(s) and takes less DMG from the next 1 skill(s) by 75%. If User carries no Cat Treats, it gains 4 Cat Treat(s) and leaves.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Orange Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "panda-crush": {
    "name": "Panda Crush",
@@ -4519,6 +4788,34 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/petal-vortex.png"
   },
+  "petal-vortex-variant": {
+   "name": "Petal Vortex - Variant",
+   "type": "Grass",
+   "power": 100,
+   "sp_cost": "7 SP",
+   "effect": "Attacks target enemy Lumi, applying 1 stack(s) of Leeched. Each stack of Leeched on the target reduces its Defense Level by 1 and randomly increases User's Attack or Defense Level by 1.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Floragon - Variant"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-petal-vortex-variant.png"
+  },
+  "petalfall-dance": {
+   "name": "Petalfall Dance",
+   "type": "Grass",
+   "power": 80,
+   "sp_cost": "5 SP",
+   "effect": "Attacks all enemy Lumi (field). Gains 50% Life Steal in Harsh Sunlight. Increases damage by 20% for every 1 Flicker skill(s) used during the battle.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Sunbelle"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-petalfall-dance.png"
+  },
   "photosynthesis": {
    "name": "Photosynthesis",
    "type": "Grass",
@@ -4531,18 +4828,19 @@
     "Battlantis - Variant",
     "Cobouflage",
     "Hatchmantis",
+    "Leafkat",
+    "Lilirius",
     "Pan Pan",
     "Pan Pan Goma",
+    "Pinehawk",
     "Pineowl",
     "Succupurr",
+    "Sunbelle",
     "Sundoll",
     "Sunymph",
     "Zoricate",
     "Zorrat",
-    "Zoryx",
-    "Lilirius",
-    "Leafkat",
-    "Sunbelle"
+    "Zoryx"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -4589,6 +4887,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/pinecone-cyclone.png"
+  },
+  "pink-bite": {
+   "name": "Pink Bite",
+   "type": "Fairy",
+   "power": 30,
+   "sp_cost": "3 SP",
+   "effect": "Attacks target enemy Lumi, restoring 10% of Max HP to all your Lumi.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Pink Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "pinkasaur-roar": {
    "name": "Pinkasaur Roar",
@@ -4661,6 +4973,7 @@
    "deals_damage": false,
    "learned_by": [
     "Astrasting",
+    "Black Sharkitty",
     "Crowrax",
     "Dimmey",
     "Driftling",
@@ -4668,6 +4981,7 @@
     "Hooksting",
     "Hoverhound",
     "Imp Lipu",
+    "Levipup",
     "Muskit",
     "Muskyx",
     "Mustinja",
@@ -4678,11 +4992,11 @@
     "Shadosting",
     "Shadowbun",
     "Shadowbun - Variant",
+    "Siamese Sharkitty",
     "Snoozpider",
-    "Tearwick",
-    "Umbralym",
     "Solitinja",
-    "Levipup"
+    "Tearwick",
+    "Umbralym"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -4724,29 +5038,31 @@
    "effect": "Increases the damage of User's next 5 Basic Attack(s) by 100%.",
    "deals_damage": false,
    "learned_by": [
+    "Batrix",
+    "Battlantis",
+    "Battlantis - Variant",
+    "Coldrake",
+    "Cow Sharkitty",
+    "Flamblades",
     "Flameow",
     "Flaricat",
-    "Flamblades",
-    "Lycub",
-    "Lycanite",
-    "Hatchmantis",
-    "Battlantis",
-    "Otterknight",
-    "Raztrich",
-    "Nibbat",
-    "Batrix",
-    "Sythbat",
-    "Lynxling",
-    "Lynxtal",
-    "Coldrake",
     "Frostdrake",
     "Glaivedrake",
+    "Glaivedrake - Variant",
+    "Gray Sharkitty",
+    "Hatchmantis",
+    "Lycanite",
     "Lycanite - Variant",
-    "Battlantis - Variant",
-    "Raztrich - Variant",
+    "Lycub",
+    "Lynxling",
+    "Lynxtal",
     "Lynxtal - Variant",
+    "Nibbat",
+    "Otterknight",
+    "Raztrich",
+    "Raztrich - Variant",
     "Super Peach",
-    "Glaivedrake - Variant"
+    "Sythbat"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -4796,28 +5112,29 @@
    "effect": "Attacks target enemy Lumi. Guaranteed to CRIT when used as the first skill after entry.",
    "deals_damage": true,
    "learned_by": [
-    "Whiscrow",
-    "Luckicopter",
-    "Uberbeak",
-    "Moolloon",
+    "Batrix",
+    "Emperor Dogdon",
+    "Flufferfly",
+    "Flufferfly - Variant",
     "Flufferpillar",
     "Fluffocoon",
-    "Flufferfly",
-    "Meteofly",
-    "Pokerfowl",
     "Gambir",
-    "Pincock",
+    "Gambir - Variant",
+    "Giftrab",
+    "Holo",
+    "Luckicopter",
+    "Meteofly",
+    "Meteofly - Variant",
+    "Moolloon",
     "Moonbaa",
     "Nibbat",
-    "Batrix",
-    "Sythbat",
-    "Rodcrow",
-    "Holo",
-    "Meteofly - Variant",
-    "Gambir - Variant",
+    "Pincock",
     "Pincock - Variant",
-    "Emperor Dogdon",
-    "Flufferfly - Variant"
+    "Pokerfowl",
+    "Rodcrow",
+    "Sythbat",
+    "Uberbeak",
+    "Whiscrow"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -4966,20 +5283,22 @@
    "learned_by": [
     "Babyshell",
     "Girlshell",
+    "Glacirin",
     "Inkspire",
+    "Koi Sharkitty",
     "MEGA TOMATO",
     "Merridoo",
     "Noxcorn",
     "Princess STINA",
     "STINA",
+    "Socklette",
     "Sujen",
+    "Sunbelle",
     "Sundoll",
     "Sunymph",
     "Unicorn",
     "Wizpiggy",
-    "Wizpiggy - Variant",
-    "Glacirin",
-    "Sunbelle"
+    "Wizpiggy - Variant"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -5109,6 +5428,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/rock-throw-terralime.png"
   },
+  "rocket-headbutt": {
+   "name": "Rocket Headbutt",
+   "type": "Fire",
+   "power": 50,
+   "sp_cost": "4 SP",
+   "effect": "Charges into target enemy Lumi. During Storm, spreads half of its Burn stacks to target enemy's other Lumi.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Dumbird"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-rocket-headbutt.png"
+  },
   "rod-flash": {
    "name": "Rod Flash",
    "type": "Flying",
@@ -5159,9 +5492,12 @@
    "effect": "Attacks target enemy Lumi and leaves.",
    "deals_damage": true,
    "learned_by": [
+    "Aerikat",
     "Barcrow",
     "Blundird",
     "Crowrax",
+    "Dumbird",
+    "Giftrab",
     "Gryling",
     "Gryrion",
     "Gryrion - Variant",
@@ -5170,24 +5506,23 @@
     "Libret",
     "Librowl",
     "Lunalarc",
+    "Melolime",
     "Monk Rootie & Steed Holo",
     "Moonbaa",
     "Ohmcrow",
+    "Pinehawk",
     "Pineowl",
     "Pumplime",
     "Pycrow",
     "Raztrich",
     "Raztrich - Variant",
+    "Regaffin",
     "Rodcrow",
     "Stealbat",
     "Stellalibra",
     "Travail",
     "Uberbeak",
-    "Whiscrow",
-    "Melolime",
-    "Aerikat",
-    "Dumbird",
-    "Regaffin"
+    "Whiscrow"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -5204,12 +5539,19 @@
     "Dancyduck",
     "Dancyduck - Variant",
     "Fistune",
+    "Gingerbread Man",
+    "Gingerbread Men",
+    "Gingerbread Mob",
+    "Gingerbread Mob - Variant",
     "Hexdeer",
+    "Lilirius",
+    "Lucelym",
     "Luminey",
     "Lunabelle",
     "Lunabelle - Variant",
     "Luxlime",
     "MICO",
+    "Neboodle",
     "Nimbuselk",
     "Radibun",
     "Radibun - Variant",
@@ -5219,10 +5561,7 @@
     "Stellacorn",
     "Tailwhipper",
     "Trideer",
-    "Twinklix",
-    "Lilirius",
-    "Neboodle",
-    "Lucelym"
+    "Twinklix"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -5236,19 +5575,24 @@
    "effect": "Launches a light ball at target enemy Lumi, reducing its Attack Level by 2.",
    "deals_damage": true,
    "learned_by": [
+    "Calico Sharkitty",
     "Dancyduck",
     "Dancyduck - Variant",
     "Hexdeer",
     "Lamphin",
+    "Lilirius",
     "Little Red Peach",
+    "Lucelym",
     "Luminey",
     "Lunabelle",
     "Lunabelle - Variant",
     "Luxlime",
     "MICO",
     "Monk Rootie & Steed Holo",
+    "Neboodle",
     "Nimbuselk",
     "Peach",
+    "Pink Sharkitty",
     "Pinkasaur Peach",
     "Pterolux",
     "Radibun",
@@ -5263,10 +5607,7 @@
     "Trideer",
     "Twinklix",
     "Wizpiggy",
-    "Wizpiggy - Variant",
-    "Lilirius",
-    "Neboodle",
-    "Lucelym"
+    "Wizpiggy - Variant"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -5301,6 +5642,7 @@
     "Cinderbear",
     "Driftling",
     "Ennefox",
+    "Fierikat",
     "Firox",
     "Flamblades",
     "Flameow",
@@ -5308,27 +5650,27 @@
     "Fruflare",
     "Frutafyre",
     "Frutafyre - Variant",
+    "Gifrrel",
     "Glasnake",
     "Glasnake - Variant",
     "Headless Knight",
+    "Hexfox",
     "Hotdog",
     "Hoverhound",
     "Infernadra",
+    "Levipup",
     "Loongster",
     "Muscletiger",
     "Netherfang",
     "Netherfang - Variant",
     "Pycrow",
     "Pyrolime",
-    "Shlump",
-    "Tearwick",
-    "Volcrab",
-    "Fierikat",
-    "Levipup",
     "Pyrozard",
+    "Shlump",
+    "Socklette",
+    "Tearwick",
     "Trifox",
-    "Hexfox",
-    "Gifrrel"
+    "Volcrab"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -5432,6 +5774,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/self-destruct-ice.png"
   },
+  "self-destruct-light": {
+   "name": "Self-Destruct - Light",
+   "type": "Light",
+   "power": 75,
+   "sp_cost": "5 SP",
+   "effect": "User attacks target enemy Lumi and turns defeated. Damage increases by 20% for every 10% HP remaining.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Lucelym"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-self-destruct-light.png"
+  },
   "self-destruct-psychic": {
    "name": "Self-Destruct - Psychic",
    "type": "Psychic",
@@ -5489,11 +5845,13 @@
    "effect": "Launches a shadow ball at target enemy Lumi, with a 20% chance to apply 1 stack(s) of Poisoned.",
    "deals_damage": true,
    "learned_by": [
-    "Stealbat",
-    "Lunalarc",
+    "Black Sharkitty",
     "LIL TOMATO",
-    "TEEN TOMATO",
-    "OLD TOMATO"
+    "Lunalarc",
+    "OLD TOMATO",
+    "Siamese Sharkitty",
+    "Stealbat",
+    "TEEN TOMATO"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -5512,6 +5870,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/shadow-ball-exclusive.png"
+  },
+  "shadow-bite": {
+   "name": "Shadow Bite",
+   "type": "Dark",
+   "power": 30,
+   "sp_cost": "30% Max HP",
+   "effect": "Exertion Skill: Attacks target enemy Lumi and leaves, granting the switched-in Lumi 1 stack(s) of Wet and 1 stack(s) of Swift.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Black Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "shadow-cleave": {
    "name": "Shadow Cleave",
@@ -5570,6 +5942,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/shadowblade-assault.png"
   },
+  "sharkitty-bite": {
+   "name": "Sharkitty Bite",
+   "type": "Normal",
+   "power": 40,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi. If User carries Cat Treats, the attack gains 35% Pierce. If User carries no Cat Treats, it gains 4 Cat Treat(s) and leaves.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Gray Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
   "shell-tour": {
    "name": "Shell Tour",
    "type": "Water",
@@ -5583,6 +5969,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/shell-tour.png"
+  },
+  "siamese-headbutt": {
+   "name": "Siamese Headbutt",
+   "type": "Ice",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi, applying 1 stack(s) of Frostbite.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Siamese Sharkitty"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "sixfold-radiance": {
    "name": "Sixfold Radiance",
@@ -5625,6 +6025,34 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/sleepwalk.png"
+  },
+  "sleigh-bell-echo": {
+   "name": "Sleigh Bell Echo",
+   "type": "Grass",
+   "power": 50,
+   "sp_cost": "5 SP",
+   "effect": "Attacks target enemy Lumi, dealing 2 hit(s) of DMG, with an extra 1 hit(s) during Snow. Each stack of Bud on User increases Power by 5. Each stack of Thriving restores 3% of User's Max HP.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Reinhorn"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
+  "sleigh-bell-echo-variant": {
+   "name": "Sleigh Bell Echo - Variant",
+   "type": "Grass",
+   "power": 50,
+   "sp_cost": "5 SP",
+   "effect": "Attacks target enemy Lumi, dealing 2 hit(s) of DMG, with an extra 1 hit(s) during Snow. Each stack of Bud - Variant on User increases Power by 5. Each stack of Thriving - Variant restores 2% of User's Max HP.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Reinhorn - Variant"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "snowball-fight": {
    "name": "Snowball Fight",
@@ -5684,6 +6112,20 @@
    "source": "the user's screenshot of the in-game preview",
    "icon": "lumi-pictures/skill-snowfall-exclusive.png"
   },
+  "snowman-spin": {
+   "name": "Snowman Spin",
+   "type": "Ice",
+   "power": 100,
+   "sp_cost": "6 SP",
+   "effect": "Charges into target enemy Lumi.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Snowbun"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
   "snuffle-water-gun": {
    "name": "Snuffle Water Gun",
    "type": "Water",
@@ -5697,6 +6139,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/snuffle-water-gun.png"
+  },
+  "sock-swing": {
+   "name": "Sock Swing",
+   "type": "Fairy",
+   "power": 20,
+   "sp_cost": "5 SP",
+   "effect": "Attacks target enemy Lumi, increasing both your and ally's Lumi (field)'s Attack and Defense Levels by 1 each.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Socklette"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "spark": {
    "name": "Spark",
@@ -5849,12 +6305,13 @@
    "effect": "Attacks target enemy Lumi and keeps half of the Wet stacks on User.",
    "deals_damage": true,
    "learned_by": [
-    "Cabbychick",
     "Buffalf",
-    "Rushalo",
+    "Cabbychick",
+    "Koi Sharkitty",
     "Lazferret",
-    "Super Idol",
     "Rainkat",
+    "Rushalo",
+    "Super Idol",
     "Xuan Wu"
    ],
    "exclusive_to": [],
@@ -5918,21 +6375,6 @@
    "source": "the user's Lumi tab",
    "icon": "lumi-gallery-data/images/skills/squeakie-tackle.png"
   },
-  "star-wand": {
-   "name": "Star Wand",
-   "type": "Psychic",
-   "power": 40,
-   "sp_cost": "4 SP",
-   "effect": "User attacks target enemy Lumi, then leaves. If this skill has been used twice in this duel, the User will not leave and damage increases by 200%.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Wizpiggy",
-    "Wizpiggy - Variant"
-   ],
-   "source": "in-game Gallery",
-   "icon": "lumi-gallery-data/images/skills/star-wand.png"
-  },
   "star-chasing-arrow": {
    "name": "Star-Chasing Arrow",
    "type": "Brawler",
@@ -5960,6 +6402,21 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/star-hunting-arrow.png"
+  },
+  "star-wand": {
+   "name": "Star Wand",
+   "type": "Psychic",
+   "power": 40,
+   "sp_cost": "4 SP",
+   "effect": "User attacks target enemy Lumi, then leaves. If this skill has been used twice in this duel, the User will not leave and damage increases by 200%.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Wizpiggy",
+    "Wizpiggy - Variant"
+   ],
+   "source": "in-game Gallery",
+   "icon": "lumi-gallery-data/images/skills/star-wand.png"
   },
   "starchaser": {
    "name": "Starchaser",
@@ -6006,6 +6463,8 @@
     "Gambir",
     "Gambir - Variant",
     "Geniphant",
+    "Hexfox",
+    "Koi Sharkitty",
     "Merridoo",
     "Pincock",
     "Pincock - Variant",
@@ -6013,9 +6472,8 @@
     "Princess STINA",
     "STINA",
     "Sujen",
-    "Unicorn",
     "Trifox",
-    "Hexfox"
+    "Unicorn"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -6030,18 +6488,20 @@
    "deals_damage": true,
    "learned_by": [
     "Babyshell",
-    "Girlshell",
     "Cherubud",
     "Cheruryn",
-    "Cheruryndra",
-    "Glowfly",
-    "Glimmerfly",
-    "Prismfly",
-    "Ennefox",
-    "Prismfly - Variant",
     "Cheruryn - Variant",
-    "Trifox",
-    "Hexfox"
+    "Cheruryndra",
+    "Ennefox",
+    "Girlshell",
+    "Glimmerfly",
+    "Glowfly",
+    "Hexfox",
+    "Koi Sharkitty",
+    "Prismfly",
+    "Prismfly - Variant",
+    "Socklette",
+    "Trifox"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -6131,26 +6591,27 @@
    "effect": "Changes weather to Storm, attacks all enemy Lumi (field), and resets Lumi switch cooldown.",
    "deals_damage": true,
    "learned_by": [
-    "Whiscrow",
-    "Uberbeak",
-    "Gryling",
-    "Gryrion",
+    "Aerikat",
+    "Blundird",
+    "Dumbird",
+    "Flufferfly",
+    "Flufferfly - Variant",
     "Flufferpillar",
     "Fluffocoon",
-    "Flufferfly",
-    "Meteofly",
-    "Pokerfowl",
     "Gambir",
-    "Pincock",
-    "Blundird",
-    "Meteofly - Variant",
-    "Gryrion - Variant",
     "Gambir - Variant",
+    "Giftrab",
+    "Gryling",
+    "Gryrion",
+    "Gryrion - Variant",
+    "Meteofly",
+    "Meteofly - Variant",
+    "Pincock",
     "Pincock - Variant",
-    "Flufferfly - Variant",
-    "Aerikat",
-    "Dumbird",
-    "Regaffin"
+    "Pokerfowl",
+    "Regaffin",
+    "Uberbeak",
+    "Whiscrow"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -6213,6 +6674,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/swan-lake.png"
   },
+  "swaying-pine": {
+   "name": "Swaying Pine",
+   "type": "Grass",
+   "power": 50,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi, dealing 2 hit(s) of damage, with an additional 1 hit(s) during Snow.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Pinehorn"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
+  },
   "sweet-dream": {
    "name": "Sweet Dream",
    "type": "Psychic",
@@ -6247,6 +6722,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/sweet-dreams.png"
   },
+  "sweet-dreams-melolime": {
+   "name": "Sweet Dreams",
+   "type": "Psychic",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Performs a dream attack on target enemy Lumi, with 20% chance to apply Asleep.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Melolime"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-sweet-dreams-melolime.png"
+  },
   "sweet-peach": {
    "name": "Sweet Peach",
    "type": "Light",
@@ -6260,6 +6749,20 @@
    ],
    "source": "the user's Lumi tab",
    "icon": "lumi-gallery-data/images/skills/sweet-peach.png"
+  },
+  "sweet-smash": {
+   "name": "Sweet Smash",
+   "type": "Normal",
+   "power": 45,
+   "sp_cost": "3 SP",
+   "effect": "Reduces target enemy Lumi's Attack Level by 1 and Defense Level by 1, then attacks target enemy Lumi and User turns defeated.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Gingerbread Men"
+   ],
+   "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+   "icon": null
   },
   "swift-cyclone": {
    "name": "Swift Cyclone",
@@ -6289,6 +6792,20 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/swift-cyclone-variant.png"
   },
+  "swift-storm": {
+   "name": "Swift Storm",
+   "type": "Flying",
+   "power": 100,
+   "sp_cost": "6 SP",
+   "effect": "Unleashes 5 storm strike(s) at target enemy Lumi. When Storm is active, reduces SP cost by 2.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Regaffin"
+   ],
+   "source": "the user's screenshots of the game",
+   "icon": "lumi-pictures/skill-swift-storm.png"
+  },
   "swift-strike": {
    "name": "Swift Strike",
    "type": "Steel",
@@ -6302,10 +6819,12 @@
     "Brawnturion",
     "Buzzy Peach",
     "Chubee",
+    "Cow Sharkitty",
     "Crowrax",
     "Cupony",
     "Dogdon",
     "Gergnaw",
+    "Gray Sharkitty",
     "Ironhorn",
     "Ironhorn - Variant",
     "Keydent",
@@ -6639,31 +7158,32 @@
    "effect": "Attacks target enemy Lumi. If User is not affected by Wet, it gains 5 stack(s) of Wet.",
    "deals_damage": true,
    "learned_by": [
-    "Tadpuff",
-    "Echofrog",
-    "Shlump",
-    "Loongster",
-    "Buffalf",
-    "Rushalo",
-    "Lamphin",
-    "Torpedark",
-    "Seabud",
     "Aequor",
-    "Clionia",
-    "Hooksting",
-    "Shadosting",
+    "Aequor - Variant",
     "Astrasting",
+    "Babyshell",
+    "Buffalf",
+    "Calico Sharkitty",
+    "Clawtinel",
+    "Clawtower",
+    "Clionia",
+    "Echofrog",
+    "Girlshell",
+    "Hooksting",
+    "Lamphin",
+    "Loongster",
+    "Rainkat",
+    "Rushalo",
+    "Seabud",
+    "Shadosting",
+    "Shlump",
+    "Shriegon",
+    "Shriegon - Variant",
     "Shrielet",
     "Shriewyn",
-    "Shriegon",
-    "Babyshell",
-    "Girlshell",
-    "Clawtower",
-    "Clawtinel",
-    "Shriegon - Variant",
-    "Aequor - Variant",
     "Super Idol",
-    "Rainkat",
+    "Tadpuff",
+    "Torpedark",
     "Xuan Wu"
    ],
    "exclusive_to": [],
@@ -6734,29 +7254,30 @@
    "effect": "Unleashes a tornado at all enemy Lumi (field), removing all buffs and stat upgrades from the target.",
    "deals_damage": true,
    "learned_by": [
-    "Whiscrow",
-    "Luckicopter",
-    "Uberbeak",
-    "Moolloon",
-    "Gryling",
-    "Gryrion",
-    "Stealbat",
+    "Aerikat",
+    "Flufferfly",
+    "Flufferfly - Variant",
     "Flufferpillar",
     "Fluffocoon",
-    "Flufferfly",
-    "Meteofly",
-    "Pokerfowl",
     "Gambir",
-    "Pincock",
-    "Moonbaa",
-    "Monk Rootie & Steed Holo",
-    "Meteofly - Variant",
-    "Gryrion - Variant",
     "Gambir - Variant",
+    "Giftrab",
+    "Gryling",
+    "Gryrion",
+    "Gryrion - Variant",
+    "Luckicopter",
+    "Meteofly",
+    "Meteofly - Variant",
+    "Monk Rootie & Steed Holo",
+    "Moolloon",
+    "Moonbaa",
+    "Pincock",
     "Pincock - Variant",
-    "Flufferfly - Variant",
-    "Aerikat",
-    "Regaffin"
+    "Pokerfowl",
+    "Regaffin",
+    "Stealbat",
+    "Uberbeak",
+    "Whiscrow"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -6832,6 +7353,20 @@
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/triangle-tactic.png"
+  },
+  "trifox-fire": {
+   "name": "Trifox Fire",
+   "type": "Fairy",
+   "power": 40,
+   "sp_cost": "3 SP",
+   "effect": "Attacks target enemy Lumi. Each stack of Fated Fire on User increases DMG by 10% and grants 1 extra Flickergy.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Trifox"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-trifox-fire.png"
   },
   "triprism-blast": {
    "name": "Triprism Blast",
@@ -6953,28 +7488,40 @@
    "effect": "Attacks target enemy Lumi. Attacks 1 extra time for each allied Lumi (field + bench) defeated, up to 6 times.",
    "deals_damage": true,
    "learned_by": [
-    "Sagittot",
-    "Stellarion",
-    "Sagittron",
-    "Squitails",
-    "Squifu",
-    "Ennefox",
-    "Rodcrow",
-    "Pycrow",
-    "Ohmcrow",
-    "Kycrow",
-    "Barcrow",
-    "Geozard",
-    "Voltazard",
-    "Squifu - Variant",
-    "Stellarion - Variant",
-    "Emperor Dogdon",
-    "Komodeon",
-    "Florazard",
     "Aquazard",
+    "Barcrow",
+    "Black Sharkitty",
+    "Calico Sharkitty",
+    "Cow Sharkitty",
+    "Emperor Dogdon",
+    "Ennefox",
+    "Florazard",
+    "Geozard",
+    "Gingerbread Man",
+    "Gingerbread Men",
+    "Gingerbread Mob",
+    "Gingerbread Mob - Variant",
+    "Gray Sharkitty",
+    "Hexfox",
+    "Koi Sharkitty",
+    "Komodeon",
+    "Kycrow",
+    "Ohmcrow",
+    "Orange Sharkitty",
+    "Pink Sharkitty",
+    "Pycrow",
     "Pyrozard",
+    "Rodcrow",
+    "Sagittot",
+    "Sagittron",
+    "Siamese Sharkitty",
+    "Squifu",
+    "Squifu - Variant",
+    "Squitails",
+    "Stellarion",
+    "Stellarion - Variant",
     "Trifox",
-    "Hexfox"
+    "Voltazard"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -7073,6 +7620,7 @@
     "Battlantis",
     "Battlantis - Variant",
     "Berripaca",
+    "Black Sharkitty",
     "Blazelym",
     "Bluesaur Goma",
     "Boxeroo",
@@ -7086,6 +7634,7 @@
     "Cryolime",
     "Crystalym",
     "Cupony",
+    "Cyclodoge",
     "Dogdon",
     "Eggsplode",
     "Electlime",
@@ -7093,6 +7642,7 @@
     "Graslime",
     "Hatchmantis",
     "Latteccino",
+    "Lucelym",
     "Luxlime",
     "Lynxling",
     "Lynxtal",
@@ -7111,9 +7661,11 @@
     "Roclym",
     "Rootie",
     "Royal Slime",
+    "SISSIE",
     "Sagittot",
     "Sagittron",
-    "SISSIE",
+    "Siamese Sharkitty",
+    "Snowbun",
     "Spookling",
     "Squeekick",
     "Squeekick - Variant",
@@ -7123,14 +7675,12 @@
     "Stellarion",
     "Stellarion - Variant",
     "Strutter",
-    "Terralime",
     "TIKI",
+    "Terralime",
     "Tubsteed",
     "Tubtrotter",
     "Umbralym",
-    "Wukong Dogdon",
-    "Cyclodoge",
-    "Lucelym"
+    "Wukong Dogdon"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -7168,6 +7718,20 @@
    "exclusive_to": [],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/water-orb.png"
+  },
+  "water-orb-aquazard": {
+   "name": "Water Orb",
+   "type": "Water",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Launches a water orb at target enemy Lumi.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Aquazard"
+   ],
+   "source": "read from the user's own copy in the game",
+   "icon": "lumi-pictures/skill-water-orb-aquazard.png"
   },
   "water-orb-exclusive": {
    "name": "Water Orb",
@@ -7255,41 +7819,42 @@
    "effect": "Attacks target enemy Lumi. Each stack of Wet on User increases Power by 15. User gains 2 stack(s) of Wet if none.",
    "deals_damage": true,
    "learned_by": [
+    "Aequor",
+    "Aequor - Variant",
+    "Aqualime",
+    "Aquazard",
+    "Babyshell",
+    "Bowlguin",
+    "Bowlguin - Variant",
+    "Buffalf",
+    "Cabbychick",
+    "Calico Sharkitty",
+    "Clionia",
+    "Clobberprawn",
+    "Dancyduck",
+    "Dancyduck - Variant",
+    "Echofrog",
+    "Finlym",
+    "Girlshell",
     "Jellibae",
     "Jellibow",
     "Jellistel",
-    "Aqualime",
-    "Finlym",
-    "Bowlguin",
-    "Tadpuff",
-    "Echofrog",
-    "Shlump",
-    "Loongster",
-    "Cabbychick",
-    "Buffalf",
-    "Rushalo",
-    "Moolloon",
     "Lamphin",
-    "Torpedark",
-    "Dancyduck",
-    "Clobberprawn",
+    "Loongster",
+    "Moolloon",
+    "Rainkat",
+    "Rushalo",
     "Seabud",
-    "Aequor",
-    "Clionia",
+    "Shlump",
+    "Shriegon",
+    "Shriegon - Variant",
     "Shrielet",
     "Shriewyn",
-    "Shriegon",
-    "Babyshell",
-    "Girlshell",
-    "Tailwhipper",
     "Stellacorn",
-    "Shriegon - Variant",
-    "Aequor - Variant",
-    "Dancyduck - Variant",
-    "Bowlguin - Variant",
     "Super Idol",
-    "Rainkat",
-    "Aquazard",
+    "Tadpuff",
+    "Tailwhipper",
+    "Torpedark",
     "Xuan Wu"
    ],
    "exclusive_to": [],
@@ -7320,11 +7885,14 @@
    "learned_by": [
     "Buffalf",
     "Chickadet",
+    "Cyclodoge",
     "Gergnaw",
     "Headless Knight",
+    "Komodeon",
     "Luminey",
     "Mudhorn",
     "Muscledog",
+    "Orange Sharkitty",
     "Otterknight",
     "Radibun",
     "Radibun - Variant",
@@ -7337,10 +7905,8 @@
     "Shinibun",
     "Snoozpider",
     "Stonesloth",
-    "TaoTao",
     "TIKI",
-    "Komodeon",
-    "Cyclodoge"
+    "TaoTao"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -7433,20 +7999,22 @@
    "effect": "Unleashes a wind bullet at target enemy Lumi, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target.",
    "deals_damage": true,
    "learned_by": [
-    "Whiscrow",
-    "Travail",
-    "Uberbeak",
-    "Moolloon",
-    "Gryling",
-    "Gryrion",
-    "Pineowl",
-    "Inkspire",
+    "Aerikat",
     "Garlet",
     "Garwing",
-    "Holo",
+    "Giftrab",
+    "Gryling",
+    "Gryrion",
     "Gryrion - Variant",
-    "Aerikat",
-    "Regaffin"
+    "Holo",
+    "Inkspire",
+    "Moolloon",
+    "Pinehawk",
+    "Pineowl",
+    "Regaffin",
+    "Travail",
+    "Uberbeak",
+    "Whiscrow"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -7494,34 +8062,6 @@
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/wish-realized.png"
   },
-  "yapping-holo": {
-   "name": "Yapping Holo",
-   "type": "Flying",
-   "power": 60,
-   "sp_cost": "4 SP",
-   "effect": "Attacks target enemy Lumi and resets Lumi switch cooldown.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Holo"
-   ],
-   "source": "in-game Gallery",
-   "icon": "lumi-gallery-data/images/skills/yapping-holo.png"
-  },
-  "lily-bloom": {
-   "name": "Lily Bloom",
-   "type": "Divine",
-   "power": 240,
-   "sp_cost": "10 SP",
-   "effect": "Attacks all enemy Lumi (field). For every 1 stack(s) of Leeched on all enemy Lumi (field), this skill's SP decreases by 1 and User restores 5% of Max HP. Removes all Leeched from all enemy Lumi (field).",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Lilirius"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-lily-bloom.png"
-  },
   "wrath-of-thunder": {
    "name": "Wrath of Thunder",
    "type": "Electric",
@@ -7536,159 +8076,19 @@
    "source": "the user's screenshots of the game",
    "icon": "lumi-pictures/skill-wrath-of-thunder.png"
   },
-  "komodeon-sweep": {
-   "name": "Komodeon Sweep",
-   "type": "Royal",
-   "power": 50,
-   "sp_cost": "5 SP",
-   "effect": "Attacks target enemy Lumi and gains Evolution Power based on the Evolution type.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Komodeon"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-komodeon-sweep.png"
-  },
-  "sweet-dreams-melolime": {
-   "name": "Sweet Dreams",
-   "type": "Psychic",
-   "power": 60,
-   "sp_cost": "4 SP",
-   "effect": "Performs a dream attack on target enemy Lumi, with 20% chance to apply Asleep.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Melolime"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-sweet-dreams-melolime.png"
-  },
-  "water-orb-aquazard": {
-   "name": "Water Orb",
-   "type": "Water",
-   "power": 60,
-   "sp_cost": "4 SP",
-   "effect": "Launches a water orb at target enemy Lumi.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Aquazard"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-water-orb-aquazard.png"
-  },
-  "nebula-impact": {
-   "name": "Nebula Impact",
-   "type": "Light",
-   "power": 60,
-   "sp_cost": "4 SP",
-   "effect": "Attacks target enemy Lumi, reducing its Defense Level by 1.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Neboodle"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-nebula-impact.png"
-  },
-  "rocket-headbutt": {
-   "name": "Rocket Headbutt",
-   "type": "Fire",
-   "power": 50,
-   "sp_cost": "4 SP",
-   "effect": "Charges into target enemy Lumi. During Storm, spreads half of its Burn stacks to target enemy's other Lumi.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Dumbird"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-rocket-headbutt.png"
-  },
-  "trifox-fire": {
-   "name": "Trifox Fire",
-   "type": "Fairy",
-   "power": 40,
-   "sp_cost": "3 SP",
-   "effect": "Attacks target enemy Lumi. Each stack of Fated Fire on User increases DMG by 10% and grants 1 extra Flickergy.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Trifox"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-trifox-fire.png"
-  },
-  "hexfox-fire": {
-   "name": "Hexfox Fire",
-   "type": "Fairy",
-   "power": 60,
-   "sp_cost": "4 SP",
-   "effect": "Attacks target enemy Lumi. Each stack of Fated Fire on User increases DMG by 10% and grants 1 extra Flickergy.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Hexfox"
-   ],
-   "source": "read from the user's own copy in the game",
-   "icon": "lumi-pictures/skill-hexfox-fire.png"
-  },
-  "petalfall-dance": {
-   "name": "Petalfall Dance",
-   "type": "Grass",
-   "power": 80,
-   "sp_cost": "5 SP",
-   "effect": "Attacks all enemy Lumi (field). Gains 50% Life Steal in Harsh Sunlight. Increases damage by 20% for every 1 Flicker skill(s) used during the battle.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Sunbelle"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-petalfall-dance.png"
-  },
-  "swift-storm": {
-   "name": "Swift Storm",
+  "yapping-holo": {
+   "name": "Yapping Holo",
    "type": "Flying",
-   "power": 100,
-   "sp_cost": "6 SP",
-   "effect": "Unleashes 5 storm strike(s) at target enemy Lumi. When Storm is active, reduces SP cost by 2.",
+   "power": 60,
+   "sp_cost": "4 SP",
+   "effect": "Attacks target enemy Lumi and resets Lumi switch cooldown.",
    "deals_damage": true,
    "learned_by": [],
    "exclusive_to": [
-    "Regaffin"
+    "Holo"
    ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-swift-storm.png"
-  },
-  "self-destruct-light": {
-   "name": "Self-Destruct - Light",
-   "type": "Light",
-   "power": 75,
-   "sp_cost": "5 SP",
-   "effect": "User attacks target enemy Lumi and turns defeated. Damage increases by 20% for every 10% HP remaining.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Lucelym"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-self-destruct-light.png"
-  },
-  "petal-vortex-variant": {
-   "name": "Petal Vortex - Variant",
-   "type": "Grass",
-   "power": 100,
-   "sp_cost": "7 SP",
-   "effect": "Attacks target enemy Lumi, applying 1 stack(s) of Leeched. Each stack of Leeched on the target reduces its Defense Level by 1 and randomly increases User's Attack or Defense Level by 1.",
-   "deals_damage": true,
-   "learned_by": [],
-   "exclusive_to": [
-    "Floragon - Variant"
-   ],
-   "source": "the user's screenshots of the game",
-   "icon": "lumi-pictures/skill-petal-vortex-variant.png"
+   "source": "in-game Gallery",
+   "icon": "lumi-gallery-data/images/skills/yapping-holo.png"
   }
  }
 }
