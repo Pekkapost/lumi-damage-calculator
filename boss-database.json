@@ -485,7 +485,7 @@
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
   "read_on": "2026-12-24",
-  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
+  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
  },
  {
   "name": "Rimedeer",
@@ -1060,7 +1060,7 @@
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
   "read_on": "2026-12-24",
-  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
+  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
  },
  {
   "name": "Barcrow",
@@ -1472,7 +1472,7 @@
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
   "read_on": "2026-12-24",
-  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
+  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
  },
  {
   "name": "Meteofly",
@@ -1934,7 +1934,7 @@
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
   "read_on": "2026-12-24",
-  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
+  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
  },
  {
   "name": "Screamhog",
