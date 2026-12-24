@@ -1,4 +1,4 @@
-# Lumi damage calculator
+# Lumi Damage Calculator
 
 A damage calculator for the game Lumi Masters, with a Lumi database, skill database and type chart.
 
@@ -8,5 +8,6 @@ The whole site is `index.html` plus three picture files. There is nothing to ins
 - `lumis-359.webp`, `skill-icons.webp`, `element-icons.webp`: pictures the page uses
 - `lumi-database.json`, `skill-database.json`: the same data as separate files
 - `boss-database.json`: the Boss Challenge bosses and the Lumis that raise the score on each
+- `teams-*.js`: the best teams of three for each boss, found ahead of time. The boss ranking is still a work in progress
 
 This is an unofficial fan project. Game art and names belong to their owners.
