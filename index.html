@@ -753,6 +753,8 @@ const teams=async(o,live,say)=>{
   add=(n,q,f,t1,quick)=>{const mem=n.mem.includes(q.s)?n.mem:[...n.mem,q.s],z=q.run(f,{...n.z,T:flags(mem)},t1,quick);return z&&{z,mem,lk:q.lk?{...n.lk,[q.s]:q.lk}:n.lk,segs:[...n.segs,{q,t:n.z.t,dt:quick||t1>=len?0:t1-n.z.t,quick}]}},
   done=(n,q,f)=>{const r=add(n,q,f,len);if(!r)return 0;r.f=f;r.v=r.z.tot*gain(r.mem);const k=[...r.mem].sort().join()+f;if(!(fin.get(k)?.v>=r.v))fin.set(k,r);return r.v};
  if(o.inc&&!every.some(q=>q.s===o.inc))return [];
+ // seconds before the next switch: none for the first one
+ const hold=segs=>!segs.length?0:segs.at(-1).q.s==='monk-rootie-steed-holo'?9:12;
  // Princess Stina on the team takes 6 seconds off the wait for each Flicker Skill used since the last switch
  const early=(mem,segs,dt,uses)=>dt>=hold(segs)-1e-6||mem.includes('princess-stina')&&dt>=hold(segs)-6*uses-1e-6;
  const redo=(r,mem,f=r.f)=>{let z=zero(),segs=[];for(const [i,g] of r.segs.entries()){const t=z.t,end=i===r.segs.length-1;if(!end&&!g.quick&&t+g.dt>=len-1)return null;const u=z.uses;z=g.q.run(f,{...z,T:flags(mem)},end||g.quick?len:t+g.dt,!end&&g.quick);if(!z||!end&&!g.quick&&!early(mem,r.segs.slice(0,i),g.dt,z.uses-u))return null;segs.push({...g,t})}return {...r,segs,z,mem,f,v:z.tot*gain(mem)}};
@@ -765,8 +767,6 @@ const teams=async(o,live,say)=>{
   return out.sort((a,b)=>b.v-a.v).slice(0,50)}
  const start=(mem=[])=>({z:zero(),mem,lk:{},segs:[]});let step=0;const modes=o.fk==='best'?['now','late','inspire']:o.fk==='inspire'?['inspire']:o.fk==='exert'?['now','late']:[''],alt={inspire:'soon'};let tick=performance.now();const rest=async()=>{if(performance.now()-tick>30){await pause();tick=performance.now()}return live()};
  const sig=z=>[z.T.pterolux?Math.round(z.ad||0):'',z.W,z.F,Math.round(z.fr),Math.round(z.d),(z.D.bu>.5)+(z.D.po>.5)+(z.D.pa>.5)+(z.D.le>.5),z.ch,Math.min(3,z.tr),z.up].join(),pools={};
- // seconds before the next switch: none for the first one
- const hold=segs=>!segs.length?0:segs.at(-1).q.s==='monk-rootie-steed-holo'?9:12;
  const grow=(n,list,f)=>{const out=[];for(const q of list){if(!ok(n,q))continue;done(n,q,f);if(q.reset){const r=add(n,q,f,len,true);if(r&&r.z.t<len-5)out.push(r)}const t0=n.z.t+hold(n.segs);for(const j of n.segs.length?[0,2,5,9,15,24,36]:[1,3,5,8,11,15,21,30,42]){if(t0+j>=len-3)break;const r=add(n,q,f,t0+j);if(r)out.push(r)}
    if(n.segs.length&&(n.mem.includes('princess-stina')||q.s==='princess-stina'))for(const j of [-11.5,-6]){if(t0+j<=n.z.t||t0+j>=len-3)continue;const r=add(n,q,f,t0+j);if(r&&early(r.mem,n.segs,t0+j-n.z.t,r.z.uses-n.z.uses))out.push(r)}}return out};
  // keep the best few of each situation, then the ones with the best finish
