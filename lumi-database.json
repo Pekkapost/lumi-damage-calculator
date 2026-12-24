@@ -4174,7 +4174,7 @@
     },
     {
      "name": "Ice Shards",
-     "skill_id": "ice-shards-exclusive"
+     "skill_id": "ice-shards"
     },
     {
      "name": "Speed Up",
@@ -4254,7 +4254,7 @@
     },
     {
      "name": "Ice Shards",
-     "skill_id": "ice-shards-exclusive"
+     "skill_id": "ice-shards"
     },
     {
      "name": "Speed Up",

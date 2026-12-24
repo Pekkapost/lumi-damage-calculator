@@ -3575,6 +3575,8 @@
    "learned_by": [
     "Bowlguin",
     "Bowlguin - Variant",
+    "Clawrret",
+    "Clawrret - Variant",
     "Clawtinel",
     "Clawtower",
     "Crysion",
@@ -3606,10 +3608,7 @@
    "sp_cost": "4 SP",
    "effect": "Unleashes ice shards at target enemy Lumi twice, each with a 20% chance to apply 1 stack(s) of Frostbite.",
    "deals_damage": true,
-   "learned_by": [
-    "Clawrret",
-    "Clawrret - Variant"
-   ],
+   "learned_by": [],
    "exclusive_to": [
     "Cryolime"
    ],
