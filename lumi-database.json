@@ -4220,9 +4220,9 @@
     "Water",
     "Steel"
    ],
-   "region": "Event",
+   "region": "S2",
    "collab": null,
-   "event": "Star Wish Festival",
+   "event": null,
    "base_stats": {
     "rating": 89,
     "atk": 95,
@@ -4279,7 +4279,7 @@
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "its name",
-    "region_source": "the user",
+    "region_source": "S2 badge on its card in the game, 2026-12-24",
     "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
    },
    "rarity": "Variant",
@@ -25236,9 +25236,9 @@
     "Dark",
     "Steel"
    ],
-   "region": "Event",
+   "region": "S2",
    "collab": null,
-   "event": "Star Wish Festival",
+   "event": null,
    "base_stats": {
     "rating": 89,
     "atk": 105,
@@ -25295,7 +25295,7 @@
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "its name",
-    "region_source": "the user",
+    "region_source": "S2 badge on its card in the game, 2026-12-24",
     "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
    },
    "rarity": "Variant",
