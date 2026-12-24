@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-24 (after the update)",
  "skills_file": "skill-database.json",
  "priority": "Only the in-game Gallery, the user's own Lumis and values the user gave. No fan site data.",
  "notes": [
@@ -1505,15 +1505,20 @@
    ],
    "extra": {
     "work": 61,
-    "gallery": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "8"
+    },
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section",
     "region_source": "the user",
     "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": {
     "evolves_from": null,
     "evolves_to": [],
@@ -1732,14 +1737,17 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Shark Saga",
+     "number": "5"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 64,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "blazelym": {
@@ -3108,14 +3116,17 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Shark Saga",
+     "number": "3"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 132,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "capy": {
@@ -4133,29 +4144,66 @@
    "region": "S2",
    "collab": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 95,
+    "def": 106,
+    "hp": 90,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Water",
+    "atk_regen": 1,
+    "power": 13,
+    "atk_interval": 1.3
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Ironclad Defense",
+    "description": "When a Lumi from all Lumi of target enemy enters the field, User restores 15% of Max HP."
+   },
+   "exclusive_skill": {
+    "name": "Water Cannon",
+    "sp_cost": "6 SP",
+    "type": "Water",
+    "power": 80,
+    "skill_id": "water-cannon"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Barrier",
+     "skill_id": "earth-barrier"
+    },
+    {
+     "name": "Ice Shards",
+     "skill_id": "ice-shards-exclusive"
+    },
+    {
+     "name": "Speed Up",
+     "skill_id": "speed-up"
+    },
+    {
+     "name": "Tidal Surge",
+     "skill_id": "tidal-surge"
+    },
+    {
+     "name": "Charge Up",
+     "skill_id": "charge-up"
+    },
+    {
+     "name": "Wellspring",
+     "skill_id": "wellspring"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "gallery": {
      "section": "S2",
      "number": "38"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
+    "obtained_from": "Evolved from Clawtinel",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Regular",
@@ -4168,33 +4216,71 @@
   "clawrret-variant": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Clawrret_Variant_138304.png",
    "name": "Clawrret - Variant",
-   "types": [],
+   "types": [
+    "Water",
+    "Steel"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 95,
+    "def": 106,
+    "hp": 90,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Water",
+    "atk_regen": 1,
+    "power": 13,
+    "atk_interval": 1.3
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Ironclad Defense - Variant",
+    "description": "When a Lumi from all Lumi of target enemy enters the field, User restores 10% of Max HP."
+   },
+   "exclusive_skill": {
+    "name": "Water Cannon - Variant",
+    "sp_cost": "6 SP",
+    "type": "Water",
+    "power": 80,
+    "skill_id": "water-cannon-variant"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Barrier",
+     "skill_id": "earth-barrier"
+    },
+    {
+     "name": "Ice Shards",
+     "skill_id": "ice-shards-exclusive"
+    },
+    {
+     "name": "Speed Up",
+     "skill_id": "speed-up"
+    },
+    {
+     "name": "Tidal Surge",
+     "skill_id": "tidal-surge"
+    },
+    {
+     "name": "Charge Up",
+     "skill_id": "charge-up"
+    },
+    {
+     "name": "Wellspring",
+     "skill_id": "wellspring"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "its name",
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
    },
    "rarity": "Variant",
    "evolution": {
@@ -4270,7 +4356,9 @@
      "number": "37"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "obtained_from": "Crabay",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Regular",
@@ -4808,14 +4896,17 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Shark Saga",
+     "number": "1"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 132,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "crackle": {
@@ -6244,7 +6335,9 @@
      "number": "12"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "obtained_from": "Unlock all Lumi from Foxcano",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Variant",
@@ -8946,14 +9039,19 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "1"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "work": 129,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 71: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 71: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "gingerbread-man": {
@@ -9017,15 +9115,20 @@
    ],
    "extra": {
     "work": 61,
-    "gallery": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "5"
+    },
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section",
     "region_source": "the user",
     "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": {
     "evolves_from": null,
     "evolves_to": [],
@@ -9094,20 +9197,26 @@
    ],
    "extra": {
     "work": 63,
-    "gallery": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "6"
+    },
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section",
     "region_source": "the user",
     "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 95: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 95: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": {
     "evolves_from": null,
-    "evolves_to": [],
-    "source": "the user",
-    "evolves": false
+    "evolves_to": [
+     "Gingerbread Mob"
+    ],
+    "source": "in-game Gallery, 2026-12-24 after the update"
    }
   },
   "gingerbread-mob": {
@@ -9171,20 +9280,24 @@
    ],
    "extra": {
     "work": 65,
-    "gallery": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "7"
+    },
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section",
     "region_source": "the user",
     "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 100: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 100: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Evolved from Gingerbread Men",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": {
-    "evolves_from": null,
+    "evolves_from": "Gingerbread Men",
     "evolves_to": [],
-    "source": "the user",
-    "evolves": false
+    "source": "in-game Gallery, 2026-12-24 after the update"
    }
   },
   "gingerbread-mob-variant": {
@@ -10183,14 +10296,17 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Shark Saga",
+     "number": "4"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 64,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "gryling": {
@@ -12333,13 +12449,15 @@
    ],
    "extra": {
     "gallery": null,
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section (Rare Events, Holo)",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 65,
-    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "obtained_from": "Shark Saga - Lucky Draw",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Holo",
    "evolution": null
   },
   "komodeon": {
@@ -16733,14 +16851,19 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Shark Saga",
+     "number": "6"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 64,
-    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "obtained_from": "Shark Saga - Exploration",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "otterblade": {
@@ -17803,14 +17926,19 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "2"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "work": 132,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "pinehorn": {
@@ -17875,20 +18003,26 @@
    ],
    "extra": {
     "work": 63,
-    "gallery": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "9"
+    },
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section",
     "region_source": "the user",
     "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 85: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": {
     "evolves_from": null,
-    "evolves_to": [],
-    "source": "the user",
-    "evolves": false
+    "evolves_to": [
+     "Reinhorn"
+    ],
+    "source": "in-game Gallery, 2026-12-24 after the update"
    }
   },
   "pineowl": {
@@ -18029,14 +18163,19 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Shark Saga",
+     "number": "7"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 64,
-    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
+    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
+    "obtained_from": "Shark Saga - Pass",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "pinkasaur-peach": {
@@ -19102,7 +19241,9 @@
      "number": "57"
     },
     "source": "types and image from the game; everything else read from the user's own copy in the game",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "obtained_from": "Foxcano",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Regular",
@@ -19864,20 +20005,24 @@
    ],
    "extra": {
     "work": 65,
-    "gallery": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "10"
+    },
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section",
     "region_source": "the user",
     "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Evolved from Pinehorn",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": {
-    "evolves_from": null,
+    "evolves_from": "Pinehorn",
     "evolves_to": [],
-    "source": "the user",
-    "evolves": false
+    "source": "in-game Gallery, 2026-12-24 after the update"
    }
   },
   "reinhorn-variant": {
@@ -21448,7 +21593,9 @@
      "number": "44"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "obtained_from": "Evolved from Dumbird",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Regular",
@@ -22361,14 +22508,17 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Shark Saga",
+     "number": "2"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "collab_source": "logo on the Lumi card",
     "work": 132,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "sissie": {
@@ -22808,14 +22958,19 @@
     }
    ],
    "extra": {
-    "gallery": null,
-    "rarity_source": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "3"
+    },
+    "rarity_source": "in-game Gallery section",
     "picture_note": "card picture from the game screen; no cut-out picture yet",
     "work": 138,
     "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 70: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 70: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": null
   },
   "socklette": {
@@ -22879,15 +23034,20 @@
    ],
    "extra": {
     "work": 62,
-    "gallery": null,
+    "gallery": {
+     "section": "Operation Gifts",
+     "number": "4"
+    },
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
-    "rarity_source": null,
+    "rarity_source": "in-game Gallery section",
     "picture_note": "head and shoulders; name confirmed by the user",
     "region_source": "the user",
     "stats_source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
-    "festival_note": "Screen shows ATK 100: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 100: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Catch its corresponding Lumi in Starsnow",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
-   "rarity": null,
+   "rarity": "Regular",
    "evolution": {
     "evolves_from": null,
     "evolves_to": [],
@@ -23528,29 +23688,66 @@
    "region": "S2",
    "collab": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 86,
+    "def": 115,
+    "hp": 90,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Water",
+    "atk_regen": 0.7,
+    "power": 9,
+    "atk_interval": 0.9
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Star Climb",
+    "description": "If User is on the team and not defeated, User gains 1 stack(s) of Star when your Lumi take a Basic Attack, and 3 stack(s) of Star when your Lumi take Skill DMG."
+   },
+   "exclusive_skill": {
+    "name": "Star Charge",
+    "sp_cost": "6 SP",
+    "type": "Water",
+    "power": 40,
+    "skill_id": "star-charge"
+   },
+   "learnable_skills": [
+    {
+     "name": "Wave",
+     "skill_id": "wave"
+    },
+    {
+     "name": "Sanctify",
+     "skill_id": "sanctify"
+    },
+    {
+     "name": "Water Retreat",
+     "skill_id": "water-retreat"
+    },
+    {
+     "name": "Healing Light",
+     "skill_id": "healing-light"
+    },
+    {
+     "name": "Wellspring",
+     "skill_id": "wellspring"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "gallery": {
      "section": "S2",
      "number": "35"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
+    "obtained_from": "Evolved from Stellacorn",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Regular",
@@ -23725,29 +23922,66 @@
    "region": "S2",
    "collab": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 86,
+    "atk": 85,
+    "def": 110,
+    "hp": 86,
+    "work": 63
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Water",
+    "atk_regen": 0.7,
+    "power": 9,
+    "atk_interval": 0.9
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Star Climb - Variant",
+    "description": "If User is on the team and not defeated, User gains 1 stack(s) of Star when any of your Lumi performs a Basic Attack, and 3 stack(s) of Star when any of your Lumi uses a skill."
+   },
+   "exclusive_skill": {
+    "name": "Stellar Leap - Variant",
+    "sp_cost": "6 SP",
+    "type": "Water",
+    "power": 30,
+    "skill_id": "stellar-leap-variant"
+   },
+   "learnable_skills": [
+    {
+     "name": "Wave",
+     "skill_id": "wave"
+    },
+    {
+     "name": "Sanctify",
+     "skill_id": "sanctify"
+    },
+    {
+     "name": "Water Retreat",
+     "skill_id": "water-retreat"
+    },
+    {
+     "name": "Healing Light",
+     "skill_id": "healing-light"
+    },
+    {
+     "name": "Wellspring",
+     "skill_id": "wellspring"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 63,
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "11"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
+    "obtained_from": "Unlock all Lumi from Crabay",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Variant",
@@ -24147,35 +24381,73 @@
   "storm-ennefox": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Storm_Ennefox_131502.png",
    "name": "Storm Ennefox",
-   "types": [],
+   "types": [
+    "Electric",
+    "Fairy"
+   ],
    "region": "S2",
    "collab": null,
    "event": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 91,
+    "atk": 100,
+    "def": 98,
+    "hp": 100,
+    "work": 66
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Electric",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Fated Thunder IX",
+    "description": "Gains 2 stack(s) of Fated Thunder when a Lumi on the field is defeated. Gains 1 extra stack(s) while on an Electric Field. Fated Thunder stacks up to 9 times. If Storm Ennefox has 9 stacks of Fated Thunder while on critical HP, it consumes all Fated Thunder to nullify the lethal DMG and restores 90% of Max HP."
+   },
+   "exclusive_skill": {
+    "name": "Nine-Tailed Thunder",
+    "sp_cost": "5 SP",
+    "type": "Electric",
+    "power": 30,
+    "skill_id": "nine-tailed-thunder"
+   },
+   "learnable_skills": [
+    {
+     "name": "Chase Light",
+     "skill_id": "chase-light"
+    },
+    {
+     "name": "Static Field",
+     "skill_id": "static-field"
+    },
+    {
+     "name": "Lightning Storm",
+     "skill_id": "lightning-storm"
+    },
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    },
+    {
+     "name": "Thunder Flash",
+     "skill_id": "thunder-flash"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 66,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "official Lumi Master Instagram",
     "obtained_from": "Apex Treasury",
     "region_source": "the user",
-    "obtained_from_source": "the user"
+    "obtained_from_source": "the user",
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
    },
    "rarity": "Holo",
    "evolution": {
@@ -24960,33 +25232,71 @@
   "sythbat-variant": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Sythbat_Variant_142504.png",
    "name": "Sythbat - Variant",
-   "types": [],
+   "types": [
+    "Dark",
+    "Steel"
+   ],
    "region": "Event",
    "collab": null,
    "event": "Star Wish Festival",
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 89,
+    "atk": 105,
+    "def": 96,
+    "hp": 90,
+    "work": 65
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Dark",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Ultrasonic Wave - Variant",
+    "description": "When User's HP exceeds 0%/10%/30%/50%/70%/90% of Max HP, gains 0/1/2/3/4/5 stack(s) of Swift. Each Basic Attack drains 2% of User's Max HP."
+   },
+   "exclusive_skill": {
+    "name": "Night Scythe",
+    "sp_cost": "5 SP",
+    "type": "Dark",
+    "power": 60,
+    "skill_id": "night-scythe"
+   },
+   "learnable_skills": [
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Raid",
+     "skill_id": "raid"
+    },
+    {
+     "name": "Fortify",
+     "skill_id": "fortify"
+    },
+    {
+     "name": "Polish",
+     "skill_id": "polish"
+    },
+    {
+     "name": "Primed",
+     "skill_id": "primed"
+    },
+    {
+     "name": "Shadow Ambush",
+     "skill_id": "shadow-ambush"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 65,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "its name",
-    "region_source": "the user"
+    "region_source": "the user",
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
    },
    "rarity": "Variant",
    "evolution": {
@@ -26264,8 +26574,8 @@
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
     "rarity_source": "in-game Gallery section",
-    "obtained_from": "Gallery Reward",
-    "obtained_from_source": "the user"
+    "obtained_from": "Complete S2 Gold Gallery",
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
    },
    "event": null,
    "rarity": "Variant",
@@ -27277,35 +27587,73 @@
   "zhu-que": {
    "image": "lumi-gallery-data/images/events_unconfirmed/Zhu_Que_108201.png",
    "name": "Zhu Que",
-   "types": [],
+   "types": [
+    "Fire",
+    "Flying"
+   ],
    "region": "S2",
    "collab": null,
    "event": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 96,
+    "atk": 90,
+    "def": 100,
+    "hp": 124,
+    "work": 70
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Fire",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Born from Fire",
+    "description": "Changes weather to Harsh Sunlight upon entry. If Zhu Que is on the team and not defeated, all your Lumi are immune to Burning DMG. For each stack of Burn on Zhu Que, it restores 1% of Max HP when hit by a Basic Attack. Once per battle: When defeated, Zhu Que restores 40% of Max HP. For each stack of Burn on all your Lumi, Zhu Que restores 4% more Max HP. Then removes Burn from all your other Lumi."
+   },
+   "exclusive_skill": {
+    "name": "Sacred Fire",
+    "sp_cost": "30% Max HP",
+    "type": "Fire",
+    "power": 80,
+    "skill_id": "sacred-fire"
+   },
+   "learnable_skills": [
+    {
+     "name": "Fire of Wrath",
+     "skill_id": "fire-of-wrath"
+    },
+    {
+     "name": "Primed",
+     "skill_id": "primed"
+    },
+    {
+     "name": "Scorch",
+     "skill_id": "scorch"
+    },
+    {
+     "name": "Round Trip",
+     "skill_id": "round-trip"
+    },
+    {
+     "name": "Absorb Fire",
+     "skill_id": "absorb-fire"
+    },
+    {
+     "name": "Blazing Inferno",
+     "skill_id": "blazing-inferno"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 70,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "rarity_source": "game files: its ID has the animated card background that only Aura Lumis have",
     "picture_note": "head and shoulders; name confirmed by the user",
     "obtained_from": "Apex Treasury",
     "region_source": "the user",
-    "obtained_from_source": "the user"
+    "obtained_from_source": "the user",
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
    },
    "rarity": "Aura",
    "evolution": {

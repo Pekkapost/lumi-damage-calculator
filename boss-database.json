@@ -1939,38 +1939,1366 @@
  {
   "name": "Screamhog",
   "mode": "Boss Challenge",
-  "types": [],
-  "levels": [],
-  "passives": [],
-  "rules": null,
+  "types": [
+   "Earth"
+  ],
+  "levels": [
+   125,
+   165,
+   205
+  ],
+  "passives": [
+   {
+    "name": "Shout",
+    "text": "After taking skill damage, reduces the skill user's Attack Level by 1. If the sum of User's Attack Level and Defense Level exceeds the skill user's sum, each excess level deals damage equal to 5% of the skill damage to the skill user."
+   }
+  ],
+  "rules": "Steadfast: Max HP-based DMG taken by Boss is reduced by 75% on Starter and Hard, 99.995% on League. Wither: Boss HP recovery is reduced by 75% on Starter and Hard, 99.995% on League. Team of 3 Lumis, 60 seconds. League opens after Hard is cleared (cleared in the test, so it is open now).",
   "basic_attack": {
-   "type": null,
+   "type": "Earth",
    "power": null
   },
-  "skills": [],
+  "skills": [
+   {
+    "name": "Ahhh!",
+    "type": "Earth",
+    "power": 65,
+    "sp": 5,
+    "text": "Emits sound waves at target enemy Lumi, reducing its Attack Level by 1 and Defense Levels by 1."
+   },
+   {
+    "name": "Dragon Roar",
+    "type": "Dragon",
+    "power": 10,
+    "sp": 3,
+    "text": "Roars, forcing target enemy Lumi to leave."
+   }
+  ],
   "stats_shown": null,
-  "score_bonus": null,
-  "test_hits": [],
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Prismfly - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sythbat - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Stellacorn - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Clawtinel",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Clawtower",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Stellacorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Tailwhipper",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Aquazard",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Florazard",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rarrot",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Keydent",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Clawrret",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Starcornis",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Clawrret - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Storm Ennefox",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Zhu Que",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gifrrel",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Berrihorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Men",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Man",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehawk",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Socklette",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Giftrab",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Snowbun",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Koi Sharkitty",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gray Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cow Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Black Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Siamese Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Orange Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Calico Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pink Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": "The same +100% badge was on every bonus Lumi the user owns; null = not seen on a card.",
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "tally in 13d 18h, read 2026-12-24 1:14 PM Pacific"
+  },
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 22879,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 2133,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 11551,
+    "crit": false,
+    "boss_level": 165,
+    "move": "Ahhh!",
+    "move_type": "Earth",
+    "power": 65,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "the hit that lowers the levels",
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 19065,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Lumi's Attack and Defense Level each lowered by 1 (Ahhh!)",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 2559,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Lumi's Attack and Defense Level each lowered by 1 (Ahhh!)",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1706,
+    "crit": false,
+    "boss_level": 165,
+    "move": "Dragon Roar",
+    "move_type": "Dragon",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Lumi's Attack and Defense Level each lowered by 1 (Ahhh!)",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 12947,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 2630,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 161842,
+    "crit": null,
+    "boss_level": 165,
+    "move": "Icicle Flash",
+    "move_type": "Ice",
+    "power": 60,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "boss had 4 Frostbite. Shout sent 8,092 back to Kycrow. Crit not visible for sure.",
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 10789,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Kycrow's Attack Level 1 lower (Shout)",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 75142,
+    "crit": null,
+    "boss_level": 165,
+    "move": "Avalanche",
+    "move_type": "Ice",
+    "power": 25,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "hit 1 of 2 seen; boss had 4 Frostbite; Shout sent 15,028 back",
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 52599,
+    "crit": null,
+    "boss_level": 165,
+    "move": "Avalanche",
+    "move_type": "Ice",
+    "power": 25,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "hit 2 of 2 seen; Shout sent 13,149 back; only two damage numbers appeared with 4 Frostbite on the boss",
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 7194,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "icons on Kycrow: Attack Level 4 lower, Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 3156,
+    "crit": false,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "icons on Kycrow: Attack Level 4 lower, Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 98,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 12719,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 6900,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 37373,
+    "crit": false,
+    "boss_level": 205,
+    "move": "Ahhh!",
+    "move_type": "Earth",
+    "power": 65,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "the hit that lowers the levels",
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 10599,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Lumi's Attack and Defense Level each lowered by 1 (Ahhh!)",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 8280,
+    "crit": false,
+    "boss_level": 205,
+    "move": "basic attack",
+    "move_type": "Earth",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Lumi's Attack and Defense Level each lowered by 1 (Ahhh!)",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 5520,
+    "crit": false,
+    "boss_level": 205,
+    "move": "Dragon Roar",
+    "move_type": "Dragon",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": "Lumi's Attack and Defense Level each lowered by 1 (Ahhh!)",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   }
+  ],
   "cabinet": {
-   "read_at": "2026-12-24 04:10 Pacific",
+   "read_at": "2026-12-24 13:26 Pacific",
    "flicker_cabinet": {
-    "atk": 5205,
-    "def": 5987,
-    "hp": 49667,
-    "dmg_dealt_boost_pct": 5.94,
-    "dmg_taken_reduction_pct": 2.64,
+    "atk": 7153,
+    "def": 7748,
+    "hp": 70070,
+    "dmg_dealt_boost_pct": 9.24,
+    "dmg_taken_reduction_pct": 3.74,
     "season_bonus_pct": 1000,
-    "owned": 38
+    "owned": 53
    },
    "season_level": {
-    "level": 249,
-    "atk": 3242,
-    "def": 3241,
-    "hp": 32500
+    "level": 303,
+    "atk": 3701,
+    "def": 3701,
+    "hp": 37005
    }
   },
   "picture": null,
-  "source_screen": "Arena > Boss Challenge, still locked; opens about 8 AM Pacific on 2026-12-24",
-  "read_on": "2026-12-24"
+  "source_screen": "Arena > Boss Challenge",
+  "read_on": "2026-12-24",
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "score_rule_seen": "score = damage / 10 at +0% (each 22,879 hit added 2,288). Boss defeated at Lv.165 with final score 100,009. No boss healing seen.",
+  "rotation": "Next: Gooscle in about 6d 18h (still locked). Rimedeer open 6d 18h more."
+ },
+ {
+  "name": "Lupilfer - Debuff",
+  "mode": "Star Wish Festival Boss Challenge (event)",
+  "types": [
+   "Ice"
+  ],
+  "levels": [
+   100,
+   160,
+   220
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Misfortune",
+    "text": "When User applies a debuff to a target, additionally applies 1 stack(s) of random debuffs (repeatable)."
+   },
+   {
+    "name": "Blizzard (weather)",
+    "text": "Ice/Brawler DMG +20%. Cannot be overridden by other weather. In this weather, the boss is immune to Frostbite."
+   }
+  ],
+  "rules": "Steadfast: Max HP-based DMG taken by Boss is reduced by 75% on Starter and Hard, 99.995% on League. Wither: Boss HP recovery is reduced by 75% on Starter and Hard, 99.995% on League. 60 seconds. Solo or with friends. Each level opens after the one before is cleared; surviving the time counts as clearing. The boss changes every three days.",
+  "basic_attack": {
+   "type": "Ice",
+   "power": null
+  },
+  "skills": [
+   {
+    "name": "Chaos Maker",
+    "type": "Ice",
+    "power": 60,
+    "sp": 4,
+    "text": "Attacks all enemy Lumi (field), randomly applying 1 stack(s) of debuffs to them."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Gingerbread Mob",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn - Variant",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Snowbun",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Men",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehorn",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehawk",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Giftrab",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Socklette",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Berrihorn",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Man",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen, any quality, Lv.1 included",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gifrrel",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob - Variant",
+     "bonus": null,
+     "condition": null,
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": "Bonuses add up: Reinhorn - Variant and Snowbun together showed +70%.",
+   "raises": "score",
+   "wording": "Score is determined by the damage your Lumi deal. Deploy Star Wish Festival Lumi for bonus score.",
+   "ends": "boss leaves in 2d 18h, event ends in 17d 18h, read 2026-12-24 1:04 PM Pacific"
+  },
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 6800,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 22665,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Frostspike",
+    "move_type": "Ice",
+    "power": 40,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 116,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 694,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Chaos Maker",
+    "move_type": "Ice",
+    "power": 60,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 2484,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 866,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 5197,
+    "crit": false,
+    "boss_level": 160,
+    "move": "Chaos Maker",
+    "move_type": "Ice",
+    "power": 60,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 1036,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 4976,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 29856,
+    "crit": false,
+    "boss_level": 220,
+    "move": "Chaos Maker",
+    "move_type": "Ice",
+    "power": 60,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    }
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-24 13:26 Pacific",
+   "flicker_cabinet": {
+    "atk": 7153,
+    "def": 7748,
+    "hp": 70070,
+    "dmg_dealt_boost_pct": 9.24,
+    "dmg_taken_reduction_pct": 3.74,
+    "season_bonus_pct": 1000,
+    "owned": 53
+   },
+   "season_level": {
+    "level": 303,
+    "atk": 3701,
+    "def": 3701,
+    "hp": 37005
+   }
+  },
+  "picture": null,
+  "source_screen": "Star Wish > Operation Gifts > Boss Challenge",
+  "read_on": "2026-12-24",
+  "score_rule_seen": "(damage - boss healing) / 10 x (1 + total bonus). Lv.100 at +0%: (311,973 - 122,500) / 10 = 18,947. Lv.160 at +70%: 1,770 / 10 x 1.7 = 300. The boss healed 1,250 per attack with Leeched on the Lumi, and the score fell to 0 when it healed to full. In team mode the score counts damage by the Explorers' Lumi, by status effects on the boss, and damage the boss deals to itself. Ranked by the highest single run.",
+  "rotation": "Next: Fruflare in about 2d 18h, then a boss not named yet. Lupilfer comes back every three days per the guide."
  }
 ]
