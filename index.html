@@ -76,6 +76,34 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .tmt :is(td,th){padding-inline:10px;vertical-align:top}.tmt :is(th,td):is(:nth-child(2),:nth-child(4),:nth-child(5)){text-align:left}.tmt td:nth-child(2) .lk{display:flex;align-items:center;min-width:170px;line-height:1.25}.tmt ol{list-style:none;margin:0;padding:0;min-width:330px}.tmt li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px}.tmt li>b{min-width:38px}.tmt li .lk{display:inline-flex;align-items:center}#p4 details{margin-top:20px}#rxc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#rxc[hidden],#rxc:empty{display:none}.rkt td,.rkt th{padding-inline:10px}.rkt th{white-space:nowrap}.rkt :is(td,th):is(:nth-child(2),:nth-child(4)){text-align:left}.rkt td:nth-child(2) .lk{display:flex;align-items:center;min-width:140px;line-height:1.25}.rkt .mvn{min-width:190px}.filt+.note{margin-top:14px}@media(max-width:640px){.rkf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .go{width:100%;min-height:46px;margin-top:16px;border:0;border-radius:8px;background:var(--accent);color:var(--on);font-weight:800;cursor:pointer}
 .bs{padding:20px 0;border-top:1px solid var(--line)}.bs h3{margin:0 0 4px;font-size:22px;font-weight:900}.bs h4{margin:14px 0 2px;font-size:16px;font-weight:900}.bs p{margin:4px 0}.bs details{margin-top:14px}.bs details .ls{padding-bottom:12px}.bsh{display:flex;gap:16px;align-items:center}
+/* phones: wide tables become one card per row */
+.ph{display:none}
+@media(max-width:640px){
+.ph{display:block}
+.tabs{gap:0;padding-inline:8px;overflow-x:auto;scrollbar-width:none}.tabs button[role=tab]{flex:1 0 auto;padding:0 6px;font-size:15px}
+.filt{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.filt:not(.rkf)>:first-child,#rscx,#rfkx,.rkf label:has(#rk){grid-column:1/-1}
+.scroll:has(.mvt){max-height:none!important}.mvt .mvn{gap:4px}.mvt .mvn input{margin:0}.mvt .ei{width:24px;height:24px}.mvt .el{min-width:28px}
+:is(.fx,.hit,.db,.tmt,.rkt),:is(.fx,.hit,.db,.tmt,.rkt) tbody{display:block;white-space:normal}
+:is(.fx,.hit,.db,.tmt,.rkt) thead{display:none}
+:is(.fx,.hit,.db,.tmt,.rkt) tr{display:grid;gap:8px 12px;padding:14px 12px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+:is(.fx,.hit) tr{padding:10px 0;gap:2px 12px}
+table:is(.fx,.hit,.db,.tmt,.rkt) tr>td{display:block;padding:0;border:0;text-align:left;min-width:0;white-space:normal}
+:is(.hit,.db,.tmt,.rkt) td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;opacity:.8}
+.fx tr{grid-template-columns:minmax(0,1fr) auto}.fx td:nth-child(3){grid-column:1/-1}
+.hit tr{grid-template-columns:repeat(3,minmax(0,1fr))}.hit td:first-child{grid-column:1/-1;font-weight:800}
+.tmt tr{grid-template-columns:auto minmax(0,1fr)}.tmt td:nth-child(1),.rkt td:nth-child(1){font-size:20px;font-weight:900}.tmt td:nth-child(1)::before,.rkt td:nth-child(1)::before{content:"#"}
+table.tmt tr>td:nth-child(3){grid-area:1/2;text-align:right}.tmt td:nth-child(3) b{font-size:20px;line-height:1.2}.tmt td:nth-child(n+4),.tmt td:nth-child(2){grid-column:1/-1}
+table.tmt tr>td:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px}.tmt td:nth-child(2) .lk{grid-column:1;min-width:0;min-height:44px}.tmt td:nth-child(2) .tag{grid-column:2}.tmt td:nth-child(2) .note{grid-column:1/-1}.tmt ol{min-width:0}
+.rkt tr{grid-template-columns:repeat(3,minmax(0,1fr))}.rkt td:nth-child(1){position:absolute;left:12px;top:20px}
+table.rkt tr>td:nth-child(2){grid-column:1/-1;padding-left:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.rkt td:nth-child(2) .lk{min-width:0;min-height:44px}.rkt td:nth-child(3) b{font-size:17px}.rkt td:nth-child(4){grid-column:span 2}.rkt .mvn{min-width:0}.rkt td:nth-child(8){grid-column:1/-1}
+.db tr{grid-template-columns:repeat(4,minmax(0,1fr))}.db td:nth-child(1){position:absolute;left:8px;top:12px}
+table.db tr>td:nth-child(2){grid-column:1/4;padding-left:42px}.db td:nth-child(2) .lk{min-height:40px}table.db tr>td:nth-child(3){grid-column:4;text-align:right;white-space:nowrap}
+.db td:nth-child(4){align-self:center}.db td:nth-child(5){grid-column:2/-1}.db td:nth-child(n+6):nth-child(-n+9){font-weight:800;font-size:17px}
+.db td:nth-child(10){grid-column:1/3}table.db tr>td:nth-child(12){grid-column:3/-1;min-width:0}.db td:nth-child(14){grid-column:1/-1}
+table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
+.box table:is(.db,.tmt,.rkt) tr>td:is(:first-child,:last-child){padding:0}.db td:nth-child(12) .lk{display:flex;align-items:center;line-height:1.25}
+.scroll:has(:is(.db,.tmt,.rkt,.sk)){max-height:80dvh!important}
+}
 </style>
 </head>
 <body>
@@ -184,7 +212,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 </details>
 <details><summary>Checked Against Your Hits</summary>
 <p>Each estimate uses only the Lumi's base stats, level, nature and star bonus. 76 of the 80 match to the exact point. The other 4 are 1 point low: 3 on Sundoll in the sun with 3 or 4 drops, and 1 on Lupilfer - Debuff. For Lupilfer - Debuff, four of these hits were also used to find how much damage it takes.</p>
-<div class="scroll"><table><thead><tr><th>Hit</th><th>Estimate</th><th>Actual</th><th>Off By</th></tr></thead><tbody id="hits"></tbody></table></div>
+<div class="scroll"><table class="hit"><thead><tr><th>Hit</th><th>Estimate</th><th>Actual</th><th>Off By</th></tr></thead><tbody id="hits"></tbody></table></div>
 </details>
 <details><summary>What Is Still A Guess</summary>
 <p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below -4, the boss's Attack Level, your Defense Level other than -1, boss defense boosts, Armor Break, Charge Up, Polish, Nightfall, Rain, every field, and every trait except Charigon's, Muscletiger's and Glaivedrake's.</p>
@@ -214,7 +242,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 <label class="f sol" id="rbox">Score Bonus<select id="rbo"><option value="">All Lumis</option><option value="b">Only bonus Lumis</option></select></label>
 <label class="f sol">Search<input id="rq" type="text" autocomplete="off" placeholder="Lumi name"></label>
 <div class="pick tem" hidden><label class="f">Must Include<input id="ri" type="text" role="combobox" aria-expanded="false" aria-controls="ril" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Any Lumi"></label><div id="ril" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
-<div class="pick tem" hidden><label class="f">Leave Out<input id="rxi" type="text" role="combobox" aria-expanded="false" aria-controls="rxil" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type or pick a name"></label><div id="rxil" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="pick tem" hidden><label class="f">Leave Out<input id="rxi" type="text" role="combobox" aria-expanded="false" aria-controls="rxil" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="rxil" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
 <input id="rx" type="hidden" value="glacirin">
 </div>
 <div class="tem" id="rxc" hidden></div>
@@ -249,7 +277,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 <div class="band dbt0"><h1>Database</h1><span class="upd">Last updated <time datetime="2026-12-24">Dec 24, 2026</time></span></div>
 <section class="band">
 <h2 id="dbh">Lumi Database</h2>
-<p>Hover over a link or symbol to preview its card, or click to keep it open. Hit strength compares damage per power at level <span id="dbl"></span> with 0 stars.</p>
+<p>Tap a link or symbol to open its card, or hover over it for a preview. Hit strength compares damage per power at level <span id="dbl"></span> with 0 stars.<span class="ph">Tap a name to see its trait and learnable skills.</span></p>
 <div class="form filt">
 <label class="f">Search<input id="q" type="text" autocomplete="off" placeholder="Name, move, trait or region"></label>
 <label class="f">Type<select id="qt"></select></label>
@@ -482,7 +510,7 @@ const H=[["Charigon 10, auto, Sundoll 185, 2 drops","charigon",10,"a","",0,0,9,"
 ["Rimedeer - Variant 130, 1 star, HP up, auto, Lupilfer 220", "rimedeer-variant", 130, "h", "", 10, 0, 12, "Ice", 0, "bliz", "lupilfer", 220, 1036,CAB3]];
 const est=r=>{const [,s,lv,up,dn,bon,add,p,t,dr,sun,b,bl,,cb,own]=r,x=DB[s],u=unit({lv,asc:lv===10,up,dn,b:own||x[2].map(q=>q+add),cab:cb||CAB});
  return u.base*p*bossF(b,bl)*dropF(dr)*(x[1].includes(t)?1.25:1)*eff(t,BT[b])*(1+bon/100)*(1+(cb||CAB).dm/100)*wxF(t,sun,b)};
-$('hits').innerHTML=H.map(r=>{const e=est(r),a=r[13];return `<tr><td>${r[0]}</td><td>${fmt(e)}</td><td>${fmt(a)}</td><td>${(Math.abs(e/a-1)*100).toFixed(2)}%</td></tr>`}).join('');
+$('hits').innerHTML=H.map(r=>{const e=est(r),a=r[13];return `<tr><td>${r[0]}</td><td data-l="Estimate">${fmt(e)}</td><td data-l="Actual">${fmt(a)}</td><td data-l="Off By">${(Math.abs(e/a-1)*100).toFixed(2)}%</td></tr>`}).join('');
 
 const f2=x=>(+x.toPrecision(4)).toString()+'x';
 function draw(){
@@ -582,7 +610,7 @@ function drawDb(){
  const r=ids.filter(s=>{const x=DB[s];return (!t||x[1].includes(t))&&(!ry||(x[7].y||'?')===ry)&&(!ob||x[7].w===ob)&&(!mp||x[7].u===mp)&&(!w||(x[7].o?w===x[7].o[0]||w===reg(s):w==='?'))&&(!q||reg(s).toLowerCase().includes(q)||MAPS&&(x[7].u||'').toLowerCase().includes(q)||x[0].toLowerCase().includes(q)||x[5].some(m=>m[0].toLowerCase().includes(q))||[x[7].t,x[7].s].some(m=>m&&m[0].toLowerCase().includes(q)))}).map(s=>{const v=S.lumis[s],B=v?[+v[5]||1,+v[6]||1,+v[7]||1]:DB[s][2];return [s,B,B.some(q=>!(q>1))?0:unit({lv,b:B,cab}).base*1.25*(1+n('cdm')/100)*(1+star0(s)/100)]});
  if(by==='hit')r.sort((a,b)=>b[2]-a[2]);else if(by==='w')r.sort((a,b)=>DB[b[0]][7][by]-DB[a[0]][7][by]);else if(by==='work')r.sort((a,b)=>(DB[b[0]][7].W||0)-(DB[a[0]][7].W||0));else if(by!=='name')r.sort((a,b)=>b[1][by]-a[1][by]);
  $('dbl').textContent=lv;$('cnt').textContent=r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}`:'No Lumi matches. Try a shorter name or another type.';
- $('dbt').innerHTML=r.map(([s,B,h])=>{const x=DB[s],I=x[7],m=auto(s),bad=B.some(q=>!(q>1)),le=learns(s);return `<tr${s===cur?' class="on"':''}><td>${pic(s,'sm')}</td><td><button type="button" class="lk" data-lumi="${s}">${x[0]}</button></td><td>${els(x[1])||'?'}</td><td>${I.y||'?'}</td><td>${I.o?`<span class="tag">${E(reg(s))}</span>`:'?'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</td><td>${bad?'?':B[0]}</td><td>${bad?'?':B[1]}</td><td>${bad?'?':B[2]}</td><td>${I.W||'?'}</td><td>${hasA(s)?`<div class="ba">${el(m[1])}<span><b>${m[0]} power</b><br>${I.i?`every ${I.i}s`:'interval ?'}, ${I.e||'?'} regen</span></div>`:'?'}</td><td>${I.t?`<strong>${E(I.t[0])}</strong>: ${E(I.t[1])}`:'?'}</td><td>${I.s?`${skl(I.k,I.s[0])}<div class="ba">${SK[I.k][1]==='?'?'':el(SK[I.k][1])}<span><b>${kPow(SK[I.k])} power</b><br>${SK[I.k][3]==='None'?'no cost':SK[I.k][3]?'costs '+E(SK[I.k][3]):'cost ?'}</span></div>`:'?'}</td><td>${le?le.map(m=>skl(slug(m[0]),m[0])).join(', '):'?'}</td><td>${bad?'?':fmt(h)}</td></tr>`}).join('');
+ $('dbt').innerHTML=r.map(([s,B,h])=>{const x=DB[s],I=x[7],m=auto(s),bad=B.some(q=>!(q>1)),le=learns(s);return `<tr${s===cur?' class="on"':''}><td>${pic(s,'sm')}</td><td><button type="button" class="lk" data-lumi="${s}">${x[0]}</button></td><td>${els(x[1])||'?'}</td><td>${I.y||'?'}</td><td>${I.o?`<span class="tag">${E(reg(s))}</span>`:'?'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</td><td data-l="Atk">${bad?'?':B[0]}</td><td data-l="Def">${bad?'?':B[1]}</td><td data-l="HP">${bad?'?':B[2]}</td><td data-l="Work">${I.W||'?'}</td><td data-l="Basic Attack">${hasA(s)?`<div class="ba">${el(m[1])}<span><b>${m[0]} power</b><br>${I.i?`every ${I.i}s`:'interval ?'}, ${I.e||'?'} regen</span></div>`:'?'}</td><td>${I.t?`<strong>${E(I.t[0])}</strong>: ${E(I.t[1])}`:'?'}</td><td data-l="Exclusive Skill">${I.s?`${skl(I.k,I.s[0])}<div class="ba">${SK[I.k][1]==='?'?'':el(SK[I.k][1])}<span><b>${kPow(SK[I.k])} power</b><br>${SK[I.k][3]==='None'?'no cost':SK[I.k][3]?'costs '+E(SK[I.k][3]):'cost ?'}</span></div>`:'?'}</td><td>${le?le.map(m=>skl(slug(m[0]),m[0])).join(', '):'?'}</td><td data-l="Hit Strength">${bad?'?':fmt(h)}</td></tr>`}).join('');
 }
 const GLOB=['move','power','mtype','own','boss','blv','b1','b2','cd','cp','ct','cn','mu','wx','fd','atl','dfl','bal','bdl','fbs','fbu','chg','pol','fk','ca','cdf','chp','cdm','crd','sa','sd','sh'];
 const get=e=>e.type==='checkbox'?e.checked:e.value;
@@ -839,7 +867,7 @@ let run=0,wait;
 // the ready-made teams of one boss. A missing file means the live search is used
 const READY=['sundoll','ice','fighter','meteofly'],ready={},ahead=b=>ready[b]??=new Promise(r=>{const s=document.createElement('script');s.src=`teams-${b}.js`;s.onload=()=>r(window.TEAMS?.[b]||null);s.onerror=()=>r(null);document.head.append(s)});
 const outs=()=>$('rx').value.split(',').filter(s=>DB[s]);
-const fill=L=>{$('tmb').closest('.scroll').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}`).join('')}${r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td>${$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><span class="note">${fmt(r.z.tot)} damage</span>`:`<b>${fmt(r.v)}</b>`}</td><td><ol>${r.segs.map(g=>`<li><b>${Math.floor(Math.round(g.t)/60)}:${String(Math.round(g.t)%60).padStart(2,'0')}</b>${E(DB[g.q.s][0])}: ${skl(g.q.id,g.q.name)}${g.q.O?`<span class="note">after ${E(SK[g.q.O.id][0])}</span>`:''}</li>`).join('')}</ol></td><td>${r.f?`${/^i|^s/.test(r.f)?'Inspire':'Exert'}, ${r.z.uses} ${r.z.uses===1?'use':'uses'}${r.f==='late'?'<br><span class="note">saved for the end</span>':''}`:'-'}</td></tr>`).join('')};
+const fill=L=>{$('tmb').closest('.scroll').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}`).join('')}${r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td data-l="${$('tmh').textContent}">${$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><span class="note">${fmt(r.z.tot)} damage</span>`:`<b>${fmt(r.v)}</b>`}</td><td data-l="Who Fights When"><ol>${r.segs.map(g=>`<li><b>${Math.floor(Math.round(g.t)/60)}:${String(Math.round(g.t)%60).padStart(2,'0')}</b>${E(DB[g.q.s][0])}: ${skl(g.q.id,g.q.name)}${g.q.O?`<span class="note">after ${E(SK[g.q.O.id][0])}</span>`:''}</li>`).join('')}</ol></td><td data-l="Flicker Skill">${r.f?`${/^i|^s/.test(r.f)?'Inspire':'Exert'}, ${r.z.uses} ${r.z.uses===1?'use':'uses'}${r.f==='late'?'<br><span class="note">saved for the end</span>':''}`:'-'}</td></tr>`).join('')};
 const drawTeams=()=>{const v=i=>$(i).value,me=++run,live=()=>me===run&&!$('p4').hidden,inc=byName[v('ri').trim().toLowerCase()],out=new Set(outs());clearTimeout(wait);
  $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
  $('rc').textContent='Looking for teams…';$('tmb').closest('.scroll').style.opacity=.45;
@@ -873,7 +901,7 @@ const drawRank=()=>{const v=i=>$(i).value,by=v('rk'),q=v('rq').trim().toLowerCas
  const r=all.filter(r=>{const x=DB[r.s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!v('rbo')||!BOSS[v('rb')]||BOSS[v('rb')].b.includes(r.s))&&(!q||x[0].toLowerCase().includes(q))});
  $('rkl').textContent={f:'Total Damage',h:'Per SP',s:'Per SP'}[by];
  $('rc').textContent=(r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}.`:'No Lumi matches.')+(left?` ${left} more cannot be ranked until their stats are recorded.`:'');
- $('rkb').innerHTML=r.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td><b>${by==='f'?fmt(r.v):+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div>${r.op?`<div class="note">after ${E(r.op[1])}</div>`:''}</td><td>${/^\d+$/.test(r.sp)?r.sp:E(r.sp||'?')}</td><td>${fmt(r.hit)}</td><td>${fmt(r.auto)}</td>${fl?`<td>${r.fk?`${r.fk==='inspire'?'Inspire':'Exert'}, ${r.uses} ${r.uses===1?'use':'uses'}${r.fk!=='inspire'&&r.xn?`<br><span class="note">on ${E(r.xn)}</span>`:''}`:'-'}</td>`:''}</tr>`).join('')};
+ $('rkb').innerHTML=r.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="${$('rkl').textContent}"><b>${by==='f'?fmt(r.v):+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div>${r.op?`<div class="note">after ${E(r.op[1])}</div>`:''}</td><td data-l="SP">${/^\d+$/.test(r.sp)?r.sp:E(r.sp||'?')}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td>${fl?`<td data-l="Flicker Skill">${r.fk?`${r.fk==='inspire'?'Inspire':'Exert'}, ${r.uses} ${r.uses===1?'use':'uses'}${r.fk!=='inspire'&&r.xn?`<br><span class="note">on ${E(r.xn)}</span>`:''}`:'-'}</td>`:''}</tr>`).join('')};
 const none='Not recorded yet',lumis=a=>`<ul class="ls">${a.map(s=>`<li><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button></li>`).join('')}</ul>`;
 const lumiCard=s=>{const ev=evo(s);const x=DB[s],I=x[7],a=auto(s),q=v=>v||'?';
  return `<div class="head">${pic(s,'')}<div><h3 id="ch" tabindex="-1">${E(x[0])}</h3><p>${els(x[1])||'Types not recorded yet'}</p>${tags(s)}</div></div>
