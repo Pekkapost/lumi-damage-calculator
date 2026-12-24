@@ -23,7 +23,7 @@
   ],
   "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
   "basic_attack": {
-   "type": null,
+   "type": "Grass",
    "power": null
   },
   "skills": [
@@ -238,11 +238,254 @@
    "wording": "Deploy the following Lumi for bonus score.",
    "ends": "open until about 7:55 AM Pacific, 2026-12-24"
   },
-  "test_hits": [],
-  "cabinet": null,
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 18660,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 185,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Harsh Sunlight",
+    "field": null,
+    "level_changes": null,
+    "note": "Sunshine active (15% less damage taken)",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 15550,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 185,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Harsh Sunlight",
+    "field": null,
+    "level_changes": {
+     "boss_defense": 1
+    },
+    "note": "after Sunny Day raised the boss's defense level",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 2133,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 185,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Harsh Sunlight",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 3200,
+    "crit": true,
+    "matchup_mark": null,
+    "boss_level": 185,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Harsh Sunlight",
+    "field": null,
+    "level_changes": null,
+    "note": "larger number; crit read from its size, no label shown",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 6320,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 185,
+    "move": "Clear Skies",
+    "move_type": "Fire",
+    "power": 40,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "move name not seen on screen: Clear Skies is its only Fire skill; it changes the weather to Harsh Sunlight",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1749,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 185,
+    "move": null,
+    "move_type": null,
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "number without a type icon, repeated while a Burn mark was on the Lumi",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-24 04:10 Pacific",
+   "flicker_cabinet": {
+    "atk": 5205,
+    "def": 5987,
+    "hp": 49667,
+    "dmg_dealt_boost_pct": 5.94,
+    "dmg_taken_reduction_pct": 2.64,
+    "season_bonus_pct": 1000,
+    "owned": 38
+   },
+   "season_level": {
+    "level": 249,
+    "atk": 3242,
+    "def": 3241,
+    "hp": 32500
+   }
+  },
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
-  "read_on": "2026-12-24"
+  "read_on": "2026-12-24",
+  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
  },
  {
   "name": "Rimedeer",
@@ -268,7 +511,7 @@
   ],
   "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" Team of 3 Lumis. Score is determined by the damage dealt.",
   "basic_attack": {
-   "type": null,
+   "type": "Ice",
    "power": null
   },
   "skills": [
@@ -609,11 +852,215 @@
    "wording": "Deploy the following Lumi for bonus score.",
    "ends": "open until about 7:30 AM Pacific, 2026-12-31"
   },
-  "test_hits": [],
-  "cabinet": null,
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 11865,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 195,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 3486,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 195,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 4184,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 195,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Snow",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 10459,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 195,
+    "move": "Frostspike",
+    "move_type": "Ice",
+    "power": 40,
+    "defense_drops": 0,
+    "weather": "Snow",
+    "field": null,
+    "level_changes": null,
+    "note": "a red down-arrow mark with 4 was on the Lumi afterwards; meaning not read",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 13800,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 195,
+    "move": "basic attack",
+    "move_type": "Psychic",
+    "power": null,
+    "defense_drops": 0,
+    "weather": "Snow",
+    "field": null,
+    "level_changes": null,
+    "note": "red mark x3 on the attacker; not a clean hit",
+    "lumi": {
+     "team_slot": 3,
+     "name": "Super Peach",
+     "look": "white cat with star wand",
+     "types_shown": [
+      "Psychic"
+     ],
+     "rating": 90,
+     "level": 150,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Relaxed",
+     "base": null,
+     "shown": {
+      "atk": 98,
+      "def": 98,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "HP up, Work down",
+     "upgrade_button": "Maxed"
+    }
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-24 04:10 Pacific",
+   "flicker_cabinet": {
+    "atk": 5205,
+    "def": 5987,
+    "hp": 49667,
+    "dmg_dealt_boost_pct": 5.94,
+    "dmg_taken_reduction_pct": 2.64,
+    "season_bonus_pct": 1000,
+    "owned": 38
+   },
+   "season_level": {
+    "level": 249,
+    "atk": 3242,
+    "def": 3241,
+    "hp": 32500
+   }
+  },
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
-  "read_on": "2026-12-24"
+  "read_on": "2026-12-24",
+  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
  },
  {
   "name": "Barcrow",
@@ -639,7 +1086,7 @@
   ],
   "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
   "basic_attack": {
-   "type": null,
+   "type": "Brawler",
    "power": null
   },
   "skills": [
@@ -854,11 +1301,178 @@
    "wording": "Deploy the following Lumi for bonus score.",
    "ends": "expired; challenge button still active"
   },
-  "test_hits": [],
-  "cabinet": null,
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 17956,
+    "crit": false,
+    "matchup_mark": "down",
+    "boss_level": 140,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 461,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 140,
+    "move": "basic attack",
+    "move_type": "Brawler",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 692,
+    "crit": true,
+    "matchup_mark": "up",
+    "boss_level": 140,
+    "move": "basic attack",
+    "move_type": "Brawler",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1442,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 140,
+    "move": "Swift Strike",
+    "move_type": "Steel",
+    "power": 50,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-24 04:10 Pacific",
+   "flicker_cabinet": {
+    "atk": 5205,
+    "def": 5987,
+    "hp": 49667,
+    "dmg_dealt_boost_pct": 5.94,
+    "dmg_taken_reduction_pct": 2.64,
+    "season_bonus_pct": 1000,
+    "owned": 38
+   },
+   "season_level": {
+    "level": 249,
+    "atk": 3242,
+    "def": 3241,
+    "hp": 32500
+   }
+  },
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
-  "read_on": "2026-12-24"
+  "read_on": "2026-12-24",
+  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
  },
  {
   "name": "Meteofly",
@@ -885,7 +1499,7 @@
   ],
   "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
   "basic_attack": {
-   "type": null,
+   "type": "Psychic",
    "power": null
   },
   "skills": [
@@ -1106,11 +1720,221 @@
    "wording": "Deploy the following Lumi for bonus score.",
    "ends": "expired; challenge button still active"
   },
-  "test_hits": [],
-  "cabinet": null,
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 29598,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "boss Asleep, no level changes",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 21142,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": {
+     "boss_attack": 2,
+     "boss_defense": 2
+    },
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1076,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Psychic",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "boss Asleep, no level changes",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1506,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Psychic",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": {
+     "boss_attack": 2,
+     "boss_defense": 2
+    },
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 7822,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 165,
+    "move": "Starchaser",
+    "move_type": "Psychic",
+    "power": 80,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "the use that raised its attack and defense levels by 2; whether the raise counts for this hit is not shown",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-24 04:10 Pacific",
+   "flicker_cabinet": {
+    "atk": 5205,
+    "def": 5987,
+    "hp": 49667,
+    "dmg_dealt_boost_pct": 5.94,
+    "dmg_taken_reduction_pct": 2.64,
+    "season_bonus_pct": 1000,
+    "owned": 38
+   },
+   "season_level": {
+    "level": 249,
+    "atk": 3242,
+    "def": 3241,
+    "hp": 32500
+   }
+  },
   "picture": null,
   "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
-  "read_on": "2026-12-24"
+  "read_on": "2026-12-24",
+  "score_rule_seen": "Score rises by 1/10 of the damage of each hit, with a team score bonus of 0%."
  },
  {
   "name": "Screamhog",
@@ -1127,7 +1951,24 @@
   "stats_shown": null,
   "score_bonus": null,
   "test_hits": [],
-  "cabinet": null,
+  "cabinet": {
+   "read_at": "2026-12-24 04:10 Pacific",
+   "flicker_cabinet": {
+    "atk": 5205,
+    "def": 5987,
+    "hp": 49667,
+    "dmg_dealt_boost_pct": 5.94,
+    "dmg_taken_reduction_pct": 2.64,
+    "season_bonus_pct": 1000,
+    "owned": 38
+   },
+   "season_level": {
+    "level": 249,
+    "atk": 3242,
+    "def": 3241,
+    "hp": 32500
+   }
+  },
   "picture": null,
   "source_screen": "Arena > Boss Challenge, still locked; opens about 8 AM Pacific on 2026-12-24",
   "read_on": "2026-12-24"
