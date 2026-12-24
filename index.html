@@ -204,6 +204,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 <label class="f">Field<select id="rf"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
 <label class="f" id="r1x" hidden>Boss type<select id="r1"></select></label>
 <label class="f" id="r2x" hidden>Second type<select id="r2"></select></label>
+<label class="f tem" id="rscx" hidden>Best by<select id="rsc"><option value="">Damage</option><option value="s">Score, with bonus Lumis</option></select></label>
 <label class="f sol">Rank by<select id="rk"><option value="f">Damage in the whole fight</option><option value="h">One skill use</option><option value="s">Damage per SP</option></select></label>
 <label class="f" id="rfkx">Flicker Skill<select id="rfk"><option value="best">Whichever is best</option><option value="inspire">Inspire</option><option value="exert">Exert</option><option value="">None</option></select></label>
 <label class="f">Stars<select id="rs"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
@@ -218,7 +219,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 <div class="tem" id="rxc" hidden></div>
 <p class="note" id="rbn"></p>
 <p class="note" id="rc" role="status"></p>
-<div class="scroll box tem" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th>Team</th><th>Total damage</th><th>Who fights when</th><th>Flicker Skill</th></tr></thead><tbody id="tmb"></tbody></table></div>
+<div class="scroll box tem" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th>Team</th><th id="tmh">Total damage</th><th>Who fights when</th><th>Flicker Skill</th></tr></thead><tbody id="tmb"></tbody></table></div>
 <div class="scroll box sol" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh"><table class="rkt"><thead><tr><th>#</th><th>Lumi</th><th id="rkl"></th><th>Best skill</th><th>SP</th><th>Skill damage</th><th>Basic attack</th><th id="rkf">Flicker Skill</th></tr></thead><tbody id="rkb"></tbody></table></div>
 <p class="note sol">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details.</p>
 <details><summary>How the ranking works</summary>
@@ -736,7 +737,8 @@ const KIN=[['crysion','skollfang'],['muscledog','cyclodoge'],['bloom','thornbloo
 // plans found so far for the same boss and settings, so a search with "Must include" and one without help each other
 let KNOWN={};const found=({inc,out,...o})=>{const k=JSON.stringify([o,[...out].sort(),['ca','cdf','chp','sa','sd','sh','cdm'].map(n)]);if(KNOWN.k!==k)KNOWN={k,m:new Map};return KNOWN.m};
 const teams=async(o,live,say)=>{
- const len=120,wd=o.raw||1,pause=()=>new Promise(r=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}),every=ranked({...o,by:'f',opts:1}).filter(q=>!o.out.has(q.s)),
+ // o.sc: the Lumis that raise the score. Each one in the team, on the field or not, adds 100% of the damage to it
+ const len=120,wd=o.raw||1,gain=m=>o.sc?1+m.filter(s=>o.sc.includes(s)).length:1,pause=()=>new Promise(r=>{const c=new MessageChannel;c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}),every=ranked({...o,by:'f',opts:1}).filter(q=>!o.out.has(q.s)),
   // a variant that fights exactly like another Lumi is searched once and swapped in at the end
   look=s=>{const x=DB[s],I=x[7];return JSON.stringify([x[1],x[2],kind(s),I.i,I.e,I.t?.[0],every.filter(q=>q.s===s).map(q=>[q.id,q.K,q.O?.id])])},seen={},same=[...new Set([o.inc,...every.map(q=>q.s)])].filter(s=>{if(!s||!every.some(q=>q.s===s))return false;const k=look(s);return seen[k]?false:seen[k]=1}),all=every.filter(q=>same.includes(q.s)),fin=found(o),
   flags=m=>({ice:m.filter(s=>s==='*Ice'||DB[s]?.[1].includes('Ice')).length,dark:m.filter(s=>s==='*Dark'||DB[s]?.[1].includes('Dark')).length,types:new Set(m.flatMap(s=>s[0]==='*'?[s.slice(1)]:DB[s][1])).size,grass:m.filter(s=>DB[s]?.[1].includes('Grass')).length,otter:m.filter(s=>/^otter/.test(s)).length,fia:m.filter(s=>FIA.has(s)).length,leafkat:m.includes('leafkat'),jolkat:m.includes('jolkat'),qing:m.includes('qing-long'),glacirin:m.includes('glacirin'),geniphant:m.includes('geniphant')}),
@@ -744,9 +746,9 @@ const teams=async(o,live,say)=>{
   fits=(m,s)=>m.includes(s)||m.length<3&&!m.some(k=>kind(k)===kind(s)),
   ok=(n,q)=>q.s!==n.segs.at(-1)?.q.s&&fits(n.mem,q.s)&&!(q.lk&&n.lk[q.s]&&n.lk[q.s]!==q.lk),
   add=(n,q,f,t1,quick)=>{const mem=n.mem.includes(q.s)?n.mem:[...n.mem,q.s],z=q.run(f,{...n.z,T:flags(mem)},t1,quick);return z&&{z,mem,lk:q.lk?{...n.lk,[q.s]:q.lk}:n.lk,segs:[...n.segs,{q,t:n.z.t,dt:quick||t1>=len?0:t1-n.z.t,quick}]}},
-  done=(n,q,f)=>{const r=add(n,q,f,len);if(!r)return 0;r.f=f;r.v=r.z.tot;const k=[...r.mem].sort().join()+f;if(!(fin.get(k)?.v>=r.v))fin.set(k,r);return r.v};
+  done=(n,q,f)=>{const r=add(n,q,f,len);if(!r)return 0;r.f=f;r.v=r.z.tot*gain(r.mem);const k=[...r.mem].sort().join()+f;if(!(fin.get(k)?.v>=r.v))fin.set(k,r);return r.v};
  if(o.inc&&!every.some(q=>q.s===o.inc))return [];
- const redo=(r,mem,f=r.f)=>{let z=zero(),segs=[];for(const [i,g] of r.segs.entries()){const t=z.t,end=i===r.segs.length-1;if(!end&&!g.quick&&t+g.dt>=len-1)return null;z=g.q.run(f,{...z,T:flags(mem)},end||g.quick?len:t+g.dt,!end&&g.quick);if(!z)return null;segs.push({...g,t})}return {...r,segs,z,mem,f,v:z.tot}};
+ const redo=(r,mem,f=r.f)=>{let z=zero(),segs=[];for(const [i,g] of r.segs.entries()){const t=z.t,end=i===r.segs.length-1;if(!end&&!g.quick&&t+g.dt>=len-1)return null;z=g.q.run(f,{...z,T:flags(mem)},end||g.quick?len:t+g.dt,!end&&g.quick);if(!z)return null;segs.push({...g,t})}return {...r,segs,z,mem,f,v:z.tot*gain(mem)}};
  // who can stand in for a Lumi: itself or its variant
  const kin={};for(const s of new Set(every.map(q=>q.s)))(kin[kind(s)]??=[]).push(s);
  const swap=(r,s,s2)=>{if(s===s2)return r;const segs=r.segs.map(g=>g.q.s!==s?g:{...g,q:every.find(q=>q.s===s2&&q.id===g.q.id&&q.K===g.q.K&&q.O?.id===g.q.O?.id)});return segs.some(g=>!g.q)?null:redo({...r,segs},r.mem.map(m=>m===s?s2:m))};
@@ -758,7 +760,7 @@ const teams=async(o,live,say)=>{
  const sig=z=>[z.W,z.F,Math.round(z.fr),Math.round(z.d),(z.D.bu>.5)+(z.D.po>.5)+(z.D.pa>.5)+(z.D.le>.5),z.ch,Math.min(3,z.tr),z.up].join(),pools={};
  const grow=(n,list,f)=>{const out=[];for(const q of list){if(!ok(n,q))continue;done(n,q,f);if(q.reset){const r=add(n,q,f,len,true);if(r&&r.z.t<len-5)out.push(r)}const t0=n.z.t+(!n.segs.length?15:n.segs.at(-1).q.s==='monk-rootie-steed-holo'?9:12);for(const j of [0,12,24,48]){if(t0+j>=len-4)break;const r=add(n,q,f,t0+j);if(r)out.push(r)}}return out};
  // keep the best few of each situation, then the ones with the best finish
- const trim=async(a,size,f,ends,wide=3)=>{const b={},c={};for(const n of a)(b[sig(n.z)+n.mem.includes(o.inc)]??=[]).push(n); // plans with the Lumi asked for are not crowded out by stronger ones
+ const trim=async(a,size,f,ends,wide=3)=>{const b={},c={};for(const n of a)(b[sig(n.z)+n.mem.includes(o.inc)+gain(n.mem)]??=[]).push(n); // plans with the Lumi asked for are not crowded out by stronger ones
   a=Object.values(b).flatMap(l=>{const m={};return l.sort((x,y)=>y.z.tot+y.z.S*2e4-x.z.tot-x.z.S*2e4||0).filter(n=>{const k=n.z.t;return (m[k]=(m[k]||0)+1)<=4*wd})});
   for(const n of a){if(!await rest())return [];n.e=Math.max(0,...ends.filter(q=>ok(n,q)).map(q=>done(n,q,f)))}
   a.sort((x,y)=>y.e-x.e);const keep=n=>{const k=n.mem.join();return (c[k]=(c[k]||0)+1)<=wide};
@@ -769,7 +771,7 @@ const teams=async(o,live,say)=>{
  const finish=async()=>{
  let list=[...fin.values()].sort((a,b)=>b.v-a.v);const inc=o.inc,has=new Map,put=r=>{const k=[...r.mem].sort().join();if(!(has.get(k)?.v>=r.v))has.set(k,r)};
  if(inc)list=[...list.filter(r=>r.mem.includes(inc)).slice(0,300),...list.filter(r=>!r.mem.includes(inc)&&fits(r.mem,inc)).slice(0,100)];
- for(let r of list.slice(0,400)){if(!await rest())return;r=redo(r,r.mem)||r;for(const f of modes.flatMap(m=>[m,alt[m]]))if(f&&f!==r.f){const b=redo(r,r.mem,f);if(b&&b.v>r.v)r=b}if(r.mem.length<3){const need=r.segs.flatMap(g=>[g.q.id,g.q.O?.id,g.q.ex?.id]),c=inc&&!r.mem.includes(inc)?[inc]:[...(['glacirin','geniphant'].filter(s=>all.some(q=>q.s===s))),...(r.z.D.le>.5?['leafkat']:[]),...(r.z.D.pa>.5?['jolkat','qing-long']:[]).filter(s=>all.some(q=>q.s===s)),...(need.includes('frostspike')?['*Ice']:[]),...(need.includes('dark-star-ray')?['*Dark']:[])];
+ for(let [i,r] of list.slice(0,400).entries()){if(!await rest())return;r=redo(r,r.mem)||r;for(const f of modes.flatMap(m=>[m,alt[m]]))if(f&&f!==r.f){const b=redo(r,r.mem,f);if(b&&b.v>r.v)r=b}if(r.mem.length<3){const need=r.segs.flatMap(g=>[g.q.id,g.q.O?.id,g.q.ex?.id]),c=inc&&!r.mem.includes(inc)?[inc]:[...(['glacirin','geniphant'].filter(s=>all.some(q=>q.s===s))),...(r.z.D.le>.5?['leafkat']:[]),...(r.z.D.pa>.5?['jolkat','qing-long']:[]).filter(s=>all.some(q=>q.s===s)),...(need.includes('frostspike')?['*Ice']:[]),...(need.includes('dark-star-ray')?['*Dark']:[]),...(o.sc&&i<80?o.sc.filter(s=>DB[s]&&!o.out.has(s)):[])];
    for(const s of new Set(c))if(!r.mem.includes(s)&&fits(r.mem,s)){const b=redo(r,[...r.mem,s]);if(b&&b.v>r.v*1.001)put(b)}}if(!inc||r.mem.includes(inc))put(r)}
  // the best teams once more, trying every other skill each Lumi could use at each turn. The plainer plan wins a tie
  const plain=r=>r.segs.filter(g=>g.q.O).length;
@@ -786,7 +788,7 @@ const teams=async(o,live,say)=>{
   ends=[...new Set(ends)];
   pools[f]=pool;
   if(o.inc)all.filter(q=>q.s===o.inc).forEach(q=>pool.add(q));
-  let raw=[];for(const q of all){raw.push(...grow(start(),[q],f));if(!await rest())return}{const b={};for(const n of [...raw].sort((x,y)=>y.z.tot-x.z.tot)){const k=[n.z.W,n.z.F,n.z.fr,n.z.d,Math.min(3,n.z.tr),n.z.up].join();if((b[k]=(b[k]||0)+1)<3)pool.add(n.segs[0].q)}}
+  let raw=[];for(const q of all){raw.push(...grow(start(),[q],f));if(!await rest())return}{const b={};for(const n of [...raw].sort((x,y)=>y.z.tot-x.z.tot)){const k=[n.z.W,n.z.F,n.z.fr,n.z.d,Math.min(3,n.z.tr),n.z.up].join();if((b[k]=(b[k]||0)+1)<3||o.sc?.includes(n.mem[0])&&(b[n.mem[0]]=(b[n.mem[0]]||0)+1)<3)pool.add(n.segs[0].q)}}
   await more(await trim(raw,30*wd,f,ends),pool,30*wd,f,ends);
   if(!live())return;
   say(++step/modes.length)}
@@ -795,19 +797,19 @@ const teams=async(o,live,say)=>{
   // and with a helper on the bench from the start
   if(r.mem.length===2)for(const h of ['geniphant','glacirin',...(own.some(q=>q.id==='frostspike'||q.O?.id==='frostspike'||q.ex?.id==='frostspike')?['*Ice']:[])])if((h[0]==='*'||all.some(q=>q.s===h))&&fits(r.mem,h)&&(!o.inc||r.mem.includes(o.inc)))await more(await trim(own.flatMap(q=>grow(start([h]),[q],f)),8*wd,f,ends,99),own,8*wd,f,ends,99)}
  return finish()};
-const RID=['rbo','rv','ri','rx','rb','rl','r1','r2','rw','rf','rk','rfk','rs','ry','rt','rq'];
+const RID=['rsc','rbo','rv','ri','rx','rb','rl','r1','r2','rw','rf','rk','rfk','rs','ry','rt','rq'];
 let run=0,wait;
 // the ready-made teams of one boss. A missing file means the live search is used
 const ready={},ahead=b=>ready[b]??=new Promise(r=>{const s=document.createElement('script');s.src=`teams-${b}.js`;s.onload=()=>r(window.TEAMS?.[b]||null);s.onerror=()=>r(null);document.head.append(s)});
 const outs=()=>$('rx').value.split(',').filter(s=>DB[s]);
-const fill=L=>{$('tmb').closest('.scroll').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}`).join('')}${r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td><b>${fmt(r.v)}</b></td><td><ol>${r.segs.map(g=>`<li><b>${Math.floor(Math.round(g.t)/60)}:${String(Math.round(g.t)%60).padStart(2,'0')}</b>${E(DB[g.q.s][0])}: ${skl(g.q.id,g.q.name)}${g.q.O?`<span class="note">after ${E(SK[g.q.O.id][0])}</span>`:''}</li>`).join('')}</ol></td><td>${r.f?`${/^i|^s/.test(r.f)?'Inspire':'Exert'}, ${r.z.uses} ${r.z.uses===1?'use':'uses'}${r.f==='late'?'<br><span class="note">saved for the end</span>':''}`:'-'}</td></tr>`).join('')};
+const fill=L=>{$('tmb').closest('.scroll').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}`).join('')}${r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td>${$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><span class="note">${fmt(r.z.tot)} damage</span>`:`<b>${fmt(r.v)}</b>`}</td><td><ol>${r.segs.map(g=>`<li><b>${Math.floor(Math.round(g.t)/60)}:${String(Math.round(g.t)%60).padStart(2,'0')}</b>${E(DB[g.q.s][0])}: ${skl(g.q.id,g.q.name)}${g.q.O?`<span class="note">after ${E(SK[g.q.O.id][0])}</span>`:''}</li>`).join('')}</ol></td><td>${r.f?`${/^i|^s/.test(r.f)?'Inspire':'Exert'}, ${r.z.uses} ${r.z.uses===1?'use':'uses'}${r.f==='late'?'<br><span class="note">saved for the end</span>':''}`:'-'}</td></tr>`).join('')};
 const drawTeams=()=>{const v=i=>$(i).value,me=++run,live=()=>me===run&&!$('p4').hidden,inc=byName[v('ri').trim().toLowerCase()],out=new Set(outs());clearTimeout(wait);
  $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
  $('rc').textContent='Looking for teams…';$('tmb').closest('.scroll').style.opacity=.45;
- wait=setTimeout(async()=>{const o={b:v('rb'),l:Math.max(1,n('rl')),t1:v('r1'),t2:v('r2'),w:v('rw'),f:v('rf'),stars:n('rs'),fk:v('rfk'),inc,out};
+ wait=setTimeout(async()=>{const o={b:v('rb'),l:Math.max(1,n('rl')),t1:v('r1'),t2:v('r2'),w:v('rw'),f:v('rf'),stars:n('rs'),fk:v('rfk'),inc,out,...(v('rsc')&&BOSS[v('rb')]?{sc:BOSS[v('rb')].b}:{})};
   // ready-made teams fit the normal settings: no weather, field or stars picked, and Glacirin left out unless it is asked for
   const T=BOSS[o.b]&&!o.w&&!o.f&&!o.stars&&o.fk==='best'&&(out.has('glacirin')||inc==='glacirin')?await ahead(o.b):null;if(!live())return;
-  let L=T&&await teams({...o,plans:T},live),made=L?.length>=(inc&&out.size<2?1:20);if(!made)L=await teams(o,live,p=>{if(live()&&p<1)$('rc').textContent=`Looking for teams… ${Math.round(p*100)}%`});if(!L||!live())return;
+  let L=T&&await teams({...o,plans:{names:T.names,plans:o.sc?T.score:T.damage}},live),made=L?.length>=(inc&&out.size<2?1:20);if(!made)L=await teams(o,live,p=>{if(live()&&p<1)$('rc').textContent=`Looking for teams… ${Math.round(p*100)}%`});if(!L||!live())return;
   $('tmb').closest('.scroll').style.opacity='';$('rc').textContent=v('ri').trim()&&!inc?`No Lumi is called "${v('ri').trim()}", so these are the best teams of all.`:L.length?`The best ${L.length} teams${inc?` with ${DB[inc][0]}`:''}.${made?` Found ahead of time with the game data of ${T.made}.`:''}`:inc?`${DB[inc][0]} cannot be ranked yet: its stats or a skill that works in a team are missing.`:'No team found.';
   fill(L)},60)};
 // name boxes with a pick list. Nothing is searched until a Lumi is picked
@@ -829,7 +831,7 @@ picker('ri',s=>{$('ri').value=s?DB[s][0]:'';if(s)$('rx').value=outs().filter(q=>
 picker('rxi',s=>{if(s){$('rx').value=[...new Set([...outs(),s])].join();if(byName[$('ri').value.toLowerCase()]===s)$('ri').value='';drawRank();save()}return ''});
 $('rxc').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b)return;$('rx').value=outs().filter(s=>s!==b.dataset.back).join();drawRank();save();$('rxi').focus()});
 const bonus=s=>BOSS[$('rb').value]?.b.includes(s)?' <span class="tag">Score bonus</span>':'';
-const drawRank=()=>{const v=i=>$(i).value,by=v('rk'),q=v('rq').trim().toLowerCase(),any=v('rb')==='level',tm=v('rv')==='t';$('r1x').hidden=$('r2x').hidden=!any;$('rbo').disabled=any;$('rbn').hidden=any;$('rbn').textContent=any?'':`Lumis tagged "Score bonus" raise your score on ${BN[v('rb')]}. The damage shown here does not include that bonus.${v('rb')==='meteofly'?' The Defense Levels Meteofly can gain are not counted.':''}`;for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;if(tm){$('rfkx').hidden=false;return drawTeams()}run++;clearTimeout(wait);const fl=by==='f'&&!!v('rfk');$('rfkx').hidden=by!=='f';$('rkf').hidden=!fl;
+const drawRank=()=>{const v=i=>$(i).value,by=v('rk'),q=v('rq').trim().toLowerCase(),any=v('rb')==='level',tm=v('rv')==='t';$('r1x').hidden=$('r2x').hidden=!any;$('rbo').disabled=$('rsc').disabled=any;$('tmh').textContent=!any&&v('rsc')?'Score':'Total damage';$('rbn').hidden=any;$('rbn').textContent=any?'':`Lumis tagged "Score bonus" raise your score on ${BN[v('rb')]}. ${tm&&v('rsc')?'Score is a tenth of the damage, and each bonus Lumi on the team adds 100% to it, also from the bench. That was seen with two bonus Lumis.':'The damage shown here does not include that bonus.'}${v('rb')==='meteofly'?' The Defense Levels Meteofly can gain are not counted.':''}`;for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;if(tm){$('rfkx').hidden=false;return drawTeams()}run++;clearTimeout(wait);const fl=by==='f'&&!!v('rfk');$('rfkx').hidden=by!=='f';$('rkf').hidden=!fl;
  const all=ranked({b:v('rb'),l:Math.max(1,n('rl')),t1:v('r1'),t2:v('r2'),w:v('rw'),f:v('rf'),stars:n('rs'),by,fk:v('rfk')}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
  const r=all.filter(r=>{const x=DB[r.s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!v('rbo')||!BOSS[v('rb')]||BOSS[v('rb')].b.includes(r.s))&&(!q||x[0].toLowerCase().includes(q))});
  $('rkl').textContent={f:'Total damage',h:'Per SP',s:'Per SP'}[by];
