@@ -675,8 +675,8 @@ function draw(){
    const lvA=X=>lim(X.set??al+(X.al||0)),lvD=(X,d)=>Math.max(Math.min(5,d),Math.min(5,X.dmin||0));
   // Claw Marks and Hoop Curse help the whole team: skills, then basic attacks
   const cnt=i=>Math.max(0,n(i)||0),mkS=1+.03*cnt('fcm'),mkA=(1+.05*cnt('ucm'))*(1+.03*Math.min(10,cnt('hcs')));
-  // a skill's power with its hits, own bonus and Inspire. The two bonuses add up, and Frostbite is added to every hit after them
-  const core=(P,i,Y,I,t=1)=>P&&t?t*(Y.n??1)*((P-add)*(Y.pm??1)+(Y.p||0)+add)*((Y.m??1)+I-1)+10*Math.min(5,fst+($('fbs').disabled?0:Y.fb||0))*(Y.fh??(Y.n??1)*(FH[i]||1)):0;
+  // a skill's power with its hits, own bonus and Inspire. These add up with a trait's bonus to skill power, and Frostbite is added to every hit after them
+  const core=(P,i,Y,I,t=1)=>P&&t?(Y.n??1)*((P-add)*(Y.pm??1)+(Y.p||0)+add)*((Y.m??1)+I+t-2)+10*Math.min(5,fst+($('fbs').disabled?0:Y.fb||0))*(Y.fh??(Y.n??1)*(FH[i]||1)):0;
   // one move with the trait counted: power, is it the basic attack, type, matchup, drops at the hit, ignores boosts, critical
   // i: the skill, for its own condition. plain: without that condition
   const full=(P,a,q,tm,d,g,cr,ni,i='',plain)=>{const X=fxOf(a,i),Y=plain?{}:sfx(i,X),A=lim(lvA(X)+(Y.al||0)),k=u.base*bf*df(lvD(X,d),g||cr)*atkF(cr?Math.max(0,A):A)*bon*cb*(X.m||1),one=(P,q,m)=>P*k*(X.st||st(q))*m*wxF(q,sun,b)*fdF(q,fd);
@@ -699,7 +699,7 @@ function draw(){
  ['Move power',c0,'Damage is directly proportional to power. For skills, Charge Up adds 40, and Frostbite adds 10 per stack to every hit.'],
  ['Attack Level',f2(atkF(aL)),'Each level above 0 adds 20%. Levels below 0 lower it, down to half at -5. Critical hits ignore levels below 0.'],
  ['Polish',f2(pf),'Doubles basic attacks.'],
- ['Inspire',f2(c0?cI/c0:1),'The Flicker Skill. The next skill does 80% more damage. That adds up with the skill\'s own bonus and leaves out the power from Frostbite. Basic attacks are not changed.'],
+ ['Inspire',f2(c0?cI/c0:1),'The Flicker Skill. The next skill does 80% more damage. That adds up with the skill\'s own bonus and a trait\'s bonus to skill power, and leaves out the power from Frostbite. Basic attacks are not changed.'],
  ['Boss factor',f2(bf),'A boss grows by the same level rule as your Lumis, times 100 and cut to a whole number. Damage is divided by that. Level 140 is 1. Higher levels are lower.'],
  ['Defense Level',f2(df(e,ig)),`${e} ${e===1?'drop':'drops'} at the hit${own?', counting what this move adds':''}. Each drop adds 20% of the no-drop damage, up to 5 drops. Boosts on the boss cancel drops first, then each adds 20% defense. Critical hits and Armor Break ignore boosts.`],
  ['Own type',f2(sE),'1.25x when the move\'s type is one of the Lumi\'s types.'],
