@@ -140,7 +140,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <label class="f">Frostbite On Your Lumi<select id="fbu"><option value="0">None</option><option value="1">1 stack</option><option value="2">2 stacks</option><option value="3">3 stacks</option><option value="4">4 stacks</option><option value="5">5 stacks</option></select></label>
 <label class="f">Frostbite On The Boss<select id="fbs"><option value="0">None</option><option value="1">1 stack</option><option value="2">2 stacks</option><option value="3">3 stacks</option><option value="4">4 stacks</option><option value="5">5 stacks</option></select></label>
 <label class="f">Frost Claw Marks On The Boss<input id="fcm" type="number" min="0" max="10" value="0"></label>
-<label class="f">Umbral Claw Marks On The Boss<input id="ucm" type="number" min="0" value="0"></label>
+<label class="f">Umbral Claw Marks On The Boss<input id="ucm" type="number" min="0" max="10" value="0"></label>
 <label class="f">Hoop Curse Stacks<input id="hcs" type="number" min="0" max="10" value="0"></label>
 <label class="c wide"><input id="chg" type="checkbox">Charge Up used: next skill +40 power</label>
 <label class="c wide"><input id="pol" type="checkbox">Polish active: basic attacks +100% damage</label>
@@ -392,7 +392,8 @@ trait('imp-lipu',{h:'Adds a 5 power Dark hit while the Boss Attack Level is belo
 trait('qing-long',{l:'Paralyzed on the boss',o:10,h:'Skills also deal a 10 power Electric hit per Paralyzed stack.',f:(c,x)=>c&&!x.auto?{ex:[[10*c,'Electric']]}:{}});
 trait('pigsy-lipu',{l:'Skill use',o:['1st, 3rd, 5th...','2nd, 4th, 6th...'],d:1,h:'Odd skill uses have no power and cost 1 less SP. Even ones get 50% more power and cost 1 more. Seen in a fight.',f:(c,x)=>({pw:x.auto?1:c?1.5:0})});
 trait('mudhorn rhiniron',{l:'The skill is melee',o:NY,h:'Melee skills get 60% more power. The skills are not marked as melee here yet, so choose it yourself. Not seen in a fight yet.',f:(c,x)=>({pw:c&&!x.auto?1.6:1})});
-trait('wukong-dogdon',{h:'Every skill gets the own type bonus. Its basic attack is shown as it is before the first skill.',f:(c,x)=>x.auto?{}:{st:1.25}});
+trait('netherfang-variant',{l:'Poison Siphon stacks',o:20,h:'+6% damage for each Poison Siphon stack. Seen in a fight.',f:c=>({pw:1+.06*c})});
+trait('wukong-dogdon',{h:'Every skill gets the own type bonus. Its basic attack is shown as it is before the first skill. After one it takes that skill\'s type and keeps the bonus. Seen in a fight.',f:(c,x)=>x.auto?{}:{st:1.25}});
 trait('meteofly meteofly-variant',{h:'Hits once at 35 power when it enters.',f:()=>({}),wish:1});
 trait('cupony tubsteed tubtrotter',{l:'Its HP',o:['Above 50%','Below 50%'],h:'Takes 20% more damage above half HP and 40% less below it.',f:c=>({tk:c?.6:1.2})});
 trait('sunbelle sundoll sunymph',{h:'Takes 15% less damage in Harsh Sunlight.',f:(c,x)=>({tk:x.w==='sun'?.85:1})});
@@ -459,7 +460,7 @@ cond('flashing-scythe-variant flying-scythe',{l:'First skill to hit the boss',o:
 cond('hellfire',{l:'Burn and Poisoned on the boss',o:10,h:'+20% damage for each stack.',f:c=>({m:1+.2*c})});
 cond('flashing-ufo',{l:'Burn and Poisoned on the boss',o:10,h:'+15% damage for each stack.',f:c=>({m:1+.15*c})});
 cond('flying-lick',{l:'Burn and Poisoned on the boss',o:10,h:'+10% damage for each stack.',f:c=>({m:1+.1*c})});
-cond('hellfire-variant',{l:'Siphon stacks',o:['Equal','More Burning Siphon',...upTo(1,10,' Poison Siphon, the higher one')],h:'With more Poison Siphon, +6% damage for each stack. With more Burning Siphon the hit is Fire type.',f:c=>c===1?{ty:'Fire'}:{m:c?1+.06*(c-1):1}});
+cond('hellfire-variant',{l:'Siphon stacks',o:['More Poison Siphon','Equal','More Burning Siphon'],h:'With more Poison Siphon, 6% more damage for each stack, on top of the 6% from the trait. With more Burning Siphon the hit is Fire type. Seen in a fight.',f:(c,x)=>c>1?{ty:'Fire'}:{m:c?1:1+.06*x.sip}});
 cond('bad-dreams',{l:'Boss is Asleep',o:NY,h:'+100% damage if it is.',f:c=>({m:1+c})});
 cond('fright',{l:'Boss is Asleep',o:NY,h:'+50% damage if it is.',f:c=>({m:1+.5*c})});
 cond('dreamy-illusion',{l:'Asleep effects used up',o:5,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
@@ -652,7 +653,7 @@ function draw(){
  $('stats').innerHTML=boxes([[fmt(u.A),sic('atk')+'Attack'],[fmt(u.D),sic('def')+'Defense'],[fmt(u.H),sic('hp')+'HP']]);
  const ds=BT[b]||[$('b1').value,$('b2').value],mI=+$('move').value,mId=mI&&mI<moves().length-1?mid(mI):'',on=trOn(),tr=TR[s],tn=Math.floor(n('trn')),lim=v=>Math.max(-5,Math.min(5,v));
  const fxOf=(a,i)=>on?tr.f(tn,{auto:a,w:sun,bal:n('bal'),al:n('atl'),dl:n('dfl'),div:ds.includes('Divine'),ex:!!i&&i===x[7].k,id:i}):{};
- const sfx=(i,X)=>SE[i]?SE[i].f(seN(i),{A:lim(X.set??n('atl')+(X.al||0)),D:lim(n('dfl')+(X.dl||0)),bal:n('bal'),w:sun,ds,fk:$('fk').value,types:on&&s==='emperor-dogdon'?tn:x[1].length}):{};
+ const sfx=(i,X)=>SE[i]?SE[i].f(seN(i),{A:lim(X.set??n('atl')+(X.al||0)),D:lim(n('dfl')+(X.dl||0)),bal:n('bal'),w:sun,ds,fk:$('fk').value,sip:on&&s==='netherfang-variant'?tn:0,types:on&&s==='emperor-dogdon'?tn:x[1].length}):{};
  seBox(mId);
  const t=sfx(mId,fxOf(!mI,mId)).ty||$('mtype').value,sb=starB(s,n('star')),sx=starX(b,sb),xb=1+n('xdmg')/100,bon=sx*xb,cb=1+cab.dm/100,st=q=>x[1].includes(q)?1.25:1;
  $('starv').textContent=`+${sb}%`;$('star').setAttribute('aria-valuetext',`${n('star')} stars, +${sb}%`);
@@ -661,7 +662,7 @@ function draw(){
  const pw=(q,a)=>a||!q?q:q+add,ab=q=>/^Armor Break/.test(q),df=(d,ig)=>{const k=Math.min(5,d)-bb;return ig&&k<0?1:defF(k)},ig=ab(moves()[+mv]?.[0]),p=pw(n('power'),auto),pf=auto&&po?2:1;
    const lvA=X=>lim(X.set??al+(X.al||0)),lvD=(X,d)=>Math.max(Math.min(5,d),Math.min(5,X.dmin||0));
   // Claw Marks and Hoop Curse help the whole team: skills, then basic attacks
-  const cnt=i=>Math.max(0,n(i)||0),mkS=1+.03*Math.min(10,cnt('fcm')),mkA=(1+.05*cnt('ucm'))*(1+.03*Math.min(10,cnt('hcs')));
+  const cnt=i=>Math.max(0,n(i)||0),mkS=1+.03*Math.min(10,cnt('fcm')),mkA=1+.05*Math.min(10,cnt('ucm'))+.03*Math.min(10,cnt('hcs'));
   // a skill's power with its hits, own bonus and Inspire. These add up with a trait's bonus to skill power, and Frostbite is added to every hit after them
   const core=(P,i,Y,I,t=1)=>P&&t?(Y.n??1)*((P-add)*(Y.pm??1)+(Y.p||0)+add)*((Y.m??1)+I+t-2)+10*Math.min(5,fst+($('fbs').disabled?0:Y.fb||0))*(Y.fh??(Y.n??1)*(FH[i]||1)):0;
   // one move with the trait counted: power, is it the basic attack, type, matchup, drops at the hit, ignores boosts, critical
@@ -693,7 +694,7 @@ function draw(){
  ['Type matchup',f2(ty),'1.6x when strong, 0.625x when resisted. For a boss with two types, both are multiplied.'],
  ...(SE[mId]?[['Skill condition',pl?f2(all[d]/pl):'-',SE[mId].h]]:[]),
  ...(on?[['Trait',p?f2(pl/(u.base*cI*bf*df(e,ig)*atkF(aL)*pf*mk*sE*ty*bon*cb*w*fw)):'-','What the trait adds beyond the levels, drops and own type bonus shown above. Its crit rate is not in the estimate.']]:[]),
- ...(mk!==1?[['Claw Marks and Hoop Curse',f2(mk),'Each Frost Claw Mark adds 3% to skills, up to 10 marks, and each Umbral Claw Mark 5% to basic attacks. Each Hoop Curse stack adds 3% to basic attacks, up to 10 stacks.']]:[]),
+ ...(mk!==1?[['Claw Marks and Hoop Curse',f2(mk),'Each Frost Claw Mark adds 3% to skills. On basic attacks, each Umbral Claw Mark adds 5% and each Hoop Curse stack 3%, and the two add up. Each counts up to 10.']]:[]),
  ['Star bonus',f2(sx),'10% per star. Holo and Royal Lumis start at 20%, Aura Lumis at 40%. 50% means 1.5x.'+(b==='lupilfer'?' Lupilfer - Debuff takes 20 points off this bonus.':'')],
  ['Extra damage',f2(xb),'The extra damage % from Advanced Settings.'],
  ['Cabinet bonus',f2(cb),'The damage dealt bonus from your Flicker Cabinet. It applies to every Lumi.'],
@@ -1085,8 +1086,7 @@ const G=[
 ['Card Dealer','Whether a boss counts as having full HP.',['card-dealer']],
 ['Melee skills','Which skills count as melee for the Carefree trait.',['mudhorn','rhiniron']],
 ['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']],
-['Damage traits','Each needs a Lumi at level 10 with the ascension.',['zoricate','raztrich','wukong-dogdon','shriegon']],
-['Flicker energy traits','Each needs a Lumi at level 10 with the ascension.',['squitails','geniphant']]];
+['Damage traits','Each needs a Lumi at level 10 with the ascension.',['zoricate','raztrich','shriegon']]];
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${TC(h)}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${TC(h)}</h2>`).join('');
 const TB=[1,4,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0)};
