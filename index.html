@@ -388,7 +388,7 @@ trait('charigon',{h:'Adds 2 defense drops on entry. They are already picked unde
 trait('pterolux',{h:'Boss Attack Level drops also count as defense drops, unless the boss is Divine. Your Attack or Defense Level rises to match the higher one.',f:(c,x)=>({set:Math.max(x.al,x.dl),dmin:x.div?0:Math.max(0,-x.bal)})});
 trait('zoricate zorrat zoryx',{h:'+25% crit rate.',f:()=>({crit:.25})});
 trait('gryling gryrion gryrion-variant regaffin',{h:'+50% crit rate in Storm.',f:(c,x)=>({crit:x.w==='storm'?.5:0})});
-trait('mega-tomato',{l:'In Stealth',o:NY,d:1,h:'+100% crit rate in Stealth, and Tomato Laser raises crit damage to 350%. Stealth ends when a skill hits it.',f:c=>c?{crit:1,cx:3.5}:{}});
+trait('mega-tomato',{l:'In Stealth',o:NY,d:1,h:'Every hit is a crit in Stealth. Tomato Laser does 350% crit damage then, other hits the usual 150%. Stealth ends when a skill hits it. Seen in a fight.',f:(c,x)=>c?{crit:1,cx:x.id==='tomato-laser'?3.5:1.5}:{}});
 trait('chickadet',{l:'Skills already used',o:10,h:'Each skill used adds 25% to later skills, up to 250%.',f:(c,x)=>({m:x.auto?1:1+.25*c})});
 trait('brawnturion',{l:'Basic attacks since a skill hit it',o:30,h:'Each basic attack adds 10% damage and 10% defense until a skill hits it.',f:c=>({m:1+.1*c,tk:1/(1+.1*c)})});
 trait('muscletiger',{l:'Burn stacks gained',o:5,h:'Each Burn stack it gains adds 1 Attack Level. Fire of Wrath gives 2.',f:c=>({al:c})});
