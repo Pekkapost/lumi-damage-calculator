@@ -403,8 +403,8 @@ trait('glaivedrake',{l:'Ice Blades',o:5,h:'Each basic attack also hits once at 2
 trait('glaivedrake-variant',{l:'Ice Blades',o:5,h:'Each basic attack also hits once at 1 power per Ice Blade.',f:(c,x)=>x.auto?{ex:Array(c).fill([1,'Ice'])}:{}});
 trait('imp-lipu',{h:'Adds a 5 power Dark hit while the Boss Attack Level is below 0. Set that in Advanced Settings.',f:(c,x)=>x.bal<0?{ex:[[5,'Dark']]}:{}});
 trait('qing-long',{l:'Paralyzed on the boss',o:10,h:'Skills also deal a 10 power Electric hit per Paralyzed stack.',f:(c,x)=>c&&!x.auto?{ex:[[10*c,'Electric']]}:{}});
-trait('pigsy-lipu',{l:'Skill use',o:['1st, 3rd, 5th...','2nd, 4th, 6th...'],d:1,h:'Odd skill uses have no power and cost 1 less SP. Even ones get 50% more power and cost 1 more.',f:(c,x)=>({pw:x.auto?1:c?1.5:0})});
-trait('mudhorn rhiniron',{l:'The skill is melee',o:NY,h:'Melee skills get 60% more power. The skills are not marked as melee here yet, so choose it yourself.',f:(c,x)=>({pw:c&&!x.auto?1.6:1})});
+trait('pigsy-lipu',{l:'Skill use',o:['1st, 3rd, 5th...','2nd, 4th, 6th...'],d:1,h:'Odd skill uses have no power and cost 1 less SP. Even ones get 50% more power and cost 1 more. Not seen in a fight yet.',f:(c,x)=>({pw:x.auto?1:c?1.5:0})});
+trait('mudhorn rhiniron',{l:'The skill is melee',o:NY,h:'Melee skills get 60% more power. The skills are not marked as melee here yet, so choose it yourself. Not seen in a fight yet.',f:(c,x)=>({pw:c&&!x.auto?1.6:1})});
 trait('wukong-dogdon',{h:'Every skill gets the own type bonus. Its basic attack is shown as it is before the first skill.',f:(c,x)=>x.auto?{}:{st:1.25}});
 trait('meteofly meteofly-variant',{h:'Hits once at 35 power when it enters.',f:()=>({}),wish:1});
 trait('cupony tubsteed tubtrotter',{l:'Its HP',o:['Above 50%','Below 50%'],h:'Takes 20% more damage above half HP and 40% less below it.',f:c=>({tk:c?.6:1.2})});
