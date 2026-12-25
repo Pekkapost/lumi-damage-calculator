@@ -139,6 +139,9 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <label class="f">Boss Defense Level Boost<select id="bdl"><option value="0">0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option></select></label>
 <label class="f">Frostbite On Your Lumi<select id="fbu"><option value="0">None</option><option value="1">1 stack</option><option value="2">2 stacks</option><option value="3">3 stacks</option><option value="4">4 stacks</option><option value="5">5 stacks</option></select></label>
 <label class="f">Frostbite On The Boss<select id="fbs"><option value="0">None</option><option value="1">1 stack</option><option value="2">2 stacks</option><option value="3">3 stacks</option><option value="4">4 stacks</option><option value="5">5 stacks</option></select></label>
+<label class="f">Frost Claw Marks On The Boss<input id="fcm" type="number" min="0" value="0"></label>
+<label class="f">Umbral Claw Marks On The Boss<input id="ucm" type="number" min="0" value="0"></label>
+<label class="f">Hoop Curse Stacks<input id="hcs" type="number" min="0" max="10" value="0"></label>
 <label class="c wide"><input id="chg" type="checkbox">Charge Up used: next skill +40 power</label>
 <label class="c wide"><input id="pol" type="checkbox">Polish active: basic attacks +100% damage</label>
 </div></details>
@@ -220,7 +223,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <div class="scroll"><table class="hit"><thead><tr><th>Hit</th><th>Estimate</th><th>Actual</th><th>Off By</th></tr></thead><tbody id="hits"></tbody></table></div>
 </details>
 <details><summary>What Is Still A Guess</summary>
-<p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below -4, the boss's Attack Level, your Defense Level other than -1, boss defense boosts, Armor Break, Charge Up, Polish, Nightfall, Rain, every field, every trait except Charigon's, Emperor Dogdon's, Muscletiger's, Glaivedrake's and Thornbloom's, and every skill condition whose box does not say it was seen in a fight. Frostbite is assumed to add its power to every hit of a skill, as it does for Avalanche.</p>
+<p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below -4, the boss's Attack Level, your Defense Level other than -1, boss defense boosts, Armor Break, Charge Up, Polish, Nightfall, Rain, every field, every trait except Charigon's, Emperor Dogdon's, Muscletiger's, Glaivedrake's and Thornbloom's, and every skill condition whose box does not say it was seen in a fight. The bonus from Claw Marks also follows the text only. Frostbite adding its power to every hit was seen with Avalanche and Sleigh Bell Echo.</p>
 </details>
 </section>
 </div>
@@ -427,9 +430,12 @@ trait('orange-sharkitty',{l:'Carries Cat Treats',o:NY,d:1,h:'+1 Defense Level on
 trait('gingerbread-man gingerbread-men gingerbread-mob gingerbread-mob-variant',{h:'Takes 200% more damage.',f:()=>({tk:3})});
 trait('rainkat',{l:'It has Wet',o:['No','Yes, 1 Water Lumi on the team','Yes, 2 Water Lumis','Yes, 3 Water Lumis'],h:'Takes 18% less damage with Wet, and 6% less again for each other Water Lumi on the team.',f:c=>({tk:c?.88-.06*c:1})});
 trait('lilirius',{l:'Leeched on the boss',o:5,h:'Each Leeched stack lowers the damage the boss deals by 10%.',f:c=>({tk:1-.1*c})});
+trait('princibee',{l:'Sting on the boss',o:5,h:'Not its trait, but from Bee Barrage: each Sting adds an Electric hit of 10 power to all its attacks. Bee Barrage counts the Sting it applies itself. Seen in a fight.',f:(c,x)=>{const k=Math.min(5,c+(x.id==='bee-barrage'));return {ex:k?[[10*k,'Electric']]:[]}}});
 // skills that do more under a condition. l, o, d, h as for traits. No o: worked out from the other settings
 // f(count, {A, D: your levels, bal: boss Attack Level, w: weather, ds: boss types, types: types on the team}) gives any of:
-// pm power x and p power added (before Frostbite), n hits, counted in full hits, m damage x (after Frostbite), al Attack Levels gained before the hit, crit added crit rate, ty type, ex extra hits [power, type]
+// pm power x and p power added, n hits, counted in full hits, m the skill's own bonus (Frostbite is added after it), fh hits that Frostbite counts for, if not n, fb Frostbite it applies before its hit, al Attack Levels gained before the hit, crit added crit rate, ty type, ex extra hits [power, type]
+// skills whose power is for all their hits together. Frostbite still counts for each hit
+const FH={'frost-claw':2,'frost-claw-variant':2,hail:3,'maple-dart':3,'piercing-beat-variant':3,'ice-shards':2,'ice-shards-exclusive':2,'wrath-of-thunder':5,'swift-storm':5};
 const SE={},cond=(ids,o)=>ids.split(' ').forEach(s=>SE[s]=o),upTo=(a,b,t='')=>Array.from({length:b-a+1},(_,i)=>a+i+t);
 cond('avalanche',{l:'Kinds of debuff on the boss',o:5,h:'Each kind adds a hit, at 80%, 60%, 40% and 20%. Stacks of the same debuff do not. Seen in fights with 1 and 2 kinds.',f:c=>({n:1+c-.1*c*(c+1)})});
 cond('aqua-jet',{l:'SP saved',o:5,h:'+15% damage for each SP its cost was lowered.',f:c=>({m:1+.15*c})});
@@ -445,7 +451,7 @@ cond('tomato-juice',{l:'SP spent',o:upTo(3,5),h:'1 hit for each SP. Above 3 SP i
 cond('ketchup',{l:'SP spent',o:upTo(3,5),h:'Above 3 SP it first gains 1 Attack Level.',f:c=>({al:+(c>0)})});
 cond('card-dealer',{l:'Boss HP',o:['Below 50%','Full'],h:'Up to +100% damage at full HP. The steps between are not known, nor whether a Boss Challenge boss counts as full.',f:c=>({m:1+c})});
 cond('card-dealer-variant',{l:'Times it entered',o:upTo(1,5),h:'+10/30/50/70/100% damage on the 1st to 5th entry.',f:c=>({m:1+[.1,.3,.5,.7,1][c]})});
-cond('latte-raid',{l:'Boss HP lost',o:upTo(0,9).map(v=>v*10+'%'),h:'+10% damage for each 10% of HP the boss has lost.',f:c=>({m:1+.1*c})});
+cond('latte-raid',{h:'66 power. It stayed the same from start to end of a test fight, whatever its text says about HP lost. A boss that has lost much of its HP was not seen.',f:()=>({m:1.1})});
 cond('deadly-claw',{l:'Swift on the Lumi',o:5,h:'A sure crit from 3 stacks, and a second hit at 5.',f:c=>({n:c>4?2:1,crit:c>2?1:0})});
 cond('deadly-claw-variant',{l:'Swift on the Lumi',o:5,h:'A second hit from 4 stacks.',f:c=>({n:c>3?2:1})});
 cond('feather-knife',{l:'Swift on the Lumi',o:3,h:'1 more hit for each stack, up to 3.',f:c=>({n:1+c})});
@@ -456,7 +462,7 @@ cond('echo',{l:'Uses since it entered',o:['1st use','2nd use','3rd or later'],h:
 cond('electric-surge',{l:'Uses before this one',o:10,h:'+10 power for each use in this battle.',f:c=>({p:10*c})});
 cond('twinkling-star',{l:'Uses since it entered',o:6,h:'+100% damage and 1 more SP for each use before this one.',f:c=>({m:1+c})});
 cond('element-resonance element-resonance-aerikat element-resonance-fierikat element-resonance-jolkat element-resonance-leafkat element-resonance-petrokat element-resonance-rainkat',{l:'Skills of its type used by your team',o:20,h:'+10 power for each one before this.',f:c=>({p:10*c})});
-cond('element-resonance-sharkat',{l:'SP bonus',o:['None','Full'],h:'Up to +100% damage with more SP. The steps between are not known.',f:c=>({m:1+c})});
+cond('element-resonance-sharkat',{l:'SP when used',o:upTo(5,10),h:'+20% damage for each SP above 5. Seen in fights at 5 and 9 SP.',f:c=>({m:1+.2*c})});
 cond('meow-punch',{l:'SP bonus',o:['None','Full'],h:'Up to +50% damage with more SP. The steps between are not known.',f:c=>({m:1+.5*c})});
 cond('ennefox-fire',{l:'Fated Fire stacks',o:9,h:'+10% damage for each stack.',f:c=>({m:1+.1*c})});
 cond('hexfox-fire',{l:'Fated Fire stacks',o:6,h:'+10% damage for each stack.',f:c=>({m:1+.1*c})});
@@ -474,8 +480,8 @@ cond('starchaser-variant',{l:'Asleep, with levels above 7',o:NY,h:'Adds a 35 pow
 cond('starfall',{l:'Flicker Skills used',o:10,h:'+40% damage for each, up to 400%.',f:c=>({m:1+.4*c})});
 cond('petalfall-dance',{l:'Flicker Skills used',o:10,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
 cond('gleaming-rainbow',{l:'2 Flicker Skills used',o:NY,h:'+50% damage after that.',f:c=>({m:1+.5*c})});
-cond('lucky-slam',{l:'Enhanced',o:NY,h:'+50% damage when a Flicker Skill was used on it. Whether this comes on top of Inspire is not checked.',f:c=>({m:1+.5*c})});
-cond('rainbow-missile',{l:'Enhanced',o:NY,h:'2 missiles when a Flicker Skill was used on it.',f:c=>({n:1+c})});
+cond('lucky-slam',{l:'Enhanced',o:NY,h:'+50% damage after a Flicker Skill was used on it. Picking Inspire or Exert counts as that. It adds up with Inspire to 2.3x, seen in a fight.',f:(c,x)=>({m:c||x.fk?1.5:1})});
+cond('rainbow-missile',{l:'Enhanced',o:NY,h:'2 missiles after a Flicker Skill was used on it. Picking Inspire or Exert counts as that.',f:(c,x)=>({n:c||x.fk?2:1})});
 cond('goma-pounce',{l:'HP of Little Red Peach on your team',o:upTo(0,10).map(v=>v*10+'%'),h:'+20% damage for each 10%, and she is then out. Seen in a fight at 100%.',f:c=>({m:1+.2*c})});
 cond('gift-delivery',{l:'Baubles',o:10,h:'Each Bauble adds a 30 power Fire hit.',f:c=>({ex:c?[[30*c,'Fire']]:[]})});
 cond('king-s-command',{l:'Defeated Slimes',o:5,h:'+50% damage for each.',f:c=>({m:1+.5*c})});
@@ -487,8 +493,8 @@ cond('raid',{h:'A sure crit on every boss.',f:()=>({crit:1})});
 cond('one-empire',{l:'FRiENDS in Action Lumis on your team',o:upTo(1,3),h:'1 hit, plus 1 for each of them, Emperor Dogdon included. With 5 types on the team it is a sure crit. The hits were seen in a fight.',f:(c,x)=>({n:2+c,crit:x.types>4?1:0})});
 cond('nine-toothed-rake',{l:'Hits',o:['Odd cast: 1',2,3,4,5],h:'Every second cast hits 2 to 5 times.',f:c=>({n:1+c})});
 cond('spinning-iceblade',{l:'Hits',o:upTo(2,5),h:'Hits 2 to 5 times at random.',f:c=>({n:2+c})});
-cond('sleigh-bell-echo sleigh-bell-echo-variant',{l:'Bud stacks',o:20,h:'+5 power for each Bud. In Snow a third hit, counted as half more damage. Whether the power is for one hit or all of them is not checked.',f:(c,x)=>({p:5*c,n:x.w==='snow'?1.5:1})});
-cond('swaying-pine',{h:'In Snow a third hit, counted as half more damage. Whether the power is for one hit or all of them is not checked.',f:(c,x)=>({n:x.w==='snow'?1.5:1})});
+cond('sleigh-bell-echo sleigh-bell-echo-variant',{l:'Bud stacks',o:20,h:'2 hits of half the power each, and a third in Snow. +5 power for each Bud. The hits were seen in a fight.',f:(c,x)=>({p:5*c,n:x.w==='snow'?1.5:1,fh:x.w==='snow'?3:2})});
+cond('swaying-pine',{h:'2 hits of half the power each, and a third in Snow.',f:(c,x)=>({n:x.w==='snow'?1.5:1,fh:x.w==='snow'?3:2})});
 cond('self-destruct-dark self-destruct-earth self-destruct-electric self-destruct-fire self-destruct-grass self-destruct-ice self-destruct-light self-destruct-psychic self-destruct-water',{l:'HP left',o:upTo(0,10).map(v=>v*10+'%'),d:10,h:'+20% damage for each 10% of HP left. The user is then defeated.',f:c=>({m:1+.2*c})});
 cond('back-kick',{l:'Its HP',o:['30% to 50%','Below 30%'],h:'Only usable below 50% HP. Below 30%, +50% damage.',f:c=>({m:1+.5*c})});
 cond('body-slam',{l:'Its HP',o:['30% to 50%','Below 30%'],h:'Only usable below 50% HP. Below 30%, +20% damage.',f:c=>({m:1+.2*c})});
@@ -500,9 +506,12 @@ cond('water-shot',{l:'Basic attacks since it entered',o:30,h:'+8% damage for eac
 cond('water-cannon',{l:'Basic attacks since it entered',o:30,h:'+10% damage for each, up to 300%.',f:c=>({m:1+.1*c})});
 cond('water-cannon-variant',{l:'Basic attacks since it entered',o:30,h:'+12% damage for each, up to 360%.',f:c=>({m:1+.12*c})});
 cond('wave',{l:'Wet on the Lumi',o:5,h:'+15 power for each stack.',f:c=>({p:15*c})});
-cond('whirl-of-judgment',{l:'The verdict',o:['Fails','Succeeds'],h:'Half of the time it has +200% power. If it fails, the boss heals.',f:c=>({pm:1+2*c})});
+cond('whirl-of-judgment',{l:'The verdict',o:['Fails','Succeeds','Succeeds, 4 Stars or more'],h:'40 power if it fails, 120 if it succeeds, 160 with 4 or more Stars. A failed use heals the boss, which cost 1,500 score on Barcrow. Seen in a fight, apart from the Stars.',f:c=>({pm:[1,3,4][c]})});
 cond('cherry-tail-whip-variant',{l:'Paid with 4 Falling Blossoms',o:NY,h:'+40 power if it is.',f:c=>({p:40*c})});
-cond('rough-spot',{l:'Its type on this boss',o:['Water','Fire'],h:'Turns Water or Fire by the boss\'s type. The game does not say how it chooses.',f:c=>({ty:c?'Fire':'Water'})});
+cond('rough-spot',{h:'Fire on a boss that is weak to Fire and not to Water, otherwise Water. Seen on Sundoll and Barcrow. The other bosses follow the same rule here, which is not checked.',f:(c,x)=>({ty:eff('Fire',x.ds)>1&&eff('Water',x.ds)<=1?'Fire':'Water'})});
+cond('ice-shard',{h:'The Frostbite it applies counts for its own hit: 1 stack, or 3 in Snow, up to 5 in all. Seen in a fight.',f:(c,x)=>({fb:x.w==='snow'?3:1})});
+cond('starstring-arrow',{l:'Stars used',o:['Fewer than 4','4 to 7','8 or more'],h:'+50% damage from 4 Stars, and a sure crit from 8.',f:c=>({m:c?1.5:1,crit:c>1?1:0})});
+cond('star-hunting-arrow',{l:'Stars used',o:['Fewer than 4','4 to 7','8 or more'],h:'1 more hit from 4 Stars, and a sure crit from 8.',f:c=>({n:c?2:1,crit:c>1?1:0})});
 cond('frost-claw frost-claw-variant frost-spike',{l:'Its type now',o:['Ice','Dark'],h:'Starts as Ice and changes with every use, together with the basic attacks.',f:c=>({ty:c?'Dark':'Ice'})});
 cond('head-smash',{h:'+100% damage at Attack Level 4 or 5.',f:(c,x)=>({m:x.A>3?2:1})});
 cond('bam-bam',{h:'A sure crit from Attack Level 3.',f:(c,x)=>({crit:x.A>2?1:0})});
@@ -653,42 +662,49 @@ function draw(){
  $('who').textContent=BN[b]?`${BN[b]}, level ${bl}`:'this boss';
  $('stats').innerHTML=boxes([[fmt(u.A),sic('atk')+'Attack'],[fmt(u.D),sic('def')+'Defense'],[fmt(u.H),sic('hp')+'HP']]);
  const ds=BT[b]||[$('b1').value,$('b2').value],mI=+$('move').value,mId=mI&&mI<moves().length-1?mid(mI):'',on=trOn(),tr=TR[s],tn=Math.floor(n('trn')),lim=v=>Math.max(-5,Math.min(5,v));
- const fxOf=(a,i)=>on?tr.f(tn,{auto:a,w:sun,bal:n('bal'),al:n('atl'),dl:n('dfl'),div:ds.includes('Divine'),ex:!!i&&i===x[7].k}):{};
- const sfx=(i,X)=>SE[i]?SE[i].f(seN(i),{A:lim(X.set??n('atl')+(X.al||0)),D:lim(n('dfl')+(X.dl||0)),bal:n('bal'),w:sun,ds,types:on&&s==='emperor-dogdon'?tn:x[1].length}):{};
+ const fxOf=(a,i)=>on?tr.f(tn,{auto:a,w:sun,bal:n('bal'),al:n('atl'),dl:n('dfl'),div:ds.includes('Divine'),ex:!!i&&i===x[7].k,id:i}):{};
+ const sfx=(i,X)=>SE[i]?SE[i].f(seN(i),{A:lim(X.set??n('atl')+(X.al||0)),D:lim(n('dfl')+(X.dl||0)),bal:n('bal'),w:sun,ds,fk:$('fk').value,types:on&&s==='emperor-dogdon'?tn:x[1].length}):{};
  seBox(mId);
  const t=sfx(mId,fxOf(!mI,mId)).ty||$('mtype').value,sb=starB(s,n('star')),sx=starX(b,sb),xb=1+n('xdmg')/100,bon=sx*xb,cb=1+cab.dm/100,st=q=>x[1].includes(q)?1.25:1;
  $('starv').textContent=`+${sb}%`;$('star').setAttribute('aria-valuetext',`${n('star')} stars, +${sb}%`);
  const bf=b==='custom'?n('cd')/((u.base*(n('cp')||1)*dropF(Math.min(5,n('cn')))*st($('ct').value)*eff($('ct').value,ds)*bon*cb)||1):bossF(b,bl);
- const ty=+$('mu').value||eff(t,ds),w=wxF(t,sun,b),fw=fdF(t,fd),mv=$('move').value,auto=mv==='0',al=n('atl'),bb=n('bdl'),po=$('pol').checked,add=10*($('fbs').disabled?0:n('fbs'))+($('chg').checked?40:0),fk=$('fk').value,ins=fk==='inspire'?1.8:1;
+ const ty=+$('mu').value||eff(t,ds),w=wxF(t,sun,b),fw=fdF(t,fd),mv=$('move').value,auto=mv==='0',al=n('atl'),bb=n('bdl'),po=$('pol').checked,fst=$('fbs').disabled?0:n('fbs'),add=$('chg').checked?40:0,fk=$('fk').value,ins=fk==='inspire'?1.8:1;
  const pw=(q,a)=>a||!q?q:q+add,ab=q=>/^Armor Break/.test(q),df=(d,ig)=>{const k=Math.min(5,d)-bb;return ig&&k<0?1:defF(k)},ig=ab(moves()[+mv]?.[0]),p=pw(n('power'),auto),pf=auto&&po?2:1;
    const lvA=X=>lim(X.set??al+(X.al||0)),lvD=(X,d)=>Math.max(Math.min(5,d),Math.min(5,X.dmin||0));
+  // Claw Marks and Hoop Curse help the whole team: skills, then basic attacks
+  const cnt=i=>Math.max(0,n(i)||0),mkS=1+.03*cnt('fcm'),mkA=(1+.05*cnt('ucm'))*(1+.03*Math.min(10,cnt('hcs')));
+  // a skill's power with its hits, own bonus and Inspire. The two bonuses add up, and Frostbite is added to every hit after them
+  const core=(P,i,Y,I)=>P?(Y.n??1)*((P-add)*(Y.pm??1)+(Y.p||0)+add)*((Y.m??1)+I-1)+10*Math.min(5,fst+($('fbs').disabled?0:Y.fb||0))*(Y.fh??(Y.n??1)*(FH[i]||1)):0;
   // one move with the trait counted: power, is it the basic attack, type, matchup, drops at the hit, ignores boosts, critical
   // i: the skill, for its own condition. plain: without that condition
-  const full=(P,a,q,tm,d,g,cr,ni,i='',plain)=>{const X=fxOf(a,i),Y=plain?{}:sfx(i,X),A=lim(lvA(X)+(Y.al||0)),fr=a||!P?0:add,H=(Y.n??1)*(Y.m??1);if(Y.pm||Y.p)P=(P-fr)*(Y.pm??1)+(Y.p||0)+fr;const k=u.base*bf*df(lvD(X,d),g||cr)*atkF(cr?Math.max(0,A):A)*bon*cb*(X.m||1)*H,one=(P,q,m)=>P*k*(X.st||st(q))*m*wxF(q,sun,b)*fdF(q,fd);
-   return (one(P*(X.pw??1),q,tm)*(a?po?2:1:ni?1:ins)+(X.ex||[]).reduce((v,[P,q])=>v+one(P,q,eff(q,ds))/H,0)+(Y.ex||[]).reduce((v,[P,q])=>v+one(P,q,eff(q,ds))*(ni?1:ins),0))*(cr?X.cx||1.5:1)};
+  const full=(P,a,q,tm,d,g,cr,ni,i='',plain)=>{const X=fxOf(a,i),Y=plain?{}:sfx(i,X),A=lim(lvA(X)+(Y.al||0)),k=u.base*bf*df(lvD(X,d),g||cr)*atkF(cr?Math.max(0,A):A)*bon*cb*(X.m||1),one=(P,q,m)=>P*k*(X.st||st(q))*m*wxF(q,sun,b)*fdF(q,fd);
+   const sum=L=>(L||[]).reduce((v,[P,q])=>v+one(P,q,eff(q,ds)),0),I=ni?1:ins;
+   return a?(one(P*(po?2:1)*(X.pw??1),q,tm)+sum(X.ex))*mkA*(cr?X.cx||1.5:1):(one((ni?P:core(P,i,Y,I))*(X.pw??1),q,tm)*(ni?1:mkS)+sum(X.ex)+sum(Y.ex)*I)*(cr?X.cx||1.5:1)};
   const at=d=>full(p,auto,t,ty,d+own,ig,false,false,mId),X=fxOf(auto,mId),Y=sfx(mId,X),aL=lvA(X),dE=lvD(X,d0()+own),sE=X.st||st(t);function d0(){return [0,1,2,3,4,5].find(i=>$('d'+i).checked)??0}
  const all=[0,1,2,3,4,5].map(at),top=Math.max(...all,1),d=d0(),e=dE,cv=full(p,auto,t,ty,d+own,true,true,false,mId),pl=full(p,auto,t,ty,d+own,ig,false,false,mId,1);
  all.forEach((v,i)=>{$('w'+i).textContent=fmt(v);$('w'+i).style.width=Math.max(28,v/top*100)+'%'});
  $('out').textContent=$('mini').textContent=fmt(all[d]);$('crit').textContent=fmt(cv);
   if(tr){$('tro').disabled=!trLv();$('trn').disabled=!on;$('trh').textContent=!trLv()?'Traits unlock at level 10, once ascended.':tr.h}
   {const q=(X.crit||0)+(Y.crit||0),c=q?Math.min(1,q+.05):0,v=c?`Average with ${Math.round(c*100)}% crit rate: <b>${fmt(all[d]*(1-c)+cv*c)}</b>`:on&&tr.wish?`Star Wish when it enters: <b>${fmt(full(35,false,'Psychic',eff('Psychic',ds),d,false,false,true))}</b>`:'';$('trv').hidden=!v;$('trv').innerHTML=v}
-  {const I=x[7],k=SK[I.k],c=/^(\d+) SP$/.exec(k?.[3]||''),isX=+mv===1&&!!I.s&&mid(mv)===I.k,v=fk==='exert'?!isX?'Exert only works on the exclusive skill.':!c||ALLSP[I.k]?'What Exert costs for this skill is not known.':`Exert: costs ${8*c[1]}% of max HP (${fmt(u.H*.08*c[1])}) instead of ${c[1]} SP. The damage is the same.`:fk==='inspire'&&auto?'Inspire does not change basic attacks.':'';$('fkn').hidden=!v;$('fkn').textContent=v}
+  {const I=x[7],k=SK[I.k],c=/^(\d+) SP$/.exec(k?.[3]||''),isX=+mv===1&&!!I.s&&mid(mv)===I.k,v=fk==='exert'?!isX?'Exert only works on the exclusive skill.':!c||ALLSP[I.k]?'What Exert costs for this skill is not known.':`Exert: costs ${8*c[1]}% of max HP (${fmt(u.H*.08*c[1])}) instead of ${c[1]} SP. The damage is the same. It needs 5 basic attacks by this Lumi since its last Exertion Skill. Attacks from before Exert count.`:fk==='inspire'&&auto?'Inspire does not change basic attacks.':'';$('fkn').hidden=!v;$('fkn').textContent=v}
+ const c0=auto?p:core(p,mId,{},1),cI=auto?p:core(p,mId,{},ins),mk=auto?mkA:mkS;
  const rows=[
  ['Constant',K.toPrecision(3),'A fixed number that turns stats into damage. It is the same for every Lumi: 8/3, divided by 4141 so that a level 140 boss counts as 1.'],
  ['Level growth',+u.g.toFixed(3),'0.08 × (level + 10), then 1.1x for every ascension. Every stat grows by this much per base point.'],
  ['Attack from base attack',u.ga,'Base attack × nature × level growth, without decimals. The rest of the attack shown in game does not count, because it is the same for every Lumi.'],
  ['Defense shown ÷ defense from base',+u.rd.toFixed(1),'Part of the defense shown is the same for every Lumi, so a low base defense makes this bigger. It rises with your Cabinet\'s defense and the Season Level Bonus.'],
  ['HP shown ÷ HP from base',+u.rh.toFixed(1),'Works the same way with HP.'],
- ['Move power',p,'Damage is directly proportional to power. For skills, Frostbite adds 10 per stack and Charge Up adds 40.'],
+ ['Move power',c0,'Damage is directly proportional to power. For skills, Charge Up adds 40, and Frostbite adds 10 per stack to every hit.'],
  ['Attack Level',f2(atkF(aL)),'Each level above 0 adds 20%. Levels below 0 lower it, down to half at -5. Critical hits ignore levels below 0.'],
  ['Polish',f2(pf),'Doubles basic attacks.'],
- ['Inspire',f2(auto?1:ins),'The Flicker Skill. The next skill does 1.8x damage. Basic attacks are not changed.'],
+ ['Inspire',f2(c0?cI/c0:1),'The Flicker Skill. The next skill does 80% more damage. That adds up with the skill\'s own bonus and leaves out the power from Frostbite. Basic attacks are not changed.'],
  ['Boss factor',f2(bf),'A boss grows by the same level rule as your Lumis, times 100 and cut to a whole number. Damage is divided by that. Level 140 is 1. Higher levels are lower.'],
  ['Defense Level',f2(df(e,ig)),`${e} ${e===1?'drop':'drops'} at the hit${own?', counting the one this move adds':''}. Each drop adds 20% of the no-drop damage, up to 5 drops. Boosts on the boss cancel drops first, then each adds 20% defense. Critical hits and Armor Break ignore boosts.`],
  ['Own type',f2(sE),'1.25x when the move\'s type is one of the Lumi\'s types.'],
  ['Type matchup',f2(ty),'1.6x when strong, 0.625x when resisted. For a boss with two types, both are multiplied.'],
  ...(SE[mId]?[['Skill condition',pl?f2(all[d]/pl):'-',SE[mId].h]]:[]),
- ...(on?[['Trait',p?f2(pl/(u.base*p*bf*df(e,ig)*atkF(aL)*pf*(auto?1:ins)*sE*ty*bon*cb*w*fw)):'-','What the trait adds beyond the levels, drops and own type bonus shown above. Its crit rate is not in the estimate.']]:[]),
+ ...(on?[['Trait',p?f2(pl/(u.base*cI*bf*df(e,ig)*atkF(aL)*pf*mk*sE*ty*bon*cb*w*fw)):'-','What the trait adds beyond the levels, drops and own type bonus shown above. Its crit rate is not in the estimate.']]:[]),
+ ...(mk!==1?[['Claw Marks and Hoop Curse',f2(mk),'Each Frost Claw Mark adds 3% to skills and each Umbral Claw Mark 5% to basic attacks. Each Hoop Curse stack adds 3% to basic attacks, up to 10 stacks.']]:[]),
  ['Star bonus',f2(sx),'10% per star. Holo and Royal Lumis start at 20%, Aura Lumis at 40%. 50% means 1.5x.'+(b==='lupilfer'?' Lupilfer - Debuff takes 20 points off this bonus.':'')],
  ['Extra damage',f2(xb),'The extra damage % from Advanced Settings.'],
  ['Cabinet bonus',f2(cb),'The damage dealt bonus from your Flicker Cabinet. It applies to every Lumi.'],
@@ -704,9 +720,9 @@ function draw(){
  if(b==='ice'&&(bl<155||bl>195))q.push('Rimedeer was only measured from level 155 to 195.');
  if(b==='level')q.push('This assumes the boss follows the same level rule as Sundoll, Barcrow and Rimedeer.'+(bl<60||bl>195?' This level is outside the measured range of 60 to 195.':''));
  $('warn').textContent=q.join(' ');
- const list=moves().slice(0,-1).map((m,i)=>{const mt=m[2]||'Normal',o=/^Dragon Rage/.test(m[0])?1:0;const q=pw(m[1],!i);const id=i?mid(i):'',ty=id&&sfx(id,fxOf(false,id)).ty||mt;return [i,m[0],q,ty,full(q,!i,ty,eff(ty,ds),d+o,ab(m[0]),false,false,id)]}).sort((p,q)=>q[4]-p[4]);
+ const list=moves().slice(0,-1).map((m,i)=>{const mt=m[2]||'Normal',o=/^Dragon Rage/.test(m[0])?1:0;const q=pw(m[1],!i);const id=i?mid(i):'',ty=id&&sfx(id,fxOf(false,id)).ty||mt;return [i,m[0],i?core(q,id,{},1):q,ty,full(q,!i,ty,eff(ty,ds),d+o,ab(m[0]),false,false,id)]}).sort((p,q)=>q[4]-p[4]);
  const sel=$('move').value,cu=String(moves().length-1),pick=(v,t)=>`<input type="radio" name="mvp" value="${v}" aria-label="${E(t)}"${sel===String(v)?' checked':''}>`,had=document.activeElement?.name==='mvp';
- $('mv').innerHTML=list.map(m=>`<tr${sel===String(m[0])?' class="on"':''}><td><div class="mvn">${pick(m[0],m[1])}<button type="button" class="lk" data-move="${m[0]}">${+m[0]?ico(mid(m[0])):''}${m[1]}</button>${el(m[3])}</div></td><td>${m[2]}</td><td>${fmt(m[4])}</td></tr>`).join('')+`<tr${sel===cu?' class="on"':''}><td><div class="mvn">${pick(cu,'Custom move')}Custom move</div></td><td>${sel===cu?p:'-'}</td><td>${sel===cu?fmt(all[d]):'-'}</td></tr>`;
+ $('mv').innerHTML=list.map(m=>`<tr${sel===String(m[0])?' class="on"':''}><td><div class="mvn">${pick(m[0],m[1])}<button type="button" class="lk" data-move="${m[0]}">${+m[0]?ico(mid(m[0])):''}${m[1]}</button>${el(m[3])}</div></td><td>${m[2]}</td><td>${fmt(m[4])}</td></tr>`).join('')+`<tr${sel===cu?' class="on"':''}><td><div class="mvn">${pick(cu,'Custom move')}Custom move</div></td><td>${sel===cu?c0:'-'}</td><td>${sel===cu?fmt(all[d]):'-'}</td></tr>`;
  if(had)document.querySelector('[name=mvp]:checked')?.focus({preventScroll:true});
  $('pbox').hidden=!(sel===cu||sel==='0'&&(!x[4]||S.auto[s]));
  const red=(1-cab.rd/100)*Math.max(0,2-sx)*Math.max(0,1-n('lred')/100)*atkF(n('bal'))*defF(-lim(n('dfl')+(X.dl||0)))*(X.tk||1)/u.D,me=x[1];
@@ -747,7 +763,7 @@ function drawDb(){
  $('dbl').textContent=lv;$('cnt').textContent=r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}`:'No Lumi matches. Try a shorter name or another type.';
  $('dbt').innerHTML=r.map(([s,B,h])=>{const x=DB[s],I=x[7],m=auto(s),bad=B.some(q=>!(q>1)),le=learns(s);return `<tr${s===cur?' class="on"':''}><td>${pic(s,'sm')}</td><td><button type="button" class="lk" data-lumi="${s}">${x[0]}</button></td><td>${els(x[1])||'?'}</td><td>${I.y||'?'}</td><td>${I.o?`<span class="tag">${E(reg(s))}</span>`:'?'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</td><td data-l="Atk">${bad?'?':B[0]}</td><td data-l="Def">${bad?'?':B[1]}</td><td data-l="HP">${bad?'?':B[2]}</td><td data-l="Work">${I.W||'?'}</td><td data-l="Basic Attack">${hasA(s)?`<div class="ba">${el(m[1])}<span><b>${m[0]} power</b><br>${I.i?`every ${I.i}s`:'interval ?'}, ${I.e||'?'} regen</span></div>`:'?'}</td><td>${I.t?`<strong>${E(I.t[0])}</strong>: ${E(I.t[1])}`:'?'}</td><td data-l="Exclusive Skill">${I.s?`${skl(I.k,I.s[0])}<div class="ba">${SK[I.k][1]==='?'?'':el(SK[I.k][1])}<span><b>${kPow(SK[I.k])} power</b><br>${SK[I.k][3]==='None'?'no cost':SK[I.k][3]?'costs '+E(SK[I.k][3]):'cost ?'}</span></div>`:'?'}</td><td>${le?le.map(m=>skl(slug(m[0]),m[0])).join(', '):'?'}</td><td data-l="Hit Strength">${bad?'?':fmt(h)}</td></tr>`}).join('');
 }
-const GLOB=['move','power','mtype','own','boss','blv','b1','b2','cd','cp','ct','cn','mu','wx','fd','atl','dfl','bal','bdl','fbs','fbu','chg','pol','fk','ca','cdf','chp','cdm','crd','sa','sd','sh'];
+const GLOB=['move','power','mtype','own','boss','blv','b1','b2','cd','cp','ct','cn','mu','wx','fd','atl','dfl','bal','bdl','fbs','fbu','fcm','ucm','hcs','chg','pol','fk','ca','cdf','chp','cdm','crd','sa','sd','sh'];
 const get=e=>e.type==='checkbox'?e.checked:e.value;
 if(S.g&&DB[S.g.lumi])cur=S.g.lumi;setLumi();
 // a Cabinet that was never changed on this device moves to the newest reading
@@ -1157,12 +1173,8 @@ const G=[
 ['Skills that spend all SP','Damage and Flicker energy at each SP amount.',['luna-magic','poker-phantom','cheers','ketchup','tomato-juice']],
 ['Avalanche','Its hits with three or more kinds of debuff on the boss.',['avalanche']],
 ['Skills that grow with Flicker Skill uses','Damage gained per use.',['starfall','petalfall-dance']],
-['Claw Marks','What a mark does is not known yet, so it is not counted. The text on its icon should show it.',['lynxling','lynxtal','lynxtal-variant']],
 ['Card Dealer','Whether a boss counts as having full HP.',['card-dealer']],
 ['Boss attack speed','How often each boss uses its basic attack.'],
-['Frostbite on several hits','Whether every hit gets the extra power, as it does for Avalanche.',['deadly-claw','feather-knife','one-empire','spinning-iceblade']],
-['Skills with a fixed number of hits','Whether the listed power is for one hit or for all of them.',['ice-shards','hail','maple-dart']],
-['Enhanced skills','Whether the bonus comes on top of Inspire.',['rainbow-missile','lucky-slam']],
 ['Damage traits','Each needs a Lumi at level 10 with the ascension.',['zoricate','raztrich','infernadra','wukong-dogdon','shriegon']],
 ['Flicker energy traits','Each needs a Lumi at level 10 with the ascension.',['squitails','geniphant']],
 ['Flicker energy skill','Should give 10 extra Flicker energy.',['starry-dream']]];
