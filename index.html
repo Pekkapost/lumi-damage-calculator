@@ -223,7 +223,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <div class="scroll"><table class="hit"><thead><tr><th>Hit</th><th>Estimate</th><th>Actual</th><th>Off By</th></tr></thead><tbody id="hits"></tbody></table></div>
 </details>
 <details><summary>What Is Still A Guess</summary>
-<p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below -4, the boss's Attack Level, your Defense Level other than -1, boss defense boosts, Armor Break, Charge Up, Polish, Nightfall, Rain, every field, every trait except Charigon's, Emperor Dogdon's, Muscletiger's, Glaivedrake's and Thornbloom's, and every skill condition whose box does not say it was seen in a fight. The bonus from Claw Marks also follows the text only. Frostbite adding its power to every hit was seen with Avalanche and Sleigh Bell Echo.</p>
+<p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below -4, the boss's Attack Level, your Defense Level other than -1, boss defense boosts, Armor Break, Charge Up, Polish, Nightfall, Rain, every field, and every skill condition whose box does not say it was seen in a fight. Traits are taken to work as their text says. Frostbite adding its power to every hit was seen with Avalanche and Sleigh Bell Echo.</p>
 </details>
 </section>
 </div>
@@ -261,8 +261,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <p>You start with one Flicker Skill and get another for every 30 Flicker energy. A skill gives as much energy as the SP you pay for it, plus any bonus from the skill or trait. Inspire goes on the strongest hits. Exert gives a free exclusive skill for 8% of max HP for each SP, and needs 5 basic attacks by that Lumi since its last Exertion Skill.</p>
 <p>A Lumi carries its exclusive skill and one learnable skill. Teams share the SP, the Flicker energy and one kind of Flicker Skill. The first switch is possible from the start and the next ones every 12 seconds, or right after a skill that resets the wait. Weather, fields, Defense drops and debuffs on the boss stay when you switch. Two Lumis of the same kind, such as a Lumi and its Variant, cannot be in one team.</p>
 <p>Damage is an average that includes crits, with a crit rate of 5% plus what traits and skills add. A chance or a random number of hits counts as its average. Burn and Poisoned damage is in the total but not in the timeline.</p>
-<p>Lumis whose trait cannot raise damage are left out, and so are Lumis with a trait or skill that nobody has tested and whose text is not clear. "Untested" means that a trait or skill is counted by its in-game text only.</p>
-<p>Glacirin's trait is the biggest open point. By its text it gives Flicker energy for every Frostbite, also from the bench, and that has not been seen in a fight. You can leave Glacirin out above.</p>
+<p>Lumis whose trait cannot raise damage are left out, and so are Lumis whose trait or skill has a text that is not clear. "Untested" means that a trait or skill is counted by its in-game text only.</p>
 <p>"One skill use" and "Damage per SP" compare single skills without a fight. They leave out weather, debuffs and boosts from earlier moves.</p>
 </details>
 </section>
@@ -1085,8 +1084,7 @@ const G=[
 ['Skills that grow with Flicker Skill uses','Damage gained per use.',['starfall','petalfall-dance']],
 ['Card Dealer','Whether a boss counts as having full HP.',['card-dealer']],
 ['Melee skills','Which skills count as melee for the Carefree trait.',['mudhorn','rhiniron']],
-['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']],
-['Damage traits','Each needs a Lumi at level 10 with the ascension.',['zoricate','raztrich','shriegon']]];
+['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']]];
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${TC(h)}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${TC(h)}</h2>`).join('');
 const TB=[1,4,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0)};
