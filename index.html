@@ -411,7 +411,7 @@ trait('cupony tubsteed tubtrotter',{l:'Its HP',o:['Above 50%','Below 50%'],h:'Ta
 trait('sunbelle sundoll sunymph',{h:'Takes 15% less damage in Harsh Sunlight.',f:(c,x)=>({tk:x.w==='sun'?.85:1})});
 trait('barcrow kycrow ohmcrow pycrow rodcrow',{l:'Training stacks',o:3,h:'Each strong skill gives a stack. The third adds 50% crit rate. The second adds 10% Pierce, which only hits benched enemies.',f:c=>({crit:c>2?.5:0})});
 trait('monk-rootie-steed-holo',{l:'First skill hit since it entered',o:NY,h:'The first skill that hits it does half damage.',f:c=>({tks:c?.5:1})});
-trait('emperor-dogdon',{l:'Types on your team',o:6,d:1,h:'+20% power on its exclusive skill for each type on the team, its own included. Seen in a fight.',f:(c,x)=>({pw:x.ex?1+.2*c:1})});
+trait('emperor-dogdon',{l:'Types on your team',o:6,d:1,h:'+20% power on its exclusive skill for each type on the team, its own included. Frostbite\'s power is not raised. Seen in a fight.',f:(c,x)=>({pw:x.ex?1+.2*c:1})});
 trait('gray-sharkitty',{l:'Carries Cat Treats',o:NY,d:1,h:'+1 Attack Level on entry, and +15% damage while it has Cat Treats. It starts with 4 and each basic attack uses one.',f:c=>({al:1,m:c?1.15:1})});
 trait('otterblade otterblue ottermet otterpink ottersteel',{l:'Otters alive on your team',o:['1, only itself','2','3'],h:'+5% damage for each Otter. That it counts itself is not checked.',f:c=>({m:1.05+.05*c})});
 trait('leafkat',{l:'Leeched on the boss',o:['No','Yes, 1 Grass Lumi on the team','Yes, 2 Grass Lumis','Yes, 3 Grass Lumis'],d:1,h:'+30% crit rate against a boss with Leeched, and 10% more for each other Grass Lumi on the team.',f:c=>({crit:c?.2+.1*c:0})});
@@ -676,12 +676,12 @@ function draw(){
   // Claw Marks and Hoop Curse help the whole team: skills, then basic attacks
   const cnt=i=>Math.max(0,n(i)||0),mkS=1+.03*cnt('fcm'),mkA=(1+.05*cnt('ucm'))*(1+.03*Math.min(10,cnt('hcs')));
   // a skill's power with its hits, own bonus and Inspire. The two bonuses add up, and Frostbite is added to every hit after them
-  const core=(P,i,Y,I)=>P?(Y.n??1)*((P-add)*(Y.pm??1)+(Y.p||0)+add)*((Y.m??1)+I-1)+10*Math.min(5,fst+($('fbs').disabled?0:Y.fb||0))*(Y.fh??(Y.n??1)*(FH[i]||1)):0;
+  const core=(P,i,Y,I,t=1)=>P&&t?t*(Y.n??1)*((P-add)*(Y.pm??1)+(Y.p||0)+add)*((Y.m??1)+I-1)+10*Math.min(5,fst+($('fbs').disabled?0:Y.fb||0))*(Y.fh??(Y.n??1)*(FH[i]||1)):0;
   // one move with the trait counted: power, is it the basic attack, type, matchup, drops at the hit, ignores boosts, critical
   // i: the skill, for its own condition. plain: without that condition
   const full=(P,a,q,tm,d,g,cr,ni,i='',plain)=>{const X=fxOf(a,i),Y=plain?{}:sfx(i,X),A=lim(lvA(X)+(Y.al||0)),k=u.base*bf*df(lvD(X,d),g||cr)*atkF(cr?Math.max(0,A):A)*bon*cb*(X.m||1),one=(P,q,m)=>P*k*(X.st||st(q))*m*wxF(q,sun,b)*fdF(q,fd);
    const sum=L=>(L||[]).reduce((v,[P,q])=>v+one(P,q,eff(q,ds)),0),I=ni?1:ins;
-   return a?(one(P*(po?2:1)*(X.pw??1),q,tm)+sum(X.ex))*mkA*(cr?X.cx||1.5:1):(one((ni?P:core(P,i,Y,I))*(X.pw??1),q,tm)*(ni?1:mkS)+sum(X.ex)+sum(Y.ex)*I)*(cr?X.cx||1.5:1)};
+   return a?(one(P*(po?2:1)*(X.pw??1),q,tm)+sum(X.ex))*mkA*(cr?X.cx||1.5:1):(one(ni?P*(X.pw??1):core(P,i,Y,I,X.pw??1),q,tm)*(ni?1:mkS)+sum(X.ex)+sum(Y.ex)*I)*(cr?X.cx||1.5:1)};
   const at=d=>full(p,auto,t,ty,d+own,ig,false,false,mId),X=fxOf(auto,mId),Y=sfx(mId,X),aL=lvA(X),dE=lvD(X,d0()+own),sE=X.st||st(t);function d0(){return [0,1,2,3,4,5].find(i=>$('d'+i).checked)??0}
  const all=[0,1,2,3,4,5].map(at),top=Math.max(...all,1),d=d0(),e=dE,cv=full(p,auto,t,ty,d+own,true,true,false,mId),pl=full(p,auto,t,ty,d+own,ig,false,false,mId,1);
  all.forEach((v,i)=>{$('w'+i).textContent=fmt(v);$('w'+i).style.width=Math.max(28,v/top*100)+'%'});
