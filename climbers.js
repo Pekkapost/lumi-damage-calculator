@@ -87,13 +87,14 @@ const learnable=s=>(DB[s][7].l||[]).map(slug).filter(i=>SK[i]&&!skill(i).skip);
 const BLANK={a:0,d:0,bu:0,po:0,pa:0,le:0,fr:0,as:0,st:0,wet:0,sw:0,sh:0,tl:0,shd:0,ins:0,ex:0,enh:0,chg:0,pol:0,ns:0,nt:0,nb:0,nbs:0,nx:5,hs:0,tb:0,ent:0,fate:0,rev:1,low:0,alt:0,str:0,wg:0,cat:0,once:0,paid:0,last:'',glow:0,glown:0};
 // o: {s, lv, stars, up, dn, k: learned skill, mine, cab, b: base stats, a: basic attack, ex: exclusive skill}. The enemy has no Cabinet and no nature
 const none={a:0,d:0,h:0,sa:0,sd:0,sh:0,dm:0,rd:0};
+// weak: enemies on normal stages have stats lower by this factor, and damage lower by its square (seen)
 // what a Season Lumi deals and takes in Season, compared with any other. Given by a player, not checked in a fight yet
 const SEASON=[1.2,.8];
 // keep: the part of damage based on Max HP that is left after Steadfast
-const make=o=>{const x=DB[o.s],I=x[7],lv=Math.max(1,o.lv),b=(o.b||x[2]).map(q=>o.weak?q/FOE.weaker:q),u=unit({lv,asc:lv===10,up:o.up||'',dn:o.dn||'',b,cab:o.mine?o.cab:none}),a=o.a||[x[3][0],x[3][1],I.i,I.e];
+const make=o=>{const x=DB[o.s],I=x[7],lv=Math.max(1,o.lv),b=(o.b||x[2]).map(q=>q/(o.weak||1)),u=unit({lv,asc:lv===10,up:o.up||'',dn:o.dn||'',b,cab:o.mine?o.cab:none}),a=o.a||[x[3][0],x[3][1],I.i,I.e];
  // the page's formula, before it is divided by the target's Defense
- const f={s:o.s,name:x[0],ty:x[1],b,H:u.H,D:u.D,pow:8/3*u.g*u.ga*u.rd*u.rh/(o.weak?FOE.weaker:1),star:starB(o.s,o.stars)/100,dm:o.mine?1+o.cab.dm/100:1,rd:o.mine?1-o.cab.rd/100:1,ap:a[0],at:a[1],iv:a[2],rg:a[3],k:[o.ex||SK0(o.s),o.k?skill(o.k):null].filter(k=>k&&!k.skip),lk:o.k||'',
-  t:lv>=10?TRC(o.s):null,q:lv>=10?o.s:'',fia:FIA.has(o.s),otter:o.s.startsWith('otter'),date:/^(super-peach|big-bad-goma|little-red-peach)$/.test(o.s),mine:!!o.mine,keep:1-(o.stead||0)};
+ const f={s:o.s,name:x[0],ty:x[1],b,H:u.H,D:u.D,pow:8/3*u.g*u.ga*u.rd*u.rh/(o.weak||1),star:starB(o.s,o.stars)/100,dm:o.mine?1+o.cab.dm/100:1,rd:o.mine?1-o.cab.rd/100:1,ap:a[0],at:a[1],iv:a[2],rg:a[3],k:[o.ex||SK0(o.s),o.k?skill(o.k):null].filter(k=>k&&!k.skip),lk:o.k||'',
+  t:lv>=10?TRC(o.s):null,q:lv>=10?o.s:'',fia:FIA.has(o.s),otter:o.s.startsWith('otter'),date:/^(super-peach|big-bad-goma|little-red-peach)$/.test(o.s),mine:!!o.mine,keep:1-(o.stead||0),bare:!!o.bare};
  if(o.season){f.dm*=SEASON[0];f.rd*=SEASON[1]}
  f.st={};for(const t of P.T)f.st[t]=f.ty.includes(t)?1.25:1;return f};
 const fresh=f=>({...BLANK,f,s:f.s,q:f.q,ty:f.ty,H:f.H,hp:f.H,fia:f.fia,otter:f.otter,date:f.date,n1:{},n2:{}});
@@ -160,7 +161,7 @@ const nextFoe=(g,L)=>{const a=g.z[1].at;return L.find(j=>j>a)??L[0]};
 const fit=(g,j)=>{const u=g.z[0].m[j],v=front(g,1);return share(u)*(ef(u.f.k[0]?.ty||u.f.at,v)/Math.max(.4,ef(v.f.k[0]?.ty||v.f.at,u)))};
 const bestIn=(g,L)=>L.reduce((a,b)=>fit(g,b)>fit(g,a)+1e-9?b:a);
 const hurt=(g,i,v,d,by)=>{if(!(d>0)||v.hp<=0)return;const was=share(v);v.hp-=d;const now=share(v),q=v.q;
- if(v.hp>0){if(i&&!v.shd&&now<=FOE.shieldAt&&v===front(g,1)){v.shd=1;if(g.z[1].fc>0&&!FOE.noShield(q)){g.z[1].fc--;v.sh=1;g.since=g.t;blessed(v);say(g,1,'flick',v,{id:'Shield'})}}if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
+ if(v.hp>0){if(i&&!v.shd&&now<=FOE.shieldAt&&v===front(g,1)&&!v.f.bare&&!(g.ans&&g.t>=g.z[1].sw&&FOE.answer(g)>=0)){v.shd=1;if(g.z[1].fc>0&&!FOE.noShield(q)){g.z[1].fc--;v.sh=1;g.since=g.t;blessed(v);say(g,1,'flick',v,{id:'Shield'})}}if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
   if(q==='sandy-sujen')for(const l of [.85,.7,.55,.4,.25])if(was>=l&&now<l)flick(g,g.z[i],8);const p=now<.5&&g.z[i].m.find(x=>x.q==='psykat'&&x.rev);if(p){p.rev=0;heal(v,.3);if(by)put(g,1-i,by,'as',1)}}
  else{const F=FATE[q];if(F&&v.fate>=F[0]){v.fate=0;v.hp=F[2]*v.H;say(g,i,'back',v)}else if(q==='zhu-que'&&v.rev){v.rev=0;v.hp=Math.min(1,.4+.04*g.z[i].m.reduce((s,x)=>s+x.bu,0))*v.H;say(g,i,'back',v)}else if(q==='puncheroo-variant'&&v.rev){v.rev=0;v.hp=.1*v.H;say(g,i,'back',v)}}};
 // takes fainted Lumis off the field and brings in the next ones
@@ -224,7 +225,7 @@ const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);
  if(k.die)u.hp=0;settle(g);if(g.over)return;
  if(k.push&&!sh&&v.hp>0&&front(g,1-i)===v)turnIn(g,1-i,null,'sent off');
  // a Shield stops the whole skill, so its user stays (seen with Round Trip)
- if(k.out&&!sh&&u.hp>0&&front(g,i)===u&&(k.id!=='star-wand'||(u.n2[k.id]||0)<3)){if(k.pass)z.nxt={...z.nxt,a:u.a,d:u.d};if(k.nxt)z.nxt={...z.nxt,...k.nxt};if(k.id==='relay'){z.nxt={...z.nxt,sw:u.sw};u.sw=0}if(i&&FOE.returns(u.s)&&g.t-u.tin<.5){leave(g,1);enter(g,1,z.at,0,'left')}else turnIn(g,i,g.go,'left');g.go=null}settle(g);rush(g)};
+ if(k.out&&!sh&&u.hp>0&&front(g,i)===u&&(k.id!=='star-wand'||(u.n2[k.id]||0)<3)){if(k.pass)z.nxt={...z.nxt,a:u.a,d:u.d};if(k.nxt)z.nxt={...z.nxt,...k.nxt};if(k.id==='relay'){z.nxt={...z.nxt,sw:u.sw};u.sw=0}if(i&&FOE.returns(u.s)&&g.t-u.tin<.5){leave(g,1);enter(g,1,z.at,0,'left')}else turnIn(g,i,g.go,'left');if(i)z.sw=g.t+FOE.wait;g.go=null}settle(g);rush(g)};
 const gap=u=>u.f.iv/Math.max(.5,1+.1*(u.sw-u.pa));
 const basic=(g,i)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);const d=dmg(g,i,u,v,null),q=u.q;say(g,i,'basic',u);hurt(g,1-i,v,d,u);
  // Burn hurts when hit by a basic attack, Leeched heals the attacker, Poisoned hurts when attacking
@@ -257,22 +258,23 @@ const policy=(g,o)=>{for(let n=0;n<5&&!g.over&&ready(g)<=g.t+1e-6;n++){const z=g
   if(quick){cast(g,0,quick);continue}if(!can(g,0,u,k)||k.spend&&g.z[0].sp<Math.min(k.spend,9.5)-.01&&k.id!=='ketchup')return;cast(g,0,k)}};
 // ---- how the enemy plays, as read from fights. Each rule is its own entry, so new ones and exceptions are easy to add ----
 const FOE={
- // seen: it uses a skill as soon as it has the SP, and never saves. Guess: of two it can pay for, it takes the stronger one
- pick(g){const u=front(g,1),v=front(g,0);let best=null,b=-1;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const d=dmg(g,1,u,v,k);if(d>b){b=d;best=k}}return best},
- // estimate that fits 13 of 14 switches: a moment after you switch, or after it came in for a fainted one, it leaves if your Lumi resists it
- // and a benched one has a better type multiplier against yours and also a better balance: that multiplier divided by what your basic attack type does to it.
- // The best multiplier comes in. Ties go by team order, HP does not matter
- answer(g){const v=front(g,0),u=front(g,1),z=g.z[1],bal=x=>vs(x,v)/ef(v.f.at,x),now=vs(u,v);let j=-1,b=now;if(now>=1)return j;for(const k of alive(g,1)){const m=z.m[k],x=vs(m,v);if(x>b+1e-9&&bal(m)>bal(u)+1e-9){b=x;j=k}}return j},
+ // seen: it uses the cheapest skill it can pay for, at once, and never saves
+ pick(g){const u=front(g,1),v=front(g,0);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const c=cost(g,1,u,k)-dmg(g,1,u,v,k)*1e-9;if(c<b){b=c;best=k}}return best},
+ // estimate that fits 19 of 20 switches: a moment after you switch, or after it came in for a fainted one, it leaves if a benched one is this many steps better.
+ // One step is one 1.6x: how much harder its type hits yours, plus how much less it takes from your basic attack type.
+ // The one that hits hardest comes in. Ties go by team order, HP does not matter
+ steps:2,
+ answer(g){const v=front(g,0),u=front(g,1),z=g.z[1],step=x=>Math.log(vs(x,v)/ef(v.f.at,x))/Math.log(1.6),now=step(u);let j=-1,b=0;for(const k of alive(g,1)){const m=z.m[k],x=vs(m,v);if(step(m)-now>=FOE.steps-1e-6&&x>b+1e-9){b=x;j=k}}return j},
  // seen 9 times: a Lumi in front puts up Shield once it is below this share of its HP. One charge at the start. Guess: one more for so many SP spent
  shieldAt:.7,charge:30,
- // some stages have weaker enemies. In the two that were read, their stats are lower by this factor and their damage by its square
- weaker:1.1,
  // exceptions, by Lumi. These never used Shield
  noShield:is('inferaze searbird shadowbun'),
  // comes back itself when it uses Round Trip right after coming in
  returns:is('searbird'),
  // guess: leaves by itself below half its HP when it has no Shield up
- shy:is('ennefox shadowbun'),
+ shy:is('ennefox'),
+ // guess: hands over to the next one right after its own skill
+ hands:is('radibun shadowbun'),
  // seconds between two swaps of its own
  wait:9.5,
  flees(g){const u=front(g,1),z=g.z[1],v=front(g,0);if(!FOE.shy(u.s)||u.sh||share(u)>=.5||g.t<z.sw)return -1;const L=alive(g,1),m=z.m;return L.length?L.reduce((a,b)=>{const x=vs(m[b],v)-vs(m[a],v);return x>1e-9||x>-1e-9&&share(m[b])>share(m[a])+1e-9?b:a}):-1}};
@@ -281,7 +283,7 @@ const vs=(u,v)=>Math.max(...u.ty.map(t=>ef(t,v))),SLOW=1.5;
 const foeNext=g=>{const u=front(g,1);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||!k.p)continue;const c=cost(g,1,u,k);if(c<b){b=c;best=k}}return best};
 // seen twice: an enemy that comes in after a faint uses its skill at once if it can pay for it, before you can do anything
 const rush=g=>{if(!g.rush)return;g.rush=0;if(!g.over)foeAct(g)};
-const foeAct=g=>{for(let n=0;n<3&&!g.over;n++){const k=FOE.pick(g);if(!k)return;cast(g,1,k)}};
+const foeAct=g=>{for(let n=0;n<3&&!g.over;n++){const k=FOE.pick(g);if(!k)return;const u=front(g,1);cast(g,1,k);if(!g.over&&FOE.hands(u.s)&&u.hp>0&&front(g,1)===u&&g.t>=g.z[1].sw&&alive(g,1).length){turnIn(g,1,null,'fled');g.z[1].sw=g.t+FOE.wait}}};
 // plays on to the end. act: what you do whenever something has happened
 const play=(g,now)=>{const act=x=>{x.idle=ready(x)<=x.t+1e-6;if(x.idle)now(x)};act(g);if(!g.over)foeAct(g);for(let n=0;n<2000&&!g.over;n++){
  // the moment you are ready again, when that is before the next attack
