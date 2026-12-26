@@ -256,7 +256,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <label class="c" id="rdx" hidden><input id="rd" type="checkbox">Detailed Timeline (every basic attack)</label>
 <div class="scroll box" id="rtw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th id="tmn">Team</th><th id="tmh">Score</th><th>Timeline</th></tr></thead><tbody id="tmb"></tbody></table></div>
 <div class="scroll box" id="rsw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh"><table class="rkt"><thead><tr><th>#</th><th>Lumi</th><th>Per SP</th><th>Best Skill</th><th>SP</th><th>Skill Damage</th><th>Basic Attack</th></tr></thead><tbody id="rkb"></tbody></table></div>
-<p class="note" id="rsn">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details.</p>
+<p class="note" id="rsn">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details. Card Dealer is counted as if the boss is at full HP, and does less as the boss loses HP.</p>
 <details><summary>How The Ranking Works</summary>
 <p>Damage in the whole fight and the best teams are calculated ahead of time for the highest boss level, without stars. Other levels and stars change those results by each Lumi's own factor, so the best plan can then be a different one.</p>
 <p>Every fight lasts 1 minute on the fight clock, which stops during skill animations. It starts with 3 SP and holds up to 10. A skill of your Lumi makes the boss start its basic attack again, and your Lumi's next basic attack comes half an interval after the skill. A skill of the boss does not interrupt your Lumi. All of this was seen in fights.</p>
@@ -440,7 +440,7 @@ cond('luna-magic poker-phantom',{l:'SP spent',o:upTo(4,8),h:'+40% damage for eac
 cond('cheers',{l:'SP spent',o:upTo(3,8),h:'1 hit for each SP. Above 3 SP and above 6 SP it first gains 1 Attack Level. Seen in a fight.',f:c=>({n:3+c,al:(c>0)+(c>3)})});
 cond('tomato-juice',{l:'SP spent',o:upTo(3,5),h:'1 hit for each SP. Above 3 SP it first gains 1 Attack Level.',f:c=>({n:3+c,al:+(c>0)})});
 cond('ketchup',{l:'SP spent',o:upTo(3,5),h:'Above 3 SP it first gains 1 Attack Level.',f:c=>({al:+(c>0)})});
-cond('card-dealer',{l:'Boss HP',o:['Below 50%','Full'],h:'Up to +100% damage at full HP. The steps between are not known, nor whether a Boss Challenge boss counts as full.',f:c=>({m:1+c})});
+cond('card-dealer',{h:'Counted as if the boss is at full HP, for +100% damage. It does less as the boss loses HP.',f:()=>({m:2})});
 cond('card-dealer-variant',{l:'Times it entered',o:upTo(1,5),h:'+10/30/50/70/100% damage on the 1st to 5th entry.',f:c=>({m:1+[.1,.3,.5,.7,1][c]})});
 cond('latte-raid',{h:'66 power. It stayed the same from start to end of a test fight, whatever its text says about HP lost. A boss that has lost much of its HP was not seen.',f:()=>({m:1.1})});
 cond('deadly-claw',{l:'Swift on the Lumi',o:5,h:'A sure crit from 3 stacks, and a second hit at 5.',f:c=>({n:c>4?2:1,crit:c>2?1:0})});
@@ -829,7 +829,7 @@ const DROP1=new Set(['ahhh','born-from-fire','bursting-fireball','dogdon-uppercu
  // skills that count as melee or ranged for a trait, going by their description
  MELEE=new Set(['rhino-rush','armored-horn','double-edge','healing-strike']),RANGED=new Set(['echo','splashy-water-orb','ice-shards','pray-for-rain']),
  // skills whose condition the fight keeps track of
- KNOWN_IF=new Set(['aqua-jet','avalanche','blazing-inferno','blooming-flowers','deadly-claw','deadly-claw-variant','dying-fire','end-of-all','entrenched','feather-knife','fireblade-assault','flashing-scythe','flashing-scythe-variant','flashing-ufo','flying-lick','flying-scythe','fruit-rush','thorn-charge','thorn-charge-variant','head-smash','hellfire','homing-torpedo','lightning-raid','lily-bloom','nine-toothed-rake','card-dealer-variant','one-empire','petal-vortex','petal-vortex-variant','snuffle-water-gun','steel-claw-strike','thorns-cage','thunderclap','tidal-force','tidal-force-variant','uphill-fight','vine-grip','water-bullet','water-shot','water-cannon','water-cannon-variant']),
+ KNOWN_IF=new Set(['aqua-jet','avalanche','blazing-inferno','blooming-flowers','deadly-claw','deadly-claw-variant','dying-fire','end-of-all','entrenched','feather-knife','fireblade-assault','flashing-scythe','flashing-scythe-variant','flashing-ufo','flying-lick','flying-scythe','fruit-rush','thorn-charge','thorn-charge-variant','head-smash','hellfire','homing-torpedo','lightning-raid','lily-bloom','nine-toothed-rake','card-dealer','card-dealer-variant','one-empire','petal-vortex','petal-vortex-variant','snuffle-water-gun','steel-claw-strike','thorns-cage','thunderclap','tidal-force','tidal-force-variant','uphill-fight','vine-grip','water-bullet','water-shot','water-cannon','water-cannon-variant']),
  // Flicker energy a skill adds on top of the SP paid for it, and skills that change with the number of Flicker Skills used
  FLE={'generous-gift':5,'sujen-double-punch':5,'starry-dream':10},FLU=new Set(['starfall','petalfall-dance','gleaming-rainbow','milky-way','rainbow-convergence','hydroblast']),
  GONE=/Available when|turns defeated|User leaves|and leaves(?! (Glimmerlight|Prismatic|Glowfire))|then leaves|User to leave/,
@@ -892,7 +892,7 @@ const ranked=o=>{o=cold(o);const LOCK=o.b==='lupilfer',SHOUT=o.b==='screamhog',c
      case 'steel-claw-strike':return 1+.2*SW();case 'homing-torpedo':return 1+.1*SW();case 'feather-knife':return 1+Math.min(3,Math.floor(SW()));case 'deadly-claw':return SW()>=5?2:1;case 'deadly-claw-variant':return SW()>=4?2:1;
      case 'water-bullet':return 1+Math.min(1.8,.06*bn);case 'water-shot':return 1+Math.min(2.4,.08*bn);case 'water-cannon':return 1+Math.min(3,.1*bn);case 'water-cannon-variant':return 1+Math.min(3.6,.12*bn);case 'uphill-fight':return 1+.2*Math.max(0,A);case 'head-smash':return A>=4?2:1;
      case 'flashing-scythe':return first?1.5:1;case 'flashing-scythe-variant':case 'flying-scythe':return first?1.25:1;case 'nine-toothed-rake':return c%2?3.5:1;
-     case 'card-dealer-variant':return 1+[.1,.3,.5,.7,1][Math.min(5,en)-1];case 'one-empire':return 1+(TM.fia||1);
+     case 'card-dealer':return 2;case 'card-dealer-variant':return 1+[.1,.3,.5,.7,1][Math.min(5,en)-1];case 'one-empire':return 1+(TM.fia||1);
      // 2 hits, 3 in Snow
      case 'sleigh-bell-echo':case 'sleigh-bell-echo-variant':case 'swaying-pine':return W==='snow'?1.5:1}
      return 1};
@@ -1112,7 +1112,6 @@ const G=[
 ['Where to get them'],
 ['No "Obtained from" tag','How to get these is not recorded.',by(I=>['Variant','Holo','Aura','Royal'].includes(I.y)&&!I.w),1],
 ['Still to test'],
-['Card Dealer','Whether a boss counts as having full HP.',['card-dealer']],
 ['Melee skills','Which skills count as melee for the Carefree trait.',['mudhorn','rhiniron']],
 ['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']]];
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
