@@ -1,5 +1,879 @@
 [
  {
+  "name": "Barcrow",
+  "mode": "Boss Challenge",
+  "types": [
+   "Brawler"
+  ],
+  "levels": [
+   60,
+   100,
+   140
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Training",
+    "text": "When a skill deals counter DMG, all allied Lumi (field + bench) gain 1 stack(s) of Training."
+   }
+  ],
+  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
+  "basic_attack": {
+   "type": "Brawler",
+   "power": null
+  },
+  "skills": [
+   {
+    "name": "Swift Strike",
+    "type": "Steel",
+    "power": 50,
+    "sp": 4,
+    "text": "Attacks target enemy Lumi. User gains 1 stack(s) of Swift."
+   },
+   {
+    "name": "Warm Up",
+    "type": "Brawler",
+    "power": 0,
+    "sp": 3,
+    "text": "Increases User's Attack Level by 2."
+   },
+   {
+    "name": "Focus Blast",
+    "type": "Brawler",
+    "power": 70,
+    "sp": 5,
+    "text": "Unleashes a gas bomb at target enemy Lumi. When User's Attack Level is above 0, each level reduces SP cost by 1. Reduces User's Attack Level by 1 after use."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Cheruryn - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Raztrich - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cheruryn",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cherubud",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Babyshell",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Girlshell",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rodcrow",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Raztrich",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Garwing",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Garlet",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cheruryndra",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Prismfly - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Emperor Dogdon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lipu",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dogdon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sujen",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Holo",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rootie",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pigsy Lipu",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sandy Sujen",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Wukong Dogdon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Monk Rootie & Steed Holo",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Imp Lipu",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": null,
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "expired; challenge button still active"
+  },
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 17956,
+    "crit": false,
+    "matchup_mark": "down",
+    "boss_level": 140,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 461,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 140,
+    "move": "basic attack",
+    "move_type": "Brawler",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 692,
+    "crit": true,
+    "matchup_mark": "up",
+    "boss_level": 140,
+    "move": "basic attack",
+    "move_type": "Brawler",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1442,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 140,
+    "move": "Swift Strike",
+    "move_type": "Steel",
+    "power": 50,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-24 04:10 Pacific",
+   "flicker_cabinet": {
+    "atk": 5205,
+    "def": 5987,
+    "hp": 49667,
+    "dmg_dealt_boost_pct": 5.94,
+    "dmg_taken_reduction_pct": 2.64,
+    "season_bonus_pct": 1000,
+    "owned": 38
+   },
+   "season_level": {
+    "level": 249,
+    "atk": 3242,
+    "def": 3241,
+    "hp": 32500
+   }
+  },
+  "picture": null,
+  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
+  "read_on": "2026-12-24",
+  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
+ },
+ {
+  "name": "Meteofly",
+  "mode": "Boss Challenge",
+  "types": [
+   "Psychic",
+   "Flying"
+  ],
+  "levels": [
+   85,
+   125,
+   165
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Star Wish",
+    "text": "Performs a Psychic-type attack at 35 Power on target enemy Lumi upon entry, and makes User fall Asleep. Restores 20% of Max HP to User when Asleep expires."
+   }
+  ],
+  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
+  "basic_attack": {
+   "type": "Psychic",
+   "power": null
+  },
+  "skills": [
+   {
+    "name": "Starchaser",
+    "type": "Psychic",
+    "power": 80,
+    "sp": 6,
+    "text": "Attacks target enemy Lumi. If User is Asleep, increases User's Attack Level by 2 and Defense Level by 2, and removes Asleep."
+   },
+   {
+    "name": "Nightdome",
+    "type": "Psychic",
+    "power": 40,
+    "sp": 5,
+    "text": "Changes weather to Nightfall, attacks all enemy Lumi (field), and applies Asleep to all Lumi on the field."
+   },
+   {
+    "name": "Wind Bullet",
+    "type": "Flying",
+    "power": 55,
+    "sp": 4,
+    "text": "Unleashes a wind bullet at target enemy Lumi, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Stellarion - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Bowlguin - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Batrix",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Nibbat",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Stellarion",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sagittot",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pycrow",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Ohmcrow",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Moonbaa",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Stormhog",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sythbat",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sagittron",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Prismfly - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Emperor Dogdon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lipu",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dogdon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sujen",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Holo",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Rootie",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pigsy Lipu",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sandy Sujen",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Wukong Dogdon",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Monk Rootie & Steed Holo",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Imp Lipu",
+     "bonus": "+100%",
+     "condition": "stated by the user, 2026-12-24",
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": null,
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "expired; challenge button still active"
+  },
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 29598,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "boss Asleep, no level changes",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "dealt",
+    "damage": 21142,
+    "crit": false,
+    "matchup_mark": "up",
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Dark",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": {
+     "boss_attack": 2,
+     "boss_defense": 2
+    },
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1076,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Psychic",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "boss Asleep, no level changes",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 1506,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 165,
+    "move": "basic attack",
+    "move_type": "Psychic",
+    "power": null,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": {
+     "boss_attack": 2,
+     "boss_defense": 2
+    },
+    "note": null,
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   },
+   {
+    "direction": "taken",
+    "damage": 7822,
+    "crit": false,
+    "matchup_mark": null,
+    "boss_level": 165,
+    "move": "Starchaser",
+    "move_type": "Psychic",
+    "power": 80,
+    "defense_drops": 0,
+    "weather": null,
+    "field": null,
+    "level_changes": null,
+    "note": "the use that raised its attack and defense levels by 2; whether the raise counts for this hit is not shown",
+    "lumi": {
+     "team_slot": 1,
+     "name": "Big Bad Goma",
+     "look": "gray cat in wolf hood",
+     "types_shown": [
+      "Dark"
+     ],
+     "rating": 89,
+     "level": 130,
+     "stars": 5,
+     "ascended": null,
+     "nature": "Playful",
+     "base": null,
+     "shown": {
+      "atk": 103,
+      "def": 89,
+      "hp": 98,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down",
+     "upgrade_button": "Ascend"
+    }
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-24 04:10 Pacific",
+   "flicker_cabinet": {
+    "atk": 5205,
+    "def": 5987,
+    "hp": 49667,
+    "dmg_dealt_boost_pct": 5.94,
+    "dmg_taken_reduction_pct": 2.64,
+    "season_bonus_pct": 1000,
+    "owned": 38
+   },
+   "season_level": {
+    "level": 249,
+    "atk": 3242,
+    "def": 3241,
+    "hp": 32500
+   }
+  },
+  "picture": null,
+  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
+  "read_on": "2026-12-24",
+  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
+ },
+ {
   "name": "Sundoll",
   "mode": "Boss Challenge",
   "types": [
@@ -1036,880 +1910,6 @@
      },
      "nature_marks": "HP up, Work down",
      "upgrade_button": "Maxed"
-    }
-   }
-  ],
-  "cabinet": {
-   "read_at": "2026-12-24 04:10 Pacific",
-   "flicker_cabinet": {
-    "atk": 5205,
-    "def": 5987,
-    "hp": 49667,
-    "dmg_dealt_boost_pct": 5.94,
-    "dmg_taken_reduction_pct": 2.64,
-    "season_bonus_pct": 1000,
-    "owned": 38
-   },
-   "season_level": {
-    "level": 249,
-    "atk": 3242,
-    "def": 3241,
-    "hp": 32500
-   }
-  },
-  "picture": null,
-  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
-  "read_on": "2026-12-24",
-  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
- },
- {
-  "name": "Barcrow",
-  "mode": "Boss Challenge",
-  "types": [
-   "Brawler"
-  ],
-  "levels": [
-   60,
-   100,
-   140
-  ],
-  "level_names": [
-   "Starter",
-   "Hard",
-   "League"
-  ],
-  "passives": [
-   {
-    "name": "Training",
-    "text": "When a skill deals counter DMG, all allied Lumi (field + bench) gain 1 stack(s) of Training."
-   }
-  ],
-  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
-  "basic_attack": {
-   "type": "Brawler",
-   "power": null
-  },
-  "skills": [
-   {
-    "name": "Swift Strike",
-    "type": "Steel",
-    "power": 50,
-    "sp": 4,
-    "text": "Attacks target enemy Lumi. User gains 1 stack(s) of Swift."
-   },
-   {
-    "name": "Warm Up",
-    "type": "Brawler",
-    "power": 0,
-    "sp": 3,
-    "text": "Increases User's Attack Level by 2."
-   },
-   {
-    "name": "Focus Blast",
-    "type": "Brawler",
-    "power": 70,
-    "sp": 5,
-    "text": "Unleashes a gas bomb at target enemy Lumi. When User's Attack Level is above 0, each level reduces SP cost by 1. Reduces User's Attack Level by 1 after use."
-   }
-  ],
-  "stats_shown": null,
-  "score_bonus": {
-   "lumis": [
-    {
-     "name": "Cheruryn - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Raztrich - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Cheruryn",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Cherubud",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Babyshell",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Girlshell",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Rodcrow",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Raztrich",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Garwing",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Garlet",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Cheruryndra",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Prismfly - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Glaivedrake - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Komodeon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Crowrax",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Noxcorn",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Lunalarc",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Glacirin",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Inferallion",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Emperor Dogdon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Lipu",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Dogdon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Sujen",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Holo",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Rootie",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Pigsy Lipu",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Sandy Sujen",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Wukong Dogdon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Monk Rootie & Steed Holo",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Imp Lipu",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    }
-   ],
-   "group_rule": null,
-   "raises": "score",
-   "wording": "Deploy the following Lumi for bonus score.",
-   "ends": "expired; challenge button still active"
-  },
-  "test_hits": [
-   {
-    "direction": "dealt",
-    "damage": 17956,
-    "crit": false,
-    "matchup_mark": "down",
-    "boss_level": 140,
-    "move": "basic attack",
-    "move_type": "Dark",
-    "power": null,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": null,
-    "note": null,
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   },
-   {
-    "direction": "taken",
-    "damage": 461,
-    "crit": false,
-    "matchup_mark": "up",
-    "boss_level": 140,
-    "move": "basic attack",
-    "move_type": "Brawler",
-    "power": null,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": null,
-    "note": null,
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   },
-   {
-    "direction": "taken",
-    "damage": 692,
-    "crit": true,
-    "matchup_mark": "up",
-    "boss_level": 140,
-    "move": "basic attack",
-    "move_type": "Brawler",
-    "power": null,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": null,
-    "note": null,
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   },
-   {
-    "direction": "taken",
-    "damage": 1442,
-    "crit": false,
-    "matchup_mark": null,
-    "boss_level": 140,
-    "move": "Swift Strike",
-    "move_type": "Steel",
-    "power": 50,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": null,
-    "note": null,
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   }
-  ],
-  "cabinet": {
-   "read_at": "2026-12-24 04:10 Pacific",
-   "flicker_cabinet": {
-    "atk": 5205,
-    "def": 5987,
-    "hp": 49667,
-    "dmg_dealt_boost_pct": 5.94,
-    "dmg_taken_reduction_pct": 2.64,
-    "season_bonus_pct": 1000,
-    "owned": 38
-   },
-   "season_level": {
-    "level": 249,
-    "atk": 3242,
-    "def": 3241,
-    "hp": 32500
-   }
-  },
-  "picture": null,
-  "source_screen": "Arena > Boss Challenge; score list from the Bonus button; names matched by icon, type and rating to the extracted pictures",
-  "read_on": "2026-12-24",
-  "score_rule_seen": "score = (damage dealt - boss healing) / 10 x (1 + total score bonus). See fight-tests.json, score_rule."
- },
- {
-  "name": "Meteofly",
-  "mode": "Boss Challenge",
-  "types": [
-   "Psychic",
-   "Flying"
-  ],
-  "levels": [
-   85,
-   125,
-   165
-  ],
-  "level_names": [
-   "Starter",
-   "Hard",
-   "League"
-  ],
-  "passives": [
-   {
-    "name": "Star Wish",
-    "text": "Performs a Psychic-type attack at 35 Power on target enemy Lumi upon entry, and makes User fall Asleep. Restores 20% of Max HP to User when Asleep expires."
-   }
-  ],
-  "rules": "Status icons on the boss. Read in full on Rimedeer: Steadfast: \"Max HP-based DMG taken by Boss is reduced by 99.995%.\" Wither: \"Boss HP recovery is reduced by 99.995%.\" The same two icons show on this boss; their text was not opened here. Team of 3 Lumis. Score is determined by the damage dealt.",
-  "basic_attack": {
-   "type": "Psychic",
-   "power": null
-  },
-  "skills": [
-   {
-    "name": "Starchaser",
-    "type": "Psychic",
-    "power": 80,
-    "sp": 6,
-    "text": "Attacks target enemy Lumi. If User is Asleep, increases User's Attack Level by 2 and Defense Level by 2, and removes Asleep."
-   },
-   {
-    "name": "Nightdome",
-    "type": "Psychic",
-    "power": 40,
-    "sp": 5,
-    "text": "Changes weather to Nightfall, attacks all enemy Lumi (field), and applies Asleep to all Lumi on the field."
-   },
-   {
-    "name": "Wind Bullet",
-    "type": "Flying",
-    "power": 55,
-    "sp": 4,
-    "text": "Unleashes a wind bullet at target enemy Lumi, removing 1 stack(s) of Wet and 1 stack(s) of Swift from the target."
-   }
-  ],
-  "stats_shown": null,
-  "score_bonus": {
-   "lumis": [
-    {
-     "name": "Stellarion - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Bowlguin - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Batrix",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Nibbat",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Stellarion",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Sagittot",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Pycrow",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Ohmcrow",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Moonbaa",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Stormhog",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Sythbat",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Sagittron",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Prismfly - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Glaivedrake - Variant",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Komodeon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Crowrax",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Noxcorn",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Lunalarc",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Glacirin",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Inferallion",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Emperor Dogdon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Lipu",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Dogdon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Sujen",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Holo",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Rootie",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Pigsy Lipu",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Sandy Sujen",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Wukong Dogdon",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Monk Rootie & Steed Holo",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Imp Lipu",
-     "bonus": "+100%",
-     "condition": "stated by the user, 2026-12-24",
-     "in_lumi_database": true
-    }
-   ],
-   "group_rule": null,
-   "raises": "score",
-   "wording": "Deploy the following Lumi for bonus score.",
-   "ends": "expired; challenge button still active"
-  },
-  "test_hits": [
-   {
-    "direction": "dealt",
-    "damage": 29598,
-    "crit": false,
-    "matchup_mark": "up",
-    "boss_level": 165,
-    "move": "basic attack",
-    "move_type": "Dark",
-    "power": null,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": null,
-    "note": "boss Asleep, no level changes",
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   },
-   {
-    "direction": "dealt",
-    "damage": 21142,
-    "crit": false,
-    "matchup_mark": "up",
-    "boss_level": 165,
-    "move": "basic attack",
-    "move_type": "Dark",
-    "power": null,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": {
-     "boss_attack": 2,
-     "boss_defense": 2
-    },
-    "note": null,
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   },
-   {
-    "direction": "taken",
-    "damage": 1076,
-    "crit": false,
-    "matchup_mark": null,
-    "boss_level": 165,
-    "move": "basic attack",
-    "move_type": "Psychic",
-    "power": null,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": null,
-    "note": "boss Asleep, no level changes",
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   },
-   {
-    "direction": "taken",
-    "damage": 1506,
-    "crit": false,
-    "matchup_mark": null,
-    "boss_level": 165,
-    "move": "basic attack",
-    "move_type": "Psychic",
-    "power": null,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": {
-     "boss_attack": 2,
-     "boss_defense": 2
-    },
-    "note": null,
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
-    }
-   },
-   {
-    "direction": "taken",
-    "damage": 7822,
-    "crit": false,
-    "matchup_mark": null,
-    "boss_level": 165,
-    "move": "Starchaser",
-    "move_type": "Psychic",
-    "power": 80,
-    "defense_drops": 0,
-    "weather": null,
-    "field": null,
-    "level_changes": null,
-    "note": "the use that raised its attack and defense levels by 2; whether the raise counts for this hit is not shown",
-    "lumi": {
-     "team_slot": 1,
-     "name": "Big Bad Goma",
-     "look": "gray cat in wolf hood",
-     "types_shown": [
-      "Dark"
-     ],
-     "rating": 89,
-     "level": 130,
-     "stars": 5,
-     "ascended": null,
-     "nature": "Playful",
-     "base": null,
-     "shown": {
-      "atk": 103,
-      "def": 89,
-      "hp": 98,
-      "work": 66
-     },
-     "nature_marks": "ATK up, Work down",
-     "upgrade_button": "Ascend"
     }
    }
   ],

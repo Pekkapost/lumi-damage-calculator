@@ -170,7 +170,7 @@ const settle=g=>{for(let guard=0;guard<8;guard++){let hit=false;for(const i of [
     if(TOM(v.q)){heal(v,.15);y.sp=Math.min(10,y.sp+1)}if(v.q==='mega-tomato')y.sp=Math.min(10,y.sp+1);if(v.q==='komodeon')heal(v,.15);if(/^(hoverhound|levipup|netherfang)$/.test(v.q)&&(u.bu||u.po))z.nxt={...z.nxt,bu:u.bu,po:u.po}}
    if(q==='aqualime'||q==='finlym')for(const w of z.m)if(w.hp>0)wetten(w,1);
    const L=alive(g,i);if(!L.length){g.over=i?1:-1;return}
-   enter(g,i,i?nextFoe(g,L):g.pick?g.pick(g,L):bestIn(g,L),0,i?'':'faint');
+   enter(g,i,i?nextFoe(g,L):g.pick?g.pick(g,L):bestIn(g,L),0,i?'':'faint');if(i)g.rush=1;
    // the next Lumi is picked while the fight clock stands still
    if(g.over)return}
   if(!hit)return}};
@@ -224,7 +224,7 @@ const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);
  if(k.die)u.hp=0;settle(g);if(g.over)return;
  if(k.push&&!sh&&v.hp>0&&front(g,1-i)===v)turnIn(g,1-i,null,'sent off');
  // a Shield stops the whole skill, so its user stays (seen with Round Trip)
- if(k.out&&!sh&&u.hp>0&&front(g,i)===u&&(k.id!=='star-wand'||(u.n2[k.id]||0)<3)){if(k.pass)z.nxt={...z.nxt,a:u.a,d:u.d};if(k.nxt)z.nxt={...z.nxt,...k.nxt};if(k.id==='relay'){z.nxt={...z.nxt,sw:u.sw};u.sw=0}if(i&&FOE.returns(u.s)&&g.t-u.tin<.5){leave(g,1);enter(g,1,z.at,0,'left')}else turnIn(g,i,g.go,'left');g.go=null}settle(g)};
+ if(k.out&&!sh&&u.hp>0&&front(g,i)===u&&(k.id!=='star-wand'||(u.n2[k.id]||0)<3)){if(k.pass)z.nxt={...z.nxt,a:u.a,d:u.d};if(k.nxt)z.nxt={...z.nxt,...k.nxt};if(k.id==='relay'){z.nxt={...z.nxt,sw:u.sw};u.sw=0}if(i&&FOE.returns(u.s)&&g.t-u.tin<.5){leave(g,1);enter(g,1,z.at,0,'left')}else turnIn(g,i,g.go,'left');g.go=null}settle(g);rush(g)};
 const gap=u=>u.f.iv/Math.max(.5,1+.1*(u.sw-u.pa));
 const basic=(g,i)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);const d=dmg(g,i,u,v,null),q=u.q;say(g,i,'basic',u);hurt(g,1-i,v,d,u);
  // Burn hurts when hit by a basic attack, Leeched heals the attacker, Poisoned hurts when attacking
@@ -232,7 +232,7 @@ const basic=(g,i)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror
  if(BAT(q))u.hp-=Math.min(u.hp-1,.02*u.H);if(LYC(q)&&share(u)<.5)heal(u,d/u.H);if(z.train>0)heal(u,.1*d/u.H);if(q==='super-peach')heal(u,.15*(z.m.filter(x=>x.date).length-1)*d/u.H);
  if(q==='chubee'||q==='princibee')put(g,1-i,v,'pa',.15,u);if(q==='glasnake'){put(g,1-i,v,'bu',.075,u);put(g,1-i,v,'po',.075,u)}if(q==='glasnake-variant'){put(g,1-i,v,'pa',.075,u);put(g,1-i,v,'le',.075,u)}
  if(SHELL(v.q))heal(v,.02+(ef(u.f.at,v)>1?.01:0));if(v.q==='zhu-que')heal(v,.01*v.bu);u.nb++;u.nbs++;u.nx++;v.tb++;if(u.cat&&/^(gray|orange|koi)-/.test(q))u.cat--;if(u.pol>0)u.pol--;
- z.sp=Math.min(10,z.sp+u.f.rg+(v.pa>0&&z.m.some(x=>x.q==='jolkat'&&x.hp>0)?.1:0));z.next=g.t+gap(u);settle(g)};
+ z.sp=Math.min(10,z.sp+u.f.rg+(v.pa>0&&z.m.some(x=>x.q==='jolkat'&&x.hp>0)?.1:0));z.next=g.t+gap(u);settle(g);rush(g)};
 
 // ---- choices ----
 // how much an effect is worth, as a share of the HP of the Lumi in front of it. It only decides which skill is used first
@@ -276,6 +276,8 @@ const FOE={
 const vs=(u,v)=>Math.max(...u.ty.map(t=>ef(t,v))),SLOW=1.5;
 // the skill it can use soonest, for timing your Shield
 const foeNext=g=>{const u=front(g,1);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||!k.p)continue;const c=cost(g,1,u,k);if(c<b){b=c;best=k}}return best};
+// seen twice: an enemy that comes in after a faint uses its skill at once if it can pay for it, before you can do anything
+const rush=g=>{if(!g.rush)return;g.rush=0;if(!g.over)foeAct(g)};
 const foeAct=g=>{for(let n=0;n<3&&!g.over;n++){const k=FOE.pick(g);if(!k)return;cast(g,1,k)}};
 // plays on to the end. act: what you do whenever something has happened
 const play=(g,now)=>{const act=x=>{if(x.t-x.since>=LAG-1e-6)now(x)};act(g);if(!g.over)foeAct(g);for(let n=0;n<2000&&!g.over;n++){
