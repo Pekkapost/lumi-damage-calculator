@@ -99,10 +99,12 @@ table.rkt tr>td:nth-child(2){grid-column:1/-1;padding-left:48px}.rkt small.bn{ma
 .db tr{grid-template-columns:repeat(4,minmax(0,1fr))}.db td:nth-child(1){position:absolute;left:8px;top:12px}
 table.db tr>td:nth-child(2){grid-column:1/4;padding-left:42px}.db td:nth-child(2) .lk{min-height:40px}table.db tr>td:nth-child(3){grid-column:4;text-align:right;white-space:nowrap;align-self:center}.db td:nth-child(4){white-space:nowrap}
 .db td:nth-child(4){align-self:center}.db td:nth-child(5){grid-column:2/-1}.db td:nth-child(n+6):nth-child(-n+9){font-weight:800;font-size:17px}
-.db td:nth-child(10),table.db tr>td:nth-child(12){grid-column:1/-1;min-width:0}.db .bas{max-width:none;margin:4px 0 0}table.db tr>td:nth-child(n+6):nth-child(-n+9){display:flex;flex-direction:column-reverse;align-items:center;background:var(--soft);padding:8px 4px;font-size:22px;line-height:1.1;font-weight:900}table.db tr>td:nth-child(n+7):nth-child(-n+9){margin-left:-12px}table.db tr>td:nth-child(6){border-radius:8px 0 0 8px}table.db tr>td:nth-child(9){border-radius:0 8px 8px 0}.db td:nth-child(n+6):nth-child(-n+9)::before{font-size:14px!important;font-weight:800!important;opacity:1!important}.db td:nth-child(14){grid-column:1/-1}
+.db td:nth-child(10),table.db tr>td:nth-child(12){grid-column:1/-1;min-width:0}.db .bas{width:auto;max-width:none;margin:4px 0 0}table.db tr>td:nth-child(n+6):nth-child(-n+9){display:flex;flex-direction:column-reverse;align-items:center;background:var(--soft);padding:8px 4px;font-size:22px;line-height:1.1;font-weight:900}table.db tr>td:nth-child(n+7):nth-child(-n+9){margin-left:-12px}table.db tr>td:nth-child(6){border-radius:8px 0 0 8px}table.db tr>td:nth-child(9){border-radius:0 8px 8px 0}.db td:nth-child(n+6):nth-child(-n+9)::before{font-size:14px!important;font-weight:800!important;opacity:1!important}.db td:nth-child(14){grid-column:1/-1}
 table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 .box table:is(.db,.tmt,.rkt) tr>td:is(:first-child,:last-child){padding:0}.db td:nth-child(12) .lk{display:flex;align-items:center;line-height:1.25}
-.scroll:has(:is(.db,.tmt,.rkt,.sk)){max-height:80dvh!important}
+.scroll:has(:is(.db,.tmt,.rkt,.sk)){max-height:80dvh!important;overflow-x:hidden;overscroll-behavior-x:none}
+.db td .tag{white-space:normal}.db .nums{gap:2px;padding-inline:2px}.sk{table-layout:fixed;width:100%}.sk :is(th,td){padding-inline:4px;overflow-wrap:break-word}.sk :is(th,td):nth-child(2){width:48px}.sk :is(th,td):nth-child(3){width:62px}.sk :is(th,td):nth-child(4){width:58px}.sk td:first-child{white-space:normal}.sk td:first-child .lk{display:inline-flex;align-items:center;line-height:1.25}
+.rkf:has(.tem:not([hidden])) label:has(#rv){grid-column:1/-1}
 }
 .tmt td details{border:0;padding:0}.tmt td summary{min-height:36px}#p4 .tmt details{margin:0}.tmt ol li{min-height:34px}.tmt ol .why{font-weight:400;font-size:14px;opacity:.85}.tmt ol .in{font-weight:800;border-top:1px solid var(--line)}.tmt ol .bk{min-height:26px}.tmt ol .lk{min-height:34px}.adv .form{margin-top:0}
 /* wide screens: each Lumi is a block that fits the box, instead of one very long row */
@@ -260,6 +262,7 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <label class="f sol">Rank By<select id="rk"><option value="f">Damage in the whole fight</option><option value="h">One skill use</option><option value="s">Damage per SP</option></select></label>
 <label class="f sol">Search<input id="rq" type="text" autocomplete="off" placeholder="Lumi name"></label>
 <div class="pick tem" hidden><label class="f">Must Include<input id="ri" type="text" role="combobox" aria-expanded="false" aria-controls="ril" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Any Lumi"></label><div id="ril" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="pick tem" hidden><label class="f">Leave Out<input id="rxi" type="text" role="combobox" aria-expanded="false" aria-controls="rxil" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="rxil" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
 <input id="rx" type="hidden" value="">
 </div>
 <details class="adv" id="rad"><summary>Advanced Settings<span id="ran"></span></summary><div class="form filt rkf">
@@ -268,7 +271,6 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <label class="f sol">Rarity<select id="ry"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option></select></label>
 <label class="f sol">Lumi Type<select id="rt"></select></label>
 <label class="f sol" id="rbox">Score Bonus<select id="rbo"><option value="">All Lumis</option><option value="b">Only bonus Lumis</option></select></label>
-<div class="pick tem" hidden><label class="f">Leave Out<input id="rxi" type="text" role="combobox" aria-expanded="false" aria-controls="rxil" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="rxil" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
 </div></details>
 <div class="tem" id="rxc" hidden></div>
 <p class="note" id="rc" role="status"></p>
@@ -1032,7 +1034,7 @@ const bonus=s=>{const b=BOSS[$('rb').value];return b?.b.includes(s)?` <small cla
 const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').trim().toLowerCase(),tm=v('rv')==='t',one=!tm&&by==='f',
  fits1=s=>{const x=DB[s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!v('rbo')||BOSS[b].b.includes(s))&&(!q||x[0].toLowerCase().includes(q))};
  for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;
- const set=[+v('rl')!==BLV(b),v('rs')!=='0',...tm?[outs().length]:[v('ry'),v('rt'),v('rbo')]].filter(Boolean).length;$('ran').textContent=set?`: ${set} changed`:'';
+ const set=[+v('rl')!==BLV(b),v('rs')!=='0',...tm?[]:[v('ry'),v('rt'),v('rbo')]].filter(Boolean).length;$('ran').textContent=set?`: ${set} changed`:'';
  $('rtw').hidden=$('rdx').hidden=!tm&&!one;$('rsw').hidden=$('rsn').hidden=tm||one;$('tmn').textContent=one?'Lumi':'Team';$('tmh').textContent=tm&&v('rsc')?'Score':'Total Damage';
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
  if(one){const R=await rankFile(b);if(me!==run)return;if(!R){$('rc').textContent=noFile;return fill([],1)}
