@@ -110,7 +110,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 /* menus with a symbol beside each choice */
 label.sym{position:relative}.syb{display:flex;align-items:center;gap:8px;width:100%;height:46px;padding:0 34px 0 10px;font:700 16px Nunito,system-ui,sans-serif;text-align:left;border:2px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23748296' stroke-width='2.5'%3E%3Cpath d='M2 4.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden}.sym .nml{color:var(--ink);font-size:16px}.sym .nml [role=option]{gap:8px;min-height:42px}.sym .si{width:22px;height:22px;margin:0 3px;flex:none}.syt{flex:none;width:28px;text-align:center;font-weight:900}.si.hit{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 6.2L21 4.5l-2.7 6.3L23 14l-6 1.3.6 6.7-5.6-4-5.6 4 .6-6.7-6-1.3 4.700-3.200L3 4.500l6.400 2.700z'/%3E%3C/svg%3E")}
 /* Climbers */
-.foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.foe1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:8px;min-width:0}.foe1 legend{padding:0 6px;font-weight:800}.foe1 .pick,.foe1 label:has([id^=ck]){grid-column:1/-1}
+.foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.foe1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:8px;min-width:0}.foe1 legend{padding:0 6px;font-weight:800}.foe1 .fpk,.foe1 label:has([id^=ck]){grid-column:1/-1}.fpk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:end}.fpk .pic{display:block;width:72px;height:72px}.fpk .pic:not([style]){border:2px dashed var(--line);border-radius:8px}
 #p5 h2,#p6 h2{margin:24px 0 8px}#p5 label.c{margin-top:12px}#cch{margin-top:12px}#cpr{width:100%;height:12px;margin-top:12px;accent-color:var(--accent)}#cpr[hidden],#cch[hidden]{display:none}#p5 .tmt details{margin:0}#ctw{max-height:none!important}.clt .foe .tag{display:inline-block}.clt .kn{display:block;padding-left:44px;margin:-4px 0 8px}.clt .kn .lk{font-size:14px}.clt .foe .fnt{font-weight:800}
 @media(max-width:400px){.tabs{gap:0}.tabs [role=tab]{padding:0 7px;font-size:14px}}
 ::placeholder{color:#9aa7b8;opacity:1}[aria-invalid=true]{border-color:#ff8f8f!important;outline-color:#ff8f8f}
@@ -299,19 +299,19 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <p>Enter the enemy team to get a team that should beat it, and how to play it. Lumis can faint here, on both sides.</p>
 <h2>Enemy Team</h2>
 <div class="foes"><fieldset class="foe1"><legend>First Enemy</legend>
-<div class="pick"><label class="f">Lumi<input id="ce0" type="text" role="combobox" aria-expanded="false" aria-controls="ce0l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce0l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="fpk"><div id="cp0"></div><div class="pick"><label class="f">Lumi<input id="ce0" type="text" role="combobox" aria-expanded="false" aria-controls="ce0l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce0l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div></div>
 <label class="f">Level<input id="cv0" type="number" inputmode="numeric" min="1" max="999" value="150"></label>
 <label class="f">Stars<select id="cs0"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="f">Learned Skill<select id="ck0"><option value="">Not known</option></select></label>
 </fieldset>
 <fieldset class="foe1"><legend>Second Enemy</legend>
-<div class="pick"><label class="f">Lumi<input id="ce1" type="text" role="combobox" aria-expanded="false" aria-controls="ce1l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce1l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="fpk"><div id="cp1"></div><div class="pick"><label class="f">Lumi<input id="ce1" type="text" role="combobox" aria-expanded="false" aria-controls="ce1l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce1l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div></div>
 <label class="f">Level<input id="cv1" type="number" inputmode="numeric" min="1" max="999" value="150"></label>
 <label class="f">Stars<select id="cs1"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="f">Learned Skill<select id="ck1"><option value="">Not known</option></select></label>
 </fieldset>
 <fieldset class="foe1"><legend>Third Enemy</legend>
-<div class="pick"><label class="f">Lumi<input id="ce2" type="text" role="combobox" aria-expanded="false" aria-controls="ce2l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce2l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="fpk"><div id="cp2"></div><div class="pick"><label class="f">Lumi<input id="ce2" type="text" role="combobox" aria-expanded="false" aria-controls="ce2l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce2l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div></div>
 <label class="f">Level<input id="cv2" type="number" inputmode="numeric" min="1" max="999" value="150"></label>
 <label class="f">Stars<select id="cs2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="f">Learned Skill<select id="ck2"><option value="">Not known</option></select></label>
@@ -1075,7 +1075,7 @@ const climbS=S.c??={in:[],out:[]},inOut=k=>climbS[k].filter(s=>DB[s]),foeOf=i=>b
 let climbFor,said='';const climbKey=()=>JSON.stringify([[...CID,'ca','cdf','chp','cdm','crd','sa','sd','sh','fbl'].map(k=>get($(k))),climbS.in,climbS.out,$('cmy').checked&&S.lumis]);
 const climbOld=()=>{if(searching||$('ctw').hidden)return;const old=climbFor!==climbKey();$('ctw').style.opacity=old?.45:'';$('cmsg').textContent=old?'Settings changed since this search. Press Find A Team again.':said};
 const saveClimb=()=>{for(const k of CID)climbS[k]=get($(k));save();climbOld()};
-const foeSkills=i=>{const s=foeOf(i),was=$('ck'+i).value;$('ck'+i).innerHTML='<option value="">Not known</option>'+(s?learns(s)||Object.values(SK).filter(k=>k[6]).map(k=>[k[0]]).sort():[]).map(m=>`<option value="${slug(m[0])}">${E(m[0])}</option>`).join('');$('ck'+i).value=was;if($('ck'+i).selectedIndex<0)$('ck'+i).value=''};
+const foeSkills=i=>{const s=foeOf(i),was=$('ck'+i).value;$('cp'+i).innerHTML=pic(s,'');$('ck'+i).innerHTML='<option value="">Not known</option>'+(s?learns(s)||Object.values(SK).filter(k=>k[6]).map(k=>[k[0]]).sort():[]).map(m=>`<option value="${slug(m[0])}">${E(m[0])}</option>`).join('');$('ck'+i).value=was;if($('ck'+i).selectedIndex<0)$('ck'+i).value=''};
 const chips=()=>{$('cch').innerHTML=[['in','Must include'],['out','Left out']].map(([k,t])=>inOut(k).length?`<p class="note">${t}: ${inOut(k).map(s=>`<button type="button" class="tag" data-chip="${k}" data-s="${s}" aria-label="Remove ${E(DB[s][0])}">${E(DB[s][0])} ✕</button>`).join(' ')}</p>`:'').join('');$('cch').hidden=!$('cch').innerHTML};
 const cabNote=()=>{const v=k=>fmt(n(k));for(const e of document.querySelectorAll('.cabn'))e.innerHTML=`Your Flicker stats: ${v('ca')} Attack, ${v('cdf')} Defense, ${v('chp')} HP. <button type="button" class="lk" data-tab="6">Change</button>`};
 const openClimb=()=>{chips();$('cson').hidden=!$('cmo').value;climbOld();loadClimb()};
