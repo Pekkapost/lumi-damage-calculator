@@ -69,7 +69,7 @@ const LAB={'Kinds of debuff on the boss':(u,v)=>Math.min(5,kinds(v)),'SP saved':
  'The verdict':()=>.5,'SP bonus':(u,v,z)=>z.sp/10,'Defeated Purr-fect Date teammates':(u,v,z)=>z.m.filter(x=>x!==u&&x.hp<=0&&x.date).length,'Defeated Slimes':()=>0,Baubles:()=>0,'Bud stacks':u=>Math.min(20,Math.floor(u.tb/5)),'Cat Treats':u=>u.cat,
  'Skills already used':u=>u.nt,'Basic attacks since a skill hit it':u=>u.nbs,'Burn stacks gained':u=>u.bu,'Skill hits taken':u=>u.hs,'Times it switched skills':u=>u.alt,'Strong skills used':u=>u.str,'Swift stacks gained':u=>u.sw,'Times it gained Wet':u=>u.wg,'Wet gained on the field':u=>u.wg,
  'Boss has a debuff':(u,v)=>+(kinds(v)>0),'Ice Blades':(u,v,z)=>cap(Math.floor((z.typ.Ice||0)/2)),'Skill use':u=>u.nt%2,'Training stacks':(u,v,z)=>Math.min(3,z.train),'First skill hit since it entered':u=>+!u.hs,'Types on your team':(u,v,z)=>z.types-1,
- 'Carries Cat Treats':u=>+(u.cat>0),'Otters alive on your team':(u,v,z)=>Math.max(0,z.m.filter(x=>x.otter&&x.hp>0).length-1),Asleep:u=>+(u.as>=.5),'Fell below 50% HP':u=>u.low,'Sting on the boss':(u,v)=>v.st,'In Stealth':u=>+!u.hs};
+ 'Carries Cat Treats':u=>+(u.cat>0),'Otters alive on your team':(u,v,z)=>Math.max(0,z.m.filter(x=>x.otter&&x.hp>0).length-1),Asleep:u=>+(u.as>=.5),'Fell below 50% HP':u=>u.low,'Sting on the boss':(u,v)=>v.st,'In Stealth':u=>+!u.hs,'No Shadow Mark on the boss yet':(u,v)=>+!v.once};
 const count=(o,id)=>{if(o.o==null)return ()=>0;const top=Array.isArray(o.o)?o.o.length-1:o.o,f=LAB[o.l];
  if(/^SP (spent|when used)$/.test(o.l)){const c=SK[id][3].match(/\d+/)[0];return (u,v,z)=>Math.max(0,Math.min(top,Math.floor(o.l==='SP spent'?u.paid:z.sp)-c))}
  if(o.l==='SP paid')return u=>Math.max(0,Math.min(top,7-u.paid));
@@ -98,9 +98,9 @@ const make=o=>{const x=DB[o.s],I=x[7],lv=Math.max(1,o.lv),b=(o.b||x[2]).map(q=>o
  f.st={};for(const t of P.T)f.st[t]=f.ty.includes(t)?1.25:1;return f};
 const fresh=f=>({...BLANK,f,s:f.s,q:f.q,ty:f.ty,H:f.H,hp:f.H,fia:f.fia,otter:f.otter,date:f.date,n1:{},n2:{}});
 const side=(L,mine,fk)=>{const m=L.map(fresh);return {m,at:0,sp:3,next:0,sw:0,mine,typ:{},train:0,types:new Set(L.flatMap(x=>x.ty)).size,fu:0,fc:1,ring:0,fk:mine?fk:'',turn:0,up:1}};
-// seconds you need to see that a new enemy has come in, or that your own Lumi is gone, before you do something
-let LAG=0;const lagged=(x,f)=>{const was=LAG;LAG=x;try{return f()}finally{LAG=was}};
-const start=(A,B,fk)=>{const g={t:0,since:-99,W:'',F:'',z:[side(A,true,fk),side(B,false)],log:null,over:0};enter(g,0,0,1);enter(g,1,0,1);g.z[0].next=A[0].iv;g.z[1].next=B[0].iv;return g};
+// TAP: seconds between your switch and your next tap. A skill stops the clock, so it costs nothing. LAG: seconds you need to see that a new enemy has come in, or that your own Lumi is gone or a Shield is up, and to tap
+let LAG=0;const lagged=(x,f)=>{const was=LAG;LAG=x;try{return f()}finally{LAG=was}},TAP=.5,ready=g=>Math.max(g.since+LAG,g.busy);
+const start=(A,B,fk)=>{const g={t:0,since:-99,busy:0,W:'',F:'',z:[side(A,true,fk),side(B,false)],log:null,over:0};enter(g,0,0,1);enter(g,1,0,1);g.z[0].next=A[0].iv;g.z[1].next=B[0].iv;return g};
 const copy=g=>({...g,log:null,pick:null,go:null,z:g.z.map(z=>({...z,typ:{...z.typ},m:z.m.map(u=>({...u,n1:{...u.n1},n2:{...u.n2}}))}))});
 
 const wx=(g,t)=>(g.W&&WX[g.W].includes(t)?1.2:1)*(g.F&&FL[g.F].includes(t)?1.2:1);
@@ -160,7 +160,7 @@ const nextFoe=(g,L)=>{const a=g.z[1].at;return L.find(j=>j>a)??L[0]};
 const fit=(g,j)=>{const u=g.z[0].m[j],v=front(g,1);return share(u)*(ef(u.f.k[0]?.ty||u.f.at,v)/Math.max(.4,ef(v.f.k[0]?.ty||v.f.at,u)))};
 const bestIn=(g,L)=>L.reduce((a,b)=>fit(g,b)>fit(g,a)+1e-9?b:a);
 const hurt=(g,i,v,d,by)=>{if(!(d>0)||v.hp<=0)return;const was=share(v);v.hp-=d;const now=share(v),q=v.q;
- if(v.hp>0){if(i&&!v.shd&&now<=FOE.shieldAt&&v===front(g,1)){v.shd=1;if(g.z[1].fc>0&&!FOE.noShield(q)){g.z[1].fc--;v.sh=1;blessed(v);say(g,1,'flick',v,{id:'Shield'})}}if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
+ if(v.hp>0){if(i&&!v.shd&&now<=FOE.shieldAt&&v===front(g,1)){v.shd=1;if(g.z[1].fc>0&&!FOE.noShield(q)){g.z[1].fc--;v.sh=1;g.since=g.t;blessed(v);say(g,1,'flick',v,{id:'Shield'})}}if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
   if(q==='sandy-sujen')for(const l of [.85,.7,.55,.4,.25])if(was>=l&&now<l)flick(g,g.z[i],8);const p=now<.5&&g.z[i].m.find(x=>x.q==='psykat'&&x.rev);if(p){p.rev=0;heal(v,.3);if(by)put(g,1-i,by,'as',1)}}
  else{const F=FATE[q];if(F&&v.fate>=F[0]){v.fate=0;v.hp=F[2]*v.H;say(g,i,'back',v)}else if(q==='zhu-que'&&v.rev){v.rev=0;v.hp=Math.min(1,.4+.04*g.z[i].m.reduce((s,x)=>s+x.bu,0))*v.H;say(g,i,'back',v)}else if(q==='puncheroo-variant'&&v.rev){v.rev=0;v.hp=.1*v.H;say(g,i,'back',v)}}};
 // takes fainted Lumis off the field and brings in the next ones
@@ -250,9 +250,9 @@ let bless=false,dice=null;const seeded=s=>()=>{s=s*16807%2147483647;return s/214
 const blessed=u=>{if(!bless)return;if(dice)lev(u,dice()<.5?'a':'d',1);else{lev(u,'a',.5);lev(u,'d',.5)}};
 const useFlick=(g,w)=>{const z=g.z[0],u=front(g,0);blessed(u);z.fc--;z.fu++;u.enh=1;say(g,0,'flick',u,{id:w});if(z.m.some(x=>x.q==='geniphant'&&x.hp>0))z.sp=Math.min(10,z.sp+1);if(/^(babyshell|girlshell)$/.test(u.q))wetten(u,2);
  if(w==='Shield')u.sh=1;else if(w==='Healing')heal(u,.3);else if(w==='Inspire')u.ins=1;else if(w==='Exert')cast(g,0,u.f.k[0],true)};
-const policy=(g,o)=>{for(let n=0;n<5&&!g.over;n++){const z=g.z[0],u=front(g,0),k=wish(g,o),f=flickNow(g,k);if(f){useFlick(g,f);continue}
-  if(g.t>=z.sw&&u.as<.5&&o.low&&share(u)<o.low){const L=alive(g,0).filter(j=>share(z.m[j])>share(u)+.25);if(L.length){turnIn(g,0,bestIn(g,L));z.sw=g.t+WAIT;continue}}
-  if(o.lead&&g.t<.01&&z.sw<=0&&(FORT(u.q)||u.q==='charigon')){const L=alive(g,0);if(L.length){turnIn(g,0,bestIn(g,L));z.sw=g.t+WAIT;continue}}
+const policy=(g,o)=>{for(let n=0;n<5&&!g.over&&ready(g)<=g.t+1e-6;n++){const z=g.z[0],u=front(g,0),k=wish(g,o),f=flickNow(g,k);if(f){useFlick(g,f);continue}
+  if(g.t>=z.sw&&u.as<.5&&o.low&&share(u)<o.low){const L=alive(g,0).filter(j=>share(z.m[j])>share(u)+.25);if(L.length){turnIn(g,0,bestIn(g,L));z.sw=g.t+WAIT;g.busy=g.t+TAP;continue}}
+  if(o.lead&&g.t<.01&&z.sw<=0&&(FORT(u.q)||u.q==='charigon')){const L=alive(g,0);if(L.length){turnIn(g,0,bestIn(g,L));z.sw=g.t+WAIT;g.busy=g.t+TAP;continue}}
   if(!k)return;const quick=u.f.k.find(x=>x!==k&&x.p&&can(g,0,u,x)&&(u.paid=cost(g,0,u,x),dmg(g,0,u,front(g,1),x)>=front(g,1).hp)&&cost(g,0,u,x)<=cost(g,0,u,k));
   if(quick){cast(g,0,quick);continue}if(!can(g,0,u,k)||k.spend&&g.z[0].sp<Math.min(k.spend,9.5)-.01&&k.id!=='ketchup')return;cast(g,0,k)}};
 // ---- how the enemy plays, as read from fights. Each rule is its own entry, so new ones and exceptions are easy to add ----
@@ -267,11 +267,14 @@ const FOE={
  // some stages have weaker enemies. In the two that were read, their stats are lower by this factor and their damage by its square
  weaker:1.1,
  // exceptions, by Lumi. These never used Shield
- noShield:is('inferaze searbird'),
+ noShield:is('inferaze searbird shadowbun'),
  // comes back itself when it uses Round Trip right after coming in
  returns:is('searbird'),
  // leaves by itself below half its HP when it has no Shield up, and also answers a switch when yours is not strong against it
  shy:is('ennefox'),
+ // guess that fits 3 of 3: a Leeched Lumi leaves to lose the Leeched, at most this often in seconds and never behind a Shield. The best type comes in, then the one with more HP
+ leech:9,
+ shakes(g){const z=g.z[1],u=front(g,1),v=front(g,0);if(!(u.le>0)||u.sh||u.as>=.5||g.t<(z.shook??-99)+FOE.leech||g.t-u.tin<1)return -1;const L=alive(g,1),m=z.m;return L.length?L.reduce((a,b)=>{const x=vs(m[b],v)-vs(m[a],v);return x>1e-9||x>-1e-9&&share(m[b])>share(m[a])+1e-9?b:a}):-1},
  flees(g){const u=front(g,1);if(!FOE.shy(u.s)||u.sh||share(u)>=.5||g.t<g.z[1].sw)return -1;const L=alive(g,1);return L.length?L.reduce((a,b)=>vs(g.z[1].m[b],front(g,0))>vs(g.z[1].m[a],front(g,0))+1e-9?b:a):-1}};
 const vs=(u,v)=>Math.max(...u.ty.map(t=>ef(t,v))),SLOW=1.5;
 // the skill it can use soonest, for timing your Shield
@@ -280,9 +283,11 @@ const foeNext=g=>{const u=front(g,1);let best=null,b=1e9;for(const k of u.f.k){i
 const rush=g=>{if(!g.rush)return;g.rush=0;if(!g.over)foeAct(g)};
 const foeAct=g=>{for(let n=0;n<3&&!g.over;n++){const k=FOE.pick(g);if(!k)return;cast(g,1,k)}};
 // plays on to the end. act: what you do whenever something has happened
-const play=(g,now)=>{const act=x=>{if(x.t-x.since>=LAG-1e-6)now(x)};act(g);if(!g.over)foeAct(g);for(let n=0;n<2000&&!g.over;n++){
+const play=(g,now)=>{const act=x=>{x.idle=ready(x)<=x.t+1e-6;if(x.idle)now(x)};act(g);if(!g.over)foeAct(g);for(let n=0;n<2000&&!g.over;n++){
+ // the moment you are ready again, when that is before the next attack
+ if(!g.idle){const r=ready(g);if(r<Math.min(g.z[0].next,g.z[1].next,g.ans||1e9)&&r<LEN){g.t=Math.max(g.t,r);act(g);if(!g.over)foeAct(g);continue}}
  if(g.ans){const t=Math.min(g.z[0].next,g.z[1].next);if(g.ans<=t){g.t=Math.max(g.t,g.ans);g.ans=0;const j=g.t>=g.z[1].sw&&front(g,1).as<.5?FOE.answer(g):-1;if(j>=0){turnIn(g,1,j,'answer');g.z[1].sw=g.t+WAIT;if(!g.over)foeAct(g);if(!g.over)act(g)}continue}}
- const i=g.z[0].next<=g.z[1].next?0:1,t=g.z[i].next;if(t>LEN){g.t=LEN;break}g.t=Math.max(g.t,t);basic(g,i);if(g.over)break;if(i)foeAct(g);if(g.over)break;{const j=FOE.flees(g);if(j>=0){turnIn(g,1,j,'fled');g.z[1].sw=g.t+WAIT;foeAct(g);if(g.over)break}}act(g);if(!i&&!g.over)foeAct(g)}return g};
+ const i=g.z[0].next<=g.z[1].next?0:1,t=g.z[i].next;if(t>LEN){g.t=LEN;break}g.t=Math.max(g.t,t);basic(g,i);if(g.over)break;if(i)foeAct(g);if(g.over)break;{const s=FOE.shakes(g),j=s>=0?s:FOE.flees(g);if(j>=0){if(s>=0){g.z[1].shook=g.t;front(g,1).le=0}turnIn(g,1,j,'fled');g.z[1].sw=g.t+WAIT;foeAct(g);if(g.over)break}}act(g);if(!i&&!g.over)foeAct(g)}return g};
 // a win counts most, then HP left and time. A loss counts by the enemy HP taken off
 const value=g=>{const A=g.z[0].m.reduce((s,u)=>s+share(u),0),B=g.z[1].m.reduce((s,u)=>s+share(u),0);return g.over===1?1000+100*A/g.z[0].m.length+(LEN-g.t)*.5:300*(1-B/g.z[1].m.length)+20*A/3+(g.over?-10+g.t/12:0)};
 const STY=[{w:1,low:.3},{w:0,low:.3},{w:2,low:0},{w:1,low:0,lead:1}];
@@ -290,11 +295,11 @@ const quick=(A,B,fk,styles=STY)=>{let b=-1e9,o=null;for(const y of styles){const
 // looks ahead at every decision: tries each skill, each switch and waiting, and plays the rest the plain way
 const plan=(A,B,fk,o,log=true)=>{const g0=start(A,B,fk);if(log)g0.log=[];if(g0.log){g0.log.push({t:0,i:0,kind:'start',s:A[0].s},{t:0,i:1,kind:'start',s:B[0].s})}
  const tail=g=>value(play(g,x=>policy(x,o)));
- const act=g=>{for(let n=0;n<5&&!g.over;n++){const z=g.z[0],u=front(g,0);
+ const act=g=>{for(let n=0;n<5&&!g.over&&ready(g)<=g.t+1e-6;n++){const z=g.z[0],u=front(g,0);
    const go=[['wait',()=>{}]];
    for(const k of u.f.k)if(can(g,0,u,k)){if(k.out)for(const j of alive(g,0))go.push(['cast',h=>{h.go=j;cast(h,0,k)}]);if(!k.out||!alive(g,0).length)go.push(['cast',h=>cast(h,0,k)]);if(z.fc>0&&z.fk==='Inspire'&&!u.ins&&k.p)go.push(['cast',h=>{useFlick(h,'Inspire');cast(h,0,k)}])}
    if(z.fc>0&&z.fk==='Shield'&&!u.sh||z.fc>0&&z.fk==='Healing'&&share(u)<.75)go.push(['cast',h=>useFlick(h,z.fk)]);if(z.fc>0&&z.fk==='Exert'&&u.f.k[0]?.c&&!u.f.k[0].spend&&can(g,0,u,u.f.k[0],1))go.push(['cast',h=>useFlick(h,'Exert')]);
-   if(g.t>=z.sw&&u.as<.5)for(const j of alive(g,0))go.push(['cast',h=>{turnIn(h,0,j);h.z[0].sw=h.t+WAIT}]);
+   if(g.t>=z.sw&&u.as<.5)for(const j of alive(g,0))go.push(['cast',h=>{turnIn(h,0,j);h.z[0].sw=h.t+WAIT;h.busy=h.t+TAP}]);
    if(go.length===1)return;let bv=-1e9,b=null;
    for(const q of go){const h=copy(g);q[1](h);let v;if(q[0]==='wait'){// one more event without doing anything, then the plain way
       let held=0;v=value(play(h,x=>{if(held++)policy(x,o)}))}else v=h.over?value(h):tail(h);if(v>bv+(q[0]==='wait'?0:1e-6)){bv=v;b=q}}

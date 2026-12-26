@@ -311,16 +311,16 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <div class="form filt rkf cl1" style="margin-top:12px"><label class="f">Mode<select id="cmo"><option value="">Standard</option><option value="s">Season</option></select></label>
 <label class="f">Steadfast %<input id="cstd" type="number" inputmode="decimal" min="0" max="100" value="60"></label>
 <label class="f">Enemy Stats<select id="cweak"><option value="">Full</option><option value="1">Lower</option></select></label></div>
-<p class="note">Standard 670 has full stats. Standard 671 and Season 128 had about 9% lower ones. If you are not sure, keep Full.</p>
+<p class="note">Standard 670 has full stats. Standard 671 and 675 and Season 128 had about 9% lower ones. If you are not sure, keep Full.</p>
 <p class="note">Steadfast cuts the damage enemies take from effects based on Max HP, such as Burn. It starts at 60 for Standard and 40 for Season. Change it if your stage shows another number.</p>
 <p class="note" id="cson" hidden>In Season, Season 2 Lumis on both teams deal 20% more damage and take 20% less.</p>
 <h2>Your Lumis</h2>
 <div class="form filt rkf cl1">
 <label class="f">Level<input id="clv" type="number" inputmode="numeric" min="1" max="150" value="150"></label>
 <label class="f">Stars<select id="cst"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-<label class="f">Reaction Time<select id="clag"><option value="1">1 second</option><option value="2" selected>2 seconds</option><option value="3">3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6">6 seconds</option></select></label>
+<label class="f">Reaction Time<select id="crea"><option value="1" selected>1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6">6 seconds</option></select></label>
 </div>
-<p class="note">Reaction Time is how long you need to act after a Lumi faints or a new enemy comes in.</p>
+<p class="note">Reaction Time is how long you need to act after a Lumi faints, a new enemy comes in or it uses Shield. One second is quick for a person, so no plan needs an instant reaction.</p>
 <label class="c"><input id="cmy" type="checkbox" checked>Use the level, nature and stars I saved on the Calculator</label>
 <h2>Filters</h2>
 <div class="form filt rkf cl1">
@@ -342,8 +342,8 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <details><summary>How The Guess Is Made</summary>
 <p>The page plays many three against three fights and keeps the teams that do best. The damage formula was checked against real Climbers fights, but only with one enemy Lumi. Crits, chances and random hits count as their average, so a real fight can go better or worse.</p>
 <p>The plan is played without mistakes here, so a real fight is harder. One plan that wins here was lost twice and won once in the game, most likely because of slow reactions. Below the time left you see how quickly you have to react to win in this simulation without following the plan exactly. Best Odds means the team mostly wins here even when it is played plainly and the enemies are up to 25% stronger. Fair Odds wins some of those fights, and a Hard Fight needs the plan to go almost exactly right.</p>
-<p>Read from fights: enemies start with 3 SP, share it, and use a skill as soon as they can pay for it. After a faint the next Lumi in their order comes in, and uses its skill before you can act if they have the SP. A Lumi uses Shield when it first falls below 70% of its HP, if a charge is left, so break it with a cheap skill.</p>
-<p>These parts are guesses: of two skills they take the stronger one. When you switch to a Lumi that is strong against the enemy, they answer with the benched Lumi that has the best type against yours. Other switches they sometimes make are not counted. You can switch every 12 seconds. A skill that costs HP needs 5 basic attacks before it can be used again.</p>
+<p>Read from fights: enemies start with 3 SP, share it, and use a skill as soon as they can pay for it. After a faint the next Lumi in their order comes in, and uses its skill before you can act if they have the SP. </p>
+<p>These parts are guesses, and were only partly right in the last test fight: a Lumi uses Shield when it first falls below 70% of its HP, if a charge is left, so break it with a cheap skill. Of two skills they take the stronger one. When you switch to a Lumi that is strong against the enemy, they answer with the benched Lumi that has the best type against yours. A Leeched enemy leaves to get rid of the Leeched, at most every 9 seconds. Other switches they sometimes make are not counted. You can switch every 12 seconds. A skill that costs HP needs 5 basic attacks before it can be used again.</p>
 <p>In Season, Flicker Blessing is rolled at random in the fights that decide the odds. The plan itself uses the average, half an Attack Level and half a Defense Level for each Flicker Skill.</p>
 <p>Traits and skills follow their in-game text. Traps, summons, copied skills and a few rare trait effects are not counted.</p>
 </details>
@@ -577,6 +577,7 @@ cond('starchaser-variant',{l:'Asleep, with levels above 7',o:NY,h:'Adds a 35 pow
 cond('starfall',{l:'Flicker Skills used by your team',o:10,h:'+40% damage for each, up to 400%.',f:c=>({m:1+.4*c})});
 cond('petalfall-dance',{l:'Flicker Skills used by your team',o:20,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
 cond('gleaming-rainbow',{l:'Your team used 2 Flicker Skills',o:NY,h:'+50% damage after that.',f:c=>({m:1+.5*c})});
+cond('shadowblade-assault',{l:'No Shadow Mark on the boss yet',o:NY,d:1,h:'Its own +1 Attack Level counts on the same hit. Seen in a fight.',f:c=>({al:c})});
 cond('lucky-slam',{l:'Enhanced',o:NY,h:'+50% damage after a Flicker Skill was used on it. Picking Inspire or Exert counts as that. It adds up with Inspire to 2.3x, seen in a fight.',f:(c,x)=>({m:c||x.fk?1.5:1})});
 cond('rainbow-missile',{l:'Enhanced',o:NY,h:'2 missiles after a Flicker Skill was used on it. Picking Inspire or Exert counts as that.',f:(c,x)=>({n:c||x.fk?2:1})});
 cond('goma-pounce',{l:'HP of Little Red Peach on your team',o:upTo(0,10).map(v=>v*10+'%'),h:'+20% damage for each 10%, and she is then out. Seen in a fight at 100%.',f:c=>({m:1+.2*c})});
@@ -1132,7 +1133,7 @@ const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches.')+(left?` ${left} more cannot be ranked until their stats are recorded.`:'');
  $('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${/^\d+$/.test(r.sp)?r.sp:E(r.sp||'?')}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')};
 // Climbers tab. climbers.js plays the fights and is loaded when the tab is first opened
-const CID=['ce0','ce1','ce2','cv0','cv1','cv2','cs0','cs1','cs2','ck0','ck1','ck2','clv','cst','cmy','cry','cty','cfk','clag','cweak','cmo','cstd'];
+const CID=['ce0','ce1','ce2','cv0','cv1','cv2','cs0','cs1','cs2','ck0','ck1','ck2','clv','cst','cmy','cry','cty','cfk','crea','cweak','cmo','cstd'];
 let climb,searching=0;const loadClimb=()=>climb??=new Promise(r=>{const e=document.createElement('script');e.src='climbers.js';e.onload=()=>r(window.CLIMBERS({T,DB,SK,TR,SE,FH,ALLSP,SETW,SETF,WXSP,ENTRY,FLE,RESET,FIA,CROW,STREAM,eff,WX,FL,unit,starB,slug}));e.onerror=()=>{climb=null;r(null)};document.head.append(e)});
 const climbS=S.c??={in:[],out:[]},inOut=k=>climbS[k].filter(s=>DB[s]),foeOf=i=>byName[$('ce'+i).value.trim().toLowerCase()];
 const saveClimb=()=>{for(const k of CID)climbS[k]=get($(k));save()};
@@ -1170,7 +1171,7 @@ $('cgo').addEventListener('click',async()=>{if(searching){searching=0;return}con
  const all={lv:num0('clv',1,150),stars:n('cst')},own=$('cmy').checked,mine=s=>{const v=own&&S.lumis[s];return v?{lv:Math.max(1,Math.min(150,+v[0]||150)),up:v[1],dn:v[2],stars:+v[3]||0}:all};
  const ry=$('cry').value,ty=$('cty').value,out=new Set(inOut('out')),must=inOut('in'),pool=ids.filter(s=>!out.has(s)&&(!ry||DB[s][7].y===ry)&&(!ty||DB[s][1].includes(ty)));
  const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm'),rd:n('crd')};
- try{const L=await C.search({foes:team,mine,cab,pool,must,season:$('cmo').value?s=>DB[s][7].o?.[0]==='S2':null,bless:$('fbl').checked&&!!$('cmo').value,lag:+$('clag').value,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
+ try{const L=await C.search({foes:team,mine,cab,pool,must,season:$('cmo').value?s=>DB[s][7].o?.[0]==='S2':null,bless:$('fbl').checked&&!!$('cmo').value,lag:+$('crea').value,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
   const skip=must.filter(s=>!known.includes(s)).map(s=>DB[s][0]);
   fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. A plan that wins here can still lose in the game.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so be careful with this one.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''))}
  catch(e){if(e!==0)throw e;say('Stopped.')}finally{stop()}});
