@@ -84,7 +84,7 @@ const TRC=s=>trait[s]??=(()=>{const o=TR[s];if(!o||s==='pterolux'||s==='netherfa
 // ---- a Lumi as it enters the fight ----
 const SK0=s=>{const I=DB[s][7];return I.k&&SK[I.k]?skill(I.k):null};
 const learnable=s=>(DB[s][7].l||[]).map(slug).filter(i=>SK[i]&&!skill(i).skip);
-const BLANK={a:0,d:0,bu:0,po:0,pa:0,le:0,fr:0,as:0,st:0,wet:0,sw:0,sh:0,ins:0,ex:0,enh:0,chg:0,pol:0,ns:0,nt:0,nb:0,nbs:0,nx:5,hs:0,tb:0,ent:0,fate:0,rev:1,low:0,alt:0,str:0,wg:0,cat:0,once:0,paid:0,last:'',glow:0,glown:0};
+const BLANK={a:0,d:0,bu:0,po:0,pa:0,le:0,fr:0,as:0,st:0,wet:0,sw:0,sh:0,shd:0,ins:0,ex:0,enh:0,chg:0,pol:0,ns:0,nt:0,nb:0,nbs:0,nx:5,hs:0,tb:0,ent:0,fate:0,rev:1,low:0,alt:0,str:0,wg:0,cat:0,once:0,paid:0,last:'',glow:0,glown:0};
 // o: {s, lv, stars, up, dn, k: learned skill, mine, cab, b: base stats, a: basic attack, ex: exclusive skill}. The enemy has no Cabinet and no nature
 const none={a:0,d:0,h:0,sa:0,sd:0,sh:0,dm:0,rd:0};
 const make=o=>{const x=DB[o.s],I=x[7],lv=Math.max(1,o.lv),b=o.b||x[2],u=unit({lv,asc:lv===10,up:o.up||'',dn:o.dn||'',b,cab:o.mine?o.cab:none}),a=o.a||[x[3][0],x[3][1],I.i,I.e];
@@ -93,7 +93,7 @@ const make=o=>{const x=DB[o.s],I=x[7],lv=Math.max(1,o.lv),b=o.b||x[2],u=unit({lv
   t:lv>=10?TRC(o.s):null,q:lv>=10?o.s:'',fia:FIA.has(o.s),otter:o.s.startsWith('otter'),date:/^(super-peach|big-bad-goma|little-red-peach)$/.test(o.s),mine:!!o.mine};
  f.st={};for(const t of P.T)f.st[t]=f.ty.includes(t)?1.25:1;return f};
 const fresh=f=>({...BLANK,f,s:f.s,q:f.q,ty:f.ty,H:f.H,hp:f.H,fia:f.fia,otter:f.otter,date:f.date,n1:{},n2:{}});
-const side=(L,mine,fk)=>{const m=L.map(fresh);return {m,at:0,sp:3,next:0,sw:0,mine,typ:{},train:0,types:new Set(L.flatMap(x=>x.ty)).size,fu:0,fc:mine?1:0,ring:0,fk:mine?fk:'',turn:0,up:1}};
+const side=(L,mine,fk)=>{const m=L.map(fresh);return {m,at:0,sp:3,next:0,sw:0,mine,typ:{},train:0,types:new Set(L.flatMap(x=>x.ty)).size,fu:0,fc:1,ring:0,fk:mine?fk:'',turn:0,up:1}};
 const start=(A,B,fk)=>{const g={t:0,W:'',F:'',z:[side(A,true,fk),side(B,false)],log:null,over:0};enter(g,0,0,1);enter(g,1,0,1);g.z[0].next=A[0].iv;g.z[1].next=B[0].iv;return g};
 const copy=g=>({...g,log:null,pick:null,go:null,z:g.z.map(z=>({...z,typ:{...z.typ},m:z.m.map(u=>({...u,n1:{...u.n1},n2:{...u.n2}}))}))});
 
@@ -129,7 +129,7 @@ const put=(g,i,v,f,n,u)=>{if(!n||v.hp<=0||IMM(v.q))return;const q=u?.q;if(f==='r
  if(v.bu+v.po+v.pa+v.le+v.fr>=2&&v.rev&&/^(boxeroo|puncheroo)(-variant)?$/.test(v.q)){v.rev=0;v.bu=v.po=v.pa=v.le=v.fr=v.as=0;v.a=Math.max(0,v.a);v.d=Math.max(0,v.d)}};
 const lev=(u,w,n)=>{if(u.hp>0)u[w]=lim(u[w]+n)};
 const wetten=(u,n)=>{if(!n)return;u.wet=cap(u.wet+n+(u.q==='shrielet'||u.q==='shriewyn'?1:0));u.wg++;if(u.q==='torpedark')u.sw=cap(u.sw+1)};
-const flick=(g,z,n)=>{if(!z.mine)return;z.ring+=n;while(z.ring>=30){z.ring-=30;z.fc++}};
+const flick=(g,z,n)=>{const full=z.mine?30:FOE.charge;z.ring+=n;while(z.ring>=full){z.ring-=full;z.fc++}};
 
 const say=(g,i,kind,u,x)=>{if(g.log)g.log.push({t:g.t,i,kind,s:u.s,...x})};
 const front=(g,i)=>g.z[i].m[g.z[i].at];
@@ -152,7 +152,7 @@ const nextFoe=(g,L)=>{const a=g.z[1].at;return L.find(j=>j>a)??L[0]};
 const fit=(g,j)=>{const u=g.z[0].m[j],v=front(g,1);return share(u)*(ef(u.f.k[0]?.ty||u.f.at,v)/Math.max(.4,ef(v.f.k[0]?.ty||v.f.at,u)))};
 const bestIn=(g,L)=>L.reduce((a,b)=>fit(g,b)>fit(g,a)+1e-9?b:a);
 const hurt=(g,i,v,d,by)=>{if(!(d>0)||v.hp<=0)return;const was=share(v);v.hp-=d;const now=share(v),q=v.q;
- if(v.hp>0){if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
+ if(v.hp>0){if(i&&!v.shd&&now<=FOE.shieldAt&&v===front(g,1)){v.shd=1;if(g.z[1].fc>0&&!FOE.noShield(q)){g.z[1].fc--;v.sh=1;say(g,1,'flick',v,{id:'Shield'})}}if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
   if(q==='sandy-sujen')for(const l of [.85,.7,.55,.4,.25])if(was>=l&&now<l)flick(g,g.z[i],8);const p=now<.5&&g.z[i].m.find(x=>x.q==='psykat'&&x.rev);if(p){p.rev=0;heal(v,.3);if(by)put(g,1-i,by,'as',1)}}
  else{const F=FATE[q];if(F&&v.fate>=F[0]){v.fate=0;v.hp=F[2]*v.H;say(g,i,'back',v)}else if(q==='zhu-que'&&v.rev){v.rev=0;v.hp=Math.min(1,.4+.04*g.z[i].m.reduce((s,x)=>s+x.bu,0))*v.H;say(g,i,'back',v)}else if(q==='puncheroo-variant'&&v.rev){v.rev=0;v.hp=.1*v.H;say(g,i,'back',v)}}};
 // takes fainted Lumis off the field and brings in the next ones
@@ -182,7 +182,7 @@ const thorn=(u,v)=>{if(u.q==='thornbloom'||/^bloom(-variant)?$/.test(u.q))u.sw=v
 const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);let c=k.hc||free?0:cost(g,i,u,k);if(k.spend&&!free)c=Math.max(c,Math.min(k.spend,Math.floor(z.sp)));u.paid=free?k.c:c;
  if(k.hc)u.hp-=k.hc*(k.cur?u.hp:u.H);if(free)u.hp-=.08*k.c*u.H;if(k.hc&&k.exertion||free)u.nx=0;z.sp-=c;
  if(k.pre){for(const w of ['a','d'])if(k.on[w])lev(v,w,k.on[w])}
- const seen=v.hp;let d=dmg(g,i,u,v,k);if(!i&&k.p&&!v.sh&&FOE.shield(g,v,d)){v.sh=1;y.used=1}const strong=k.p&&ef(k.ty,v)>1,sh=v.sh;if(sh){d=0;v.sh=0}
+ const seen=v.hp;let d=dmg(g,i,u,v,k);const strong=k.p&&ef(k.ty,v)>1,sh=v.sh;if(sh){d=0;v.sh=0}
  say(g,i,'skill',u,{id:k.id,d:Math.min(d,Math.max(0,seen)),free,ins:u.ins,sh,sp:c,to:v.s});
  // benched enemies
  let pc=k.pierce||0;if(k.id==='end-of-all')pc=.1*Math.max(0,Math.min(5,u.a-v.d));else if(k.id==='arc-impact')pc=.1*v.pa;else if(k.id==='dragon-rage')pc=.2*Math.max(0,-v.d);if(CROW.has(u.s)||z.train>1)pc+=z.train>1?.1:0;
@@ -214,7 +214,8 @@ const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);
  z.next=g.t+gap(u)/2;if(i===0&&v.hp>0)y.next=g.t+gap(v);
  if(k.die)u.hp=0;settle(g);if(g.over)return;
  if(k.push&&!sh&&v.hp>0&&front(g,1-i)===v)turnIn(g,1-i,null,'sent off');
- if(k.out&&u.hp>0&&front(g,i)===u&&(k.id!=='star-wand'||(u.n2[k.id]||0)<3)){if(k.pass)z.nxt={...z.nxt,a:u.a,d:u.d};if(k.nxt)z.nxt={...z.nxt,...k.nxt};if(k.id==='relay'){z.nxt={...z.nxt,sw:u.sw};u.sw=0}turnIn(g,i,g.go,'left');g.go=null}settle(g)};
+ // a Shield stops the whole skill, so its user stays (seen with Round Trip)
+ if(k.out&&!sh&&u.hp>0&&front(g,i)===u&&(k.id!=='star-wand'||(u.n2[k.id]||0)<3)){if(k.pass)z.nxt={...z.nxt,a:u.a,d:u.d};if(k.nxt)z.nxt={...z.nxt,...k.nxt};if(k.id==='relay'){z.nxt={...z.nxt,sw:u.sw};u.sw=0}turnIn(g,i,g.go,'left');g.go=null}settle(g)};
 const gap=u=>u.f.iv/Math.max(.5,1+.1*(u.sw-u.pa));
 const basic=(g,i)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);const d=dmg(g,i,u,v,null),q=u.q;say(g,i,'basic',u);hurt(g,1-i,v,d,u);
  // Burn hurts when hit by a basic attack, Leeched heals the attacker, Poisoned hurts when attacking
@@ -246,10 +247,13 @@ const policy=(g,o)=>{for(let n=0;n<5&&!g.over;n++){const z=g.z[0],u=front(g,0),k
 const FOE={
  // seen: it uses a skill as soon as it has the SP, and never saves. Guess: of two it can pay for, it takes the stronger one
  pick(g){const u=front(g,1),v=front(g,0);let best=null,b=-1;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const d=dmg(g,1,u,v,k);if(d>b){b=d;best=k}}return best},
- // mostly seen: after you switch, it brings in a benched Lumi that is stronger by type against your new one. Ties go by team order
- answer(g){const v=front(g,0),z=g.z[1],now=vs(z.m[z.at],v);let j=-1,b=now;for(const k of alive(g,1)){const x=vs(z.m[k],v);if(x>b+1e-9){b=x;j=k}}return j},
- // guess: its one Shield stops your first strong skill. Seen in 8 of 10 fights, but not always at that moment
- shield:(g,v,d)=>!g.z[1].used&&d>=.25*v.H};
+ // guess that fits 7 of 8 switches: after you switch, a benched Lumi comes in if its type multiplier times its share of HP left is this many times better
+ swap:1.75,
+ answer(g){const v=front(g,0),z=g.z[1],now=vs(z.m[z.at],v)*share(z.m[z.at]);let j=-1,b=now*FOE.swap;for(const k of alive(g,1)){const x=vs(z.m[k],v)*share(z.m[k]);if(x>=b&&(j<0||x>b+1e-9)){b=x;j=k}}return j},
+ // guess: a Lumi in front puts up Shield when it first falls to this share of its HP. One charge at the start, and one more for so many SP spent
+ shieldAt:.65,charge:30,
+ // exceptions, by Lumi. Inferaze never used Shield in 7 fights
+ noShield:is('inferaze')};
 const vs=(u,v)=>Math.max(...u.ty.map(t=>ef(t,v))),SLOW=1.5;
 // the skill it can use soonest, for timing your Shield
 const foeNext=g=>{const u=front(g,1);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||!k.p)continue;const c=cost(g,1,u,k);if(c<b){b=c;best=k}}return best};
