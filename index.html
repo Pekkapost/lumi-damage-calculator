@@ -237,7 +237,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <label class="f">Show<select id="rv"><option value="t">Team Ranking</option><option value="" selected>Single Ranking</option></select></label>
 <label class="f">Boss<select id="rb"><option value="sundoll">Sundoll</option><option value="fighter">Barcrow</option><option value="ice">Rimedeer</option><option value="meteofly">Meteofly</option><option value="screamhog">Screamhog</option><option value="lupilfer">Lupilfer - Debuff</option></select></label>
 
-<label class="f tem" id="rscx" hidden>Best By<select id="rsc"><option value="">Damage</option><option value="s">Score, with bonus Lumis</option></select></label>
+<label class="f tem" id="rscx" hidden>Best By<select id="rsc"><option value="s" selected>Score</option><option value="">Damage</option></select></label>
 <label class="f sol">Rank By<select id="rk"><option value="f">Damage in the whole fight</option><option value="h">One skill use</option><option value="s">Damage per SP</option></select></label>
 <label class="f sol">Search<input id="rq" type="text" autocomplete="off" placeholder="Lumi name"></label>
 <div class="pick tem" hidden><label class="f">Must Include<input id="ri" type="text" role="combobox" aria-expanded="false" aria-controls="ril" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Any Lumi"></label><div id="ril" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
@@ -254,7 +254,7 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <div class="tem" id="rxc" hidden></div>
 <p class="note" id="rc" role="status"></p>
 <label class="c" id="rdx" hidden><input id="rd" type="checkbox">Detailed Timeline (every basic attack)</label>
-<div class="scroll box" id="rtw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th id="tmn">Team</th><th id="tmh">Total Damage</th><th>Timeline</th></tr></thead><tbody id="tmb"></tbody></table></div>
+<div class="scroll box" id="rtw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th id="tmn">Team</th><th id="tmh">Score</th><th>Timeline</th></tr></thead><tbody id="tmb"></tbody></table></div>
 <div class="scroll box" id="rsw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh"><table class="rkt"><thead><tr><th>#</th><th>Lumi</th><th>Per SP</th><th>Best Skill</th><th>SP</th><th>Skill Damage</th><th>Basic Attack</th></tr></thead><tbody id="rkb"></tbody></table></div>
 <p class="note" id="rsn">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details.</p>
 <details><summary>How The Ranking Works</summary>
@@ -1084,6 +1084,8 @@ $('kt').innerHTML='<option value="">All types</option>'+T.map(t=>`<option>${t}</
 $('rt').innerHTML='<option value="">All types</option>'+T.map(t=>`<option>${t}</option>`).join('');
 // choices saved before every boss had its ranking file
 if(S.r){if(!BOSS[S.r.rb])delete S.r.rb,delete S.r.rl;if('rfk' in S.r&&S.r.rx==='glacirin')S.r.rx='';}
+// score became the default later, so a choice saved before that is dropped once
+if(!S.sd){if(S.r)delete S.r.rsc;S.sd=1}
 if(S.r)RID.forEach(k=>{if(k in S.r)$(k).value=S.r[k]});
 $('bdb').innerHTML=Object.values(BOSS).map(b=>`<article class="bs"><div class="bsh">${pic(b.s,'big-pic')}<div><h3>${E(b.n)}</h3><div>${els(b.t)}</div><p>Levels ${b.l.join(', ')}</p></div></div>
 ${b.p.map((q,i)=>`<h4>${i?'Weather':'Trait'}: ${E(q[0])}</h4><p>${E(q[1])}</p>`).join('\n')||`<h4>Trait</h4><p>${none}</p>`}
