@@ -146,7 +146,7 @@ const WISH={id:'star-wish',ty:'Psychic',p:35,on:{},me:{}};
 const leave=(g,i)=>{const u=front(g,i),z=g.z[i];if(OUTH[u.q])heal(u,OUTH[u.q]);if(u.q==='stealbat'){z.sp=Math.min(10,z.sp+1);g.z[1-i].sp=Math.max(0,g.z[1-i].sp-1)}if(u.q==='latteccino'&&u.rev){u.rev=0;heal(u,.2);z.sp=Math.min(10,z.sp+2)}
  if(/^sandlord/.test(u.q))z.nxt={...z.nxt,a:u.a,d:u.d};z.up=u.q==='dancyduck-variant'?1.15:1;const v=front(g,1-i);if(/^(hoverhound|levipup|netherfang)$/.test(v.q)&&(u.bu||u.po))z.nxt={...z.nxt,bu:u.bu,po:u.po};u.a=u.d=0;u.as=0};
 const alive=(g,i)=>g.z[i].m.map((u,j)=>j).filter(j=>g.z[i].m[j].hp>0&&j!==g.z[i].at);
-const turnIn=(g,i,w,why)=>{const L=alive(g,i);if(!L.length)return false;leave(g,i);enter(g,i,w!=null&&L.includes(w)?w:i?nextFoe(g,L):bestIn(g,L),0,why);return true};
+const turnIn=(g,i,w,why)=>{const L=alive(g,i);if(!L.length)return false;leave(g,i);if(!i&&g.t>0)g.ans=g.t+SLOW;enter(g,i,w!=null&&L.includes(w)?w:i?nextFoe(g,L):bestIn(g,L),0,why);return true};
 const nextFoe=(g,L)=>{const a=g.z[1].at;return L.find(j=>j>a)??L[0]};
 // which of your Lumis is best placed against the enemy in front: more HP left, better matchup
 const fit=(g,j)=>{const u=g.z[0].m[j],v=front(g,1);return share(u)*(ef(u.f.k[0]?.ty||u.f.at,v)/Math.max(.4,ef(v.f.k[0]?.ty||v.f.at,u)))};
@@ -182,7 +182,7 @@ const thorn=(u,v)=>{if(u.q==='thornbloom'||/^bloom(-variant)?$/.test(u.q))u.sw=v
 const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);let c=k.hc||free?0:cost(g,i,u,k);if(k.spend&&!free)c=Math.max(c,Math.min(k.spend,Math.floor(z.sp)));u.paid=free?k.c:c;
  if(k.hc)u.hp-=k.hc*(k.cur?u.hp:u.H);if(free)u.hp-=.08*k.c*u.H;if(k.hc&&k.exertion||free)u.nx=0;z.sp-=c;
  if(k.pre){for(const w of ['a','d'])if(k.on[w])lev(v,w,k.on[w])}
- const seen=v.hp;let d=dmg(g,i,u,v,k);const strong=k.p&&ef(k.ty,v)>1,sh=v.sh;if(sh){d=0;v.sh=0}
+ const seen=v.hp;let d=dmg(g,i,u,v,k);if(!i&&k.p&&!v.sh&&FOE.shield(g,v,d)){v.sh=1;y.used=1}const strong=k.p&&ef(k.ty,v)>1,sh=v.sh;if(sh){d=0;v.sh=0}
  say(g,i,'skill',u,{id:k.id,d:Math.min(d,Math.max(0,seen)),free,ins:u.ins,sh,sp:c,to:v.s});
  // benched enemies
  let pc=k.pierce||0;if(k.id==='end-of-all')pc=.1*Math.max(0,Math.min(5,u.a-v.d));else if(k.id==='arc-impact')pc=.1*v.pa;else if(k.id==='dragon-rage')pc=.2*Math.max(0,-v.d);if(CROW.has(u.s)||z.train>1)pc+=z.train>1?.1:0;
@@ -242,11 +242,22 @@ const policy=(g,o)=>{for(let n=0;n<5&&!g.over;n++){const z=g.z[0],u=front(g,0),k
   if(o.lead&&g.t<.01&&z.sw<=0&&(FORT(u.q)||u.q==='charigon')){const L=alive(g,0);if(L.length){turnIn(g,0,bestIn(g,L));z.sw=g.t+WAIT;continue}}
   if(!k)return;const quick=u.f.k.find(x=>x!==k&&x.p&&can(g,0,u,x)&&(u.paid=cost(g,0,u,x),dmg(g,0,u,front(g,1),x)>=front(g,1).hp)&&cost(g,0,u,x)<=cost(g,0,u,k));
   if(quick){cast(g,0,quick);continue}if(!can(g,0,u,k)||k.spend&&g.z[0].sp<Math.min(k.spend,9.5)-.01&&k.id!=='ketchup')return;cast(g,0,k)}};
-// the enemy uses its skills in turns, each as soon as it has the SP
-const foeNext=g=>{const z=g.z[1],u=front(g,1),L=u.f.k;if(!L.length)return null;for(let q=0;q<L.length;q++){const k=L[((u.turn||0)+q)%L.length];if(!(k.low&&share(u)>=.5)&&!(k.id==='fall-asleep'&&share(u)>.6)&&!(!k.p&&k.heal&&share(u)>.8)&&!(k.hc&&share(u)<=k.hc+.1))return k}return null};
-const foeAct=g=>{for(let n=0;n<3&&!g.over;n++){const u=front(g,1),k=foeNext(g);if(!k||!can(g,1,u,k))return;u.turn=(u.f.k.indexOf(k)+1)%u.f.k.length;cast(g,1,k)}};
+// ---- how the enemy plays, as read from fights. Each rule is its own entry, so new ones and exceptions are easy to add ----
+const FOE={
+ // seen: it uses a skill as soon as it has the SP, and never saves. Guess: of two it can pay for, it takes the stronger one
+ pick(g){const u=front(g,1),v=front(g,0);let best=null,b=-1;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const d=dmg(g,1,u,v,k);if(d>b){b=d;best=k}}return best},
+ // mostly seen: after you switch, it brings in a benched Lumi that is stronger by type against your new one. Ties go by team order
+ answer(g){const v=front(g,0),z=g.z[1],now=vs(z.m[z.at],v);let j=-1,b=now;for(const k of alive(g,1)){const x=vs(z.m[k],v);if(x>b+1e-9){b=x;j=k}}return j},
+ // guess: its one Shield stops your first strong skill. Seen in 8 of 10 fights, but not always at that moment
+ shield:(g,v,d)=>!g.z[1].used&&d>=.25*v.H};
+const vs=(u,v)=>Math.max(...u.ty.map(t=>ef(t,v))),SLOW=1.5;
+// the skill it can use soonest, for timing your Shield
+const foeNext=g=>{const u=front(g,1);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||!k.p)continue;const c=cost(g,1,u,k);if(c<b){b=c;best=k}}return best};
+const foeAct=g=>{for(let n=0;n<3&&!g.over;n++){const k=FOE.pick(g);if(!k)return;cast(g,1,k)}};
 // plays on to the end. act: what you do whenever something has happened
-const play=(g,act)=>{act(g);for(let n=0;n<2000&&!g.over;n++){const i=g.z[0].next<=g.z[1].next?0:1,t=g.z[i].next;if(t>LEN){g.t=LEN;break}g.t=Math.max(g.t,t);basic(g,i);if(g.over)break;if(i)foeAct(g);if(g.over)break;act(g)}return g};
+const play=(g,act)=>{act(g);if(!g.over)foeAct(g);for(let n=0;n<2000&&!g.over;n++){
+ if(g.ans){const t=Math.min(g.z[0].next,g.z[1].next);if(g.ans<=t){g.t=Math.max(g.t,g.ans);g.ans=0;const j=g.t>=g.z[1].sw&&front(g,1).as<.5?FOE.answer(g):-1;if(j>=0){turnIn(g,1,j,'answer');g.z[1].sw=g.t+WAIT;if(!g.over)foeAct(g);if(!g.over)act(g)}continue}}
+ const i=g.z[0].next<=g.z[1].next?0:1,t=g.z[i].next;if(t>LEN){g.t=LEN;break}g.t=Math.max(g.t,t);basic(g,i);if(g.over)break;if(i)foeAct(g);if(g.over)break;act(g);if(!i&&!g.over)foeAct(g)}return g};
 // a win counts most, then HP left and time. A loss counts by the enemy HP taken off
 const value=g=>{const A=g.z[0].m.reduce((s,u)=>s+share(u),0),B=g.z[1].m.reduce((s,u)=>s+share(u),0);return g.over===1?1000+100*A/g.z[0].m.length+(LEN-g.t)*.5:300*(1-B/g.z[1].m.length)+20*A/3+(g.over?-10+g.t/12:0)};
 const STY=[{w:1,low:.3},{w:0,low:.3},{w:2,low:0},{w:1,low:0,lead:1}];
@@ -301,9 +312,10 @@ const search=async o=>{const B=o.foes.map(make),memo={},M=(s,k)=>memo[s+'|'+k]??
  for(const e of top){for(const fk of o.fk?[o.fk]:FLK)for(const p of perms(e.t)){const r=quick(p.map(q=>M(...q)),B,fk);if(r.v>e.v||e.fk!==fk&&r.v>e.v)Object.assign(e,{v:r.v,o:r.o,t:p,fk})}n++;await rest(.7+.12*n/top.length,'Trying orders and Flicker Skills')}
  top=vary(top.sort((a,b)=>b.v-a.v),8,1);n=0;
  // enemies with more HP and Attack than expected
- const harder=x=>B.map(f=>({...f,H:f.H*x,pow:f.pow*x}));
+ const tests=[[1,1],[1,1.25],[1.2,1],[1.2,1.25]].map(([h,p])=>B.map(f=>({...f,H:f.H*h,pow:f.pow*p})));
  for(const e of top){const A=e.t.map(q=>M(...q));let g=null,gv=-1e9;for(const y of STY.slice(0,3)){const h=plan(A,B,e.fk,y),v=value(h);if(v>gv){g=h;gv=v}await rest(.82+.17*n/top.length,'Planning the moves')}
-  e.g=g;e.v=gv;e.win=g.over===1;e.safe=0;if(e.win)for(const x of [1.1,1.25,1.5]){const h=plan(A,harder(x),e.fk,e.o,false);await rest(.82+.17*n/top.length,'Planning the moves');if(h.over!==1)break;e.safe=x}n++;await rest(.82+.17*n/top.length,'Planning the moves')}
+  e.g=g;e.v=gv;e.win=g.over===1;// how often it still wins when it is played plainly, without looking ahead, also against stronger enemies
+  e.safe=tests.reduce((s,Q)=>s+STY.reduce((q,y)=>q+(quick(A,Q,e.fk,[y]).v>500),0),0)/tests.length/STY.length;n++;await rest(.82+.17*n/top.length,'Planning the moves')}
  return top.sort((a,b)=>b.win-a.win||b.safe-a.safe||b.v-a.v).slice(0,5)};
 const perms=t=>t.length<2?[t]:t.flatMap((q,i)=>perms(t.filter((_,j)=>j!==i)).map(r=>[q,...r]));
 return {skill,make,dmg,start,plan,play,policy,quick,value,search,learnable,share,STY,LAB}};
