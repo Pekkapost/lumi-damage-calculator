@@ -319,11 +319,15 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <label class="f">Stars<select id="cs2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="f">Learned Skill<select id="ck2"><option value="">Not known</option></select></label>
 </fieldset></div>
+<div class="form filt rkf cl1" style="margin-top:12px"><label class="f">Enemy Stats<select id="cweak"><option value="">Full</option><option value="1">Lower</option></select></label></div>
+<p class="note">Standard 670 has full stats. Standard 671 and Season 128 had about 9% lower ones. If you are not sure, keep Full.</p>
 <h2>Your Lumis</h2>
 <div class="form filt rkf cl1">
 <label class="f">Level<input id="clv" type="number" inputmode="numeric" min="1" max="150" value="150"></label>
 <label class="f">Stars<select id="cst"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="f">Reaction Time<select id="clag"><option value="1">1 second</option><option value="2" selected>2 seconds</option><option value="3">3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6">6 seconds</option></select></label>
 </div>
+<p class="note">Reaction Time is how long you need to act after a Lumi faints or a new enemy comes in.</p>
 <label class="c"><input id="cmy" type="checkbox" checked>Use the level, nature and stars I saved on the Calculator</label>
 <h2>Filters</h2>
 <div class="form filt rkf cl1">
@@ -352,9 +356,9 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <div class="scroll box" id="ctw" style="max-height:none" tabindex="0" role="region" aria-labelledby="clh" hidden><table class="tmt clt"><thead><tr><th>#</th><th>Team, In This Order</th><th>Result</th><th>How To Play It</th></tr></thead><tbody id="ctb"></tbody></table></div>
 <details><summary>How The Guess Is Made</summary>
 <p>The page plays many three against three fights and keeps the teams that do best. The damage formula was checked against real Climbers fights, but only with one enemy Lumi. Crits, chances and random hits count as their average, so a real fight can go better or worse.</p>
-<p>The plan is played perfectly here, so a real fight is harder. A tested plan that wins here was lost twice and won once in the game. Best Odds means the team mostly wins here even when it is played plainly and the enemies are up to 25% stronger. Fair Odds wins some of those fights, and a Hard Fight needs the plan to go almost exactly right.</p>
-<p>Read from fights: enemies start with 3 SP, share it, and use a skill as soon as they can pay for it. After a faint the next Lumi in their order comes in. A Lumi uses Shield when it first falls to about two thirds of its HP, if a charge is left, so break it with a cheap skill.</p>
-<p>These parts are guesses: of two skills they take the stronger one. When you switch to a Lumi that resists the enemy and is strong against it, they answer with the benched Lumi that has the best type against yours. Other switches they sometimes make are not counted. You can switch every 12 seconds. A skill that costs HP needs 5 basic attacks before it can be used again.</p>
+<p>The plan is played without mistakes here, so a real fight is harder. One plan that wins here was lost twice and won once in the game, most likely because of slow reactions. Below the time left you see how quickly you have to react to win in this simulation without following the plan exactly. Best Odds means the team mostly wins here even when it is played plainly and the enemies are up to 25% stronger. Fair Odds wins some of those fights, and a Hard Fight needs the plan to go almost exactly right.</p>
+<p>Read from fights: enemies start with 3 SP, share it, and use a skill as soon as they can pay for it. After a faint the next Lumi in their order comes in. A Lumi uses Shield when it first falls below 70% of its HP, if a charge is left, so break it with a cheap skill.</p>
+<p>These parts are guesses: of two skills they take the stronger one. When you switch to a Lumi that is strong against the enemy, they answer with the benched Lumi that has the best type against yours. Other switches they sometimes make are not counted. You can switch every 12 seconds. A skill that costs HP needs 5 basic attacks before it can be used again.</p>
 <p>Traits and skills follow their in-game text. Traps, summons, copied skills and a few rare trait effects are not counted.</p>
 </details>
 </section>
@@ -1116,7 +1120,7 @@ const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches.')+(left?` ${left} more cannot be ranked until their stats are recorded.`:'');
  $('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${/^\d+$/.test(r.sp)?r.sp:E(r.sp||'?')}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')};
 // Climbers tab. climbers.js plays the fights and is loaded when the tab is first opened
-const CID=['ce0','ce1','ce2','cv0','cv1','cv2','cs0','cs1','cs2','ck0','ck1','ck2','clv','cst','cmy','cry','cty','cfk'];
+const CID=['ce0','ce1','ce2','cv0','cv1','cv2','cs0','cs1','cs2','ck0','ck1','ck2','clv','cst','cmy','cry','cty','cfk','clag','cweak'];
 let climb,searching=0;const loadClimb=()=>climb??=new Promise(r=>{const e=document.createElement('script');e.src='climbers.js';e.onload=()=>r(window.CLIMBERS({T,DB,SK,TR,SE,FH,ALLSP,SETW,SETF,WXSP,ENTRY,FLE,RESET,FIA,CROW,STREAM,eff,WX,FL,unit,starB,slug}));e.onerror=()=>{climb=null;r(null)};document.head.append(e)});
 const climbS=S.c??={in:[],out:[]},inOut=k=>climbS[k].filter(s=>DB[s]),foeOf=i=>byName[$('ce'+i).value.trim().toLowerCase()];
 const saveClimb=()=>{for(const k of CID)climbS[k]=get($(k));save()};
@@ -1132,7 +1136,7 @@ $('p5').addEventListener('input',e=>{const k=e.target.dataset.cab;if(k){$(k).val
 const climbMoves=log=>{const c=[0,0],rows=[],row=(e,h,cls='')=>{const n=hits(c[e.i]);c[e.i]=0;const x=e.i?`<div>${n}<div>${h}</div></div>`:n+(n?' ':'')+h;rows.push(`<li class="${cls}"><b>${e.t.toFixed(1)}s</b><div class="my">${e.i?'':x}</div><div class="foe">${e.i?x:''}</div></li>`)},nm=s=>E(DB[s][0]);let last;
  for(const e of log){const k=e.kind;if(k==='basic'){c[e.i]++;continue}
   if(k==='start'){if(!e.i)rows.push(`<li class="in"><b>0.0s</b><div class="my">Start with ${nm(e.s)}</div><div class="foe">${nm(log.find(q=>q.i&&q.kind==='start').s)}</div></li>`)}
-  else if(k==='enter')row(e,(e.i?`${nm(e.s)} comes in`:e.why||last?.kind==='faint'&&!last.i?`${nm(e.s)} comes in`:`Switch to ${nm(e.s)}`)+(e.why==='left'?` <span class="why">(${e.i?'the other one':'the one before'} left with its skill)</span>`:e.why==='answer'?' <span class="why">(answers your switch)</span>':e.why?' <span class="why">(forced switch)</span>':''),'in');
+  else if(k==='enter')row(e,(e.i?`${nm(e.s)} comes in`:e.why||last?.kind==='faint'&&!last.i?`${nm(e.s)} comes in`:`Switch to ${nm(e.s)}`)+(e.why==='left'?` <span class="why">(${e.i?'the other one':'the one before'} left with its skill)</span>`:e.why==='faint'?'':e.why==='fled'?' <span class="why">(the one before left by itself)</span>':e.why==='answer'?' <span class="why">(answers your switch)</span>':e.why?' <span class="why">(forced switch)</span>':''),'in');
   else if(k==='flick'){if(e.id!=='Exert')row(e,`<span>Flicker Skill: <b>${e.id}</b></span>`)}
   else if(k==='faint')row(e,`<span class="fnt">${nm(e.s)} faints</span>`);
   else if(k==='back')row(e,`${nm(e.s)} gets back up`);
@@ -1142,18 +1146,18 @@ const climbMoves=log=>{const c=[0,0],rows=[],row=(e,h,cls='')=>{const n=hits(c[e
 let plans=[];const openPlan=d=>{const o=d.querySelector('ol');if(d.open&&!o.innerHTML)o.innerHTML=climbMoves(plans[d.dataset.i].g.log)};
 $('ctb').addEventListener('toggle',e=>openPlan(e.target),true);
 const fillClimb=(L,C)=>{plans=L;$('ctw').hidden=!L.length;$('ctb').innerHTML=L.map((e,i)=>{const left=e.g.z[0].m.map(C.share),foe=e.g.z[1].m.map(C.share),up=left.filter(x=>x>0).length;
- return `<tr><td>${i+1}</td><td>${e.t.map(([s,k],j)=>`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button><small class="bn">${left[j]>0?Math.max(1,Math.round(left[j]*100))+'% HP':'Faints'}</small></div>${k?`<small class="kn">with ${skl(k,SK[k][0])}</small>`:''}`).join('')}</td><td data-l="Result"><b>${e.win?e.safe>=.75?'Best Odds':e.safe>=.35?'Fair Odds':'Hard Fight':'Loses'}</b><br><small>${e.win?`${Math.round(120-e.g.t)}s left`:`${Math.round(foe.reduce((a,b)=>a+b,0)/foe.length*100)}% enemy HP left`}</small><small class="fk">${e.g.z[0].fu?`${e.fk} (${e.g.z[0].fu})`:'No Flicker Skill'}</small></td><td data-l="How To Play It"><details data-i="${i}"${i?'':' open'}><summary>${num(e.g.log.filter(q=>!q.i&&q.kind==='skill').length,'skill')}, ${e.g.t.toFixed(0)}s</summary><ol></ol></details></td></tr>`}).join('');$('ctb').querySelectorAll('details').forEach(openPlan)};
+ return `<tr><td>${i+1}</td><td>${e.t.map(([s,k],j)=>`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button><small class="bn">${left[j]>0?Math.max(1,Math.round(left[j]*100))+'% HP':'Faints'}</small></div>${k?`<small class="kn">with ${skl(k,SK[k][0])}</small>`:''}`).join('')}</td><td data-l="Result"><b>${e.win?e.safe>=.75?'Best Odds':e.safe>=.35?'Fair Odds':'Hard Fight':'Loses'}</b><br><small>${e.win?`${Math.round(120-e.g.t)}s left<br>${e.lag<0?'only if played exactly':e.lag>7?'slow reactions are fine':e.lag?`react within ${e.lag}s`:'react at once'}`:`${Math.round(foe.reduce((a,b)=>a+b,0)/foe.length*100)}% enemy HP left`}</small><small class="fk">${e.g.z[0].fu?`${e.fk} (${e.g.z[0].fu})`:'No Flicker Skill'}</small></td><td data-l="How To Play It"><details data-i="${i}"${i?'':' open'}><summary>${num(e.g.log.filter(q=>!q.i&&q.kind==='skill').length,'skill')}, ${e.g.t.toFixed(0)}s</summary><ol></ol></details></td></tr>`}).join('');$('ctb').querySelectorAll('details').forEach(openPlan)};
 $('cgo').addEventListener('click',async()=>{if(searching){searching=0;return}const say=t=>{$('cmsg').textContent=t},foes=[0,1,2].map(i=>[foeOf(i),i]).filter(q=>q[0]);
  if(!foes.length){say('Pick at least one enemy Lumi first.');$('ce0').focus();return}
  const me=searching=Date.now(),stop=()=>{if(searching===me)searching=0;$('cgo').textContent='Find A Team';$('cpr').hidden=true;$('ctw').style.opacity=''};$('cgo').textContent='Stop';$('cpr').value=0;$('cpr').hidden=false;$('ctw').style.opacity=.45;say('Trying teams…');
  const C=await loadClimb();if(!C){stop();return say('The fight calculation could not be loaded. Reload the page to try again.')}
  // an enemy without recorded stats fights as a middle Lumi
  const known=ids.filter(s=>DB[s][2].every(q=>q>1)&&DB[s][7].i&&DB[s][7].e),mid=f=>known.map(f).sort((a,b)=>a-b)[known.length>>1],gaps=[];
- const num0=(i,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(n(i))||lo)),team=foes.map(([s,i])=>{const o={s,lv:num0('cv'+i,1,999),stars:n('cs'+i),k:$('ck'+i).value};if(!known.includes(s)){gaps.push(DB[s][0]);const x=DB[s];if(!x[2].every(q=>q>1))o.b=[0,1,2].map(k=>mid(q=>+DB[q][2][k]));o.a=[x[3][0]||mid(q=>+DB[q][3][0]),x[3][1]||x[1][0],x[7].i||mid(q=>+DB[q][7].i),x[7].e||mid(q=>+DB[q][7].e)]}return o});
+ const num0=(i,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(n(i))||lo)),team=foes.map(([s,i])=>{const o={s,lv:num0('cv'+i,1,999),stars:n('cs'+i),k:$('ck'+i).value,weak:!!$('cweak').value};if(!known.includes(s)){gaps.push(DB[s][0]);const x=DB[s];if(!x[2].every(q=>q>1))o.b=[0,1,2].map(k=>mid(q=>+DB[q][2][k]));o.a=[x[3][0]||mid(q=>+DB[q][3][0]),x[3][1]||x[1][0],x[7].i||mid(q=>+DB[q][7].i),x[7].e||mid(q=>+DB[q][7].e)]}return o});
  const all={lv:num0('clv',1,150),stars:n('cst')},own=$('cmy').checked,mine=s=>{const v=own&&S.lumis[s];return v?{lv:Math.max(1,Math.min(150,+v[0]||150)),up:v[1],dn:v[2],stars:+v[3]||0}:all};
  const ry=$('cry').value,ty=$('cty').value,out=new Set(inOut('out')),must=inOut('in'),pool=ids.filter(s=>!out.has(s)&&(!ry||DB[s][7].y===ry)&&(!ty||DB[s][1].includes(ty)));
  const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm'),rd:n('crd')};
- try{const L=await C.search({foes:team,mine,cab,pool,must,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
+ try{const L=await C.search({foes:team,mine,cab,pool,must,lag:+$('clag').value,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
   const skip=must.filter(s=>!known.includes(s)).map(s=>DB[s][0]);
   fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. A plan that wins here can still lose in the game.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so be careful with this one.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''))}
  catch(e){if(e!==0)throw e;say('Stopped.')}finally{stop()}});
