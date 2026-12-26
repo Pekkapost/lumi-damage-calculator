@@ -342,7 +342,7 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <p>The plan is played without mistakes here, so a real fight is harder. One plan that wins here was lost twice and won once in the game, most likely because of slow reactions. Below the time left you see how quickly you have to react to win in this simulation without following the plan exactly. Best Odds means the team mostly wins here even when it is played plainly and the enemies are up to 25% stronger. Fair Odds wins some of those fights, and a Hard Fight needs the plan to go almost exactly right.</p>
 <p>Read from fights: enemies start with 3 SP, share it, and use a skill as soon as they can pay for it. After a faint the next Lumi in their order comes in. A Lumi uses Shield when it first falls below 70% of its HP, if a charge is left, so break it with a cheap skill.</p>
 <p>These parts are guesses: of two skills they take the stronger one. When you switch to a Lumi that is strong against the enemy, they answer with the benched Lumi that has the best type against yours. Other switches they sometimes make are not counted. You can switch every 12 seconds. A skill that costs HP needs 5 basic attacks before it can be used again.</p>
-<p>Flicker Blessing is rolled at random in the fights that decide the odds. The plan itself uses the average, half an Attack Level and half a Defense Level for each Flicker Skill.</p>
+<p>In Season, Flicker Blessing is rolled at random in the fights that decide the odds. The plan itself uses the average, half an Attack Level and half a Defense Level for each Flicker Skill.</p>
 <p>Traits and skills follow their in-game text. Traps, summons, copied skills and a few rare trait effects are not counted.</p>
 </details>
 </section>
@@ -367,8 +367,8 @@ table.db,.db tbody{display:block}.db thead{display:none}
 </div>
 <p class="note">These are the "Season Level Bonus" lines under Bonus Details on any Lumi. They go up during the season, so update them now and then.</p>
 <h2>Flicker Blessing</h2>
-<label class="c"><input id="fbl" type="checkbox" checked>I have Flicker Blessing</label>
-<p class="note">Using a Flicker Skill gives your Lumi 1 Attack Level or 1 Defense Level at random. Only the Climbers tab counts it.</p>
+<label class="c"><input id="fbl" type="checkbox" checked>Count Flicker Blessing</label>
+<p class="note">Using a Flicker Skill gives a Lumi 1 Attack Level or 1 Defense Level at random. It counts on the Climbers tab in Season mode only, for both teams.</p>
 <p class="note">Update these after an upgrade. Every hit so far used the Cabinet values filled in here, so other values are a prediction. Attack made no difference in the Climbers fights tested so far.</p>
 </section>
 </div>
@@ -1167,7 +1167,7 @@ $('cgo').addEventListener('click',async()=>{if(searching){searching=0;return}con
  const all={lv:num0('clv',1,150),stars:n('cst')},own=$('cmy').checked,mine=s=>{const v=own&&S.lumis[s];return v?{lv:Math.max(1,Math.min(150,+v[0]||150)),up:v[1],dn:v[2],stars:+v[3]||0}:all};
  const ry=$('cry').value,ty=$('cty').value,out=new Set(inOut('out')),must=inOut('in'),pool=ids.filter(s=>!out.has(s)&&(!ry||DB[s][7].y===ry)&&(!ty||DB[s][1].includes(ty)));
  const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm'),rd:n('crd')};
- try{const L=await C.search({foes:team,mine,cab,pool,must,season:$('cmo').value?s=>DB[s][7].o?.[0]==='S2':null,bless:$('fbl').checked,lag:+$('clag').value,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
+ try{const L=await C.search({foes:team,mine,cab,pool,must,season:$('cmo').value?s=>DB[s][7].o?.[0]==='S2':null,bless:$('fbl').checked&&!!$('cmo').value,lag:+$('clag').value,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
   const skip=must.filter(s=>!known.includes(s)).map(s=>DB[s][0]);
   fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. A plan that wins here can still lose in the game.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so be careful with this one.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''))}
  catch(e){if(e!==0)throw e;say('Stopped.')}finally{stop()}});

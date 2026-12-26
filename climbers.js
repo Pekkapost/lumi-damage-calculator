@@ -160,7 +160,7 @@ const nextFoe=(g,L)=>{const a=g.z[1].at;return L.find(j=>j>a)??L[0]};
 const fit=(g,j)=>{const u=g.z[0].m[j],v=front(g,1);return share(u)*(ef(u.f.k[0]?.ty||u.f.at,v)/Math.max(.4,ef(v.f.k[0]?.ty||v.f.at,u)))};
 const bestIn=(g,L)=>L.reduce((a,b)=>fit(g,b)>fit(g,a)+1e-9?b:a);
 const hurt=(g,i,v,d,by)=>{if(!(d>0)||v.hp<=0)return;const was=share(v);v.hp-=d;const now=share(v),q=v.q;
- if(v.hp>0){if(i&&!v.shd&&now<=FOE.shieldAt&&v===front(g,1)){v.shd=1;if(g.z[1].fc>0&&!FOE.noShield(q)){g.z[1].fc--;v.sh=1;say(g,1,'flick',v,{id:'Shield'})}}if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
+ if(v.hp>0){if(i&&!v.shd&&now<=FOE.shieldAt&&v===front(g,1)){v.shd=1;if(g.z[1].fc>0&&!FOE.noShield(q)){g.z[1].fc--;v.sh=1;blessed(v);say(g,1,'flick',v,{id:'Shield'})}}if(FLUF[q]&&now<FLUF[q][0]&&v.rev>0){v.rev=q==='flufferfly-variant'&&v.rev===1?.5:0;heal(v,FLUF[q][1]);v.as=1}if(q==='snoozpider'&&now<.5&&!v.low)v.low=1;if(LYC(q)&&now<.5&&!v.low){v.low=1;v.sw=cap(v.sw+1)}
   if(q==='sandy-sujen')for(const l of [.85,.7,.55,.4,.25])if(was>=l&&now<l)flick(g,g.z[i],8);const p=now<.5&&g.z[i].m.find(x=>x.q==='psykat'&&x.rev);if(p){p.rev=0;heal(v,.3);if(by)put(g,1-i,by,'as',1)}}
  else{const F=FATE[q];if(F&&v.fate>=F[0]){v.fate=0;v.hp=F[2]*v.H;say(g,i,'back',v)}else if(q==='zhu-que'&&v.rev){v.rev=0;v.hp=Math.min(1,.4+.04*g.z[i].m.reduce((s,x)=>s+x.bu,0))*v.H;say(g,i,'back',v)}else if(q==='puncheroo-variant'&&v.rev){v.rev=0;v.hp=.1*v.H;say(g,i,'back',v)}}};
 // takes fainted Lumis off the field and brings in the next ones
@@ -184,7 +184,8 @@ const cost=(g,i,u,k)=>{if(k.hc)return 0;const z=g.z[i],v=front(g,1-i),y=g.z[1-i]
  return Math.max(k.id==='end-of-all'?3:1,Math.min(10,Math.ceil(c-u.wet-1e-6)))};
 const can=(g,i,u,k,free)=>{if(k.low&&share(u)>=.5)return false;if(k.id==='fall-asleep'&&u.as>=.5)return false;if(free)return u.nx>=5&&u.hp>.08*k.c*u.H*1.001;
  if(k.hc)return (!k.exertion||u.nx>=5)&&u.hp>k.hc*(k.cur?u.hp:u.H)*1.001+1;return g.z[i].sp+1e-6>=cost(g,i,u,k)};
-const terror=(g,i,u)=>{const z=g.z[i];if(!z.m.some(x=>x.hp>0&&x.q==='pterolux'))return;const v=front(g,1-i);if(!v.ty.includes('Divine'))v.a=v.d=Math.min(v.a,v.d);if(u.q==='pterolux')u.a=u.d=Math.max(u.a,u.d)};
+// Pterolux's trait, for its whole team. It keeps working after Pterolux has fainted (seen)
+const terror=(g,i,u)=>{const z=g.z[i];if(!z.m.some(x=>x.q==='pterolux'))return;const v=front(g,1-i);if(!v.ty.includes('Divine'))v.a=v.d=Math.min(v.a,v.d);if(u.q==='pterolux')u.a=u.d=Math.max(u.a,u.d)};
 const thorn=(u,v)=>{if(u.q==='thornbloom'||/^bloom(-variant)?$/.test(u.q))u.sw=v.le;if(u.q==='thornbloom'||u.q==='bloomveil'){const w=u.q==='thornbloom'?'a':'d',x=Math.floor(v.le);u[w]=lim(u[w]-u.tl+x);u.tl=x}if(BAT(u.q)){const h=share(u);u.sw=h>.95?5:h>.9?4:h>.5?3:h>.3?2:h>.1?1:0}};
 // uses a skill. free: paid with HP through Exert
 const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);let c=k.hc||free?0:cost(g,i,u,k);if(k.spend&&!free)c=Math.max(c,Math.min(k.spend,Math.floor(z.sp)));u.paid=free?k.c:c;
@@ -244,9 +245,10 @@ const wish=(g,o)=>{const u=front(g,0),v=front(g,1);let best=null,b=-1;for(const 
    const x=(Math.min(d,left*1.15)+worth(g,u,v,k,o.w))/(k.spend?u.paid:c);if(x>b){b=x;best=k}}return best};
 const flickNow=(g,k)=>{const z=g.z[0],u=front(g,0);if(z.fc<1||!z.fk)return '';switch(z.fk){case 'Shield':{if(u.sh)return '';const y=g.z[1],e=front(g,1),n=foeNext(g);return n&&n.p>20&&y.sp+e.f.rg*1.5>=cost(g,1,e,n)?'Shield':''}
   case 'Healing':return share(u)<.55?'Healing':'';case 'Inspire':return k&&k.p&&!u.ins&&can(g,0,u,k)&&(k.p>=50||z.fc>1)?'Inspire':'';case 'Exert':{const x=u.f.k[0];return x&&x.c&&!x.spend&&x.p&&!x.out&&!x.die&&u.nx>=5&&share(u)>.08*x.c+.25?'Exert':''}}return ''};
-// Flicker Blessing: 1 Attack or 1 Defense Level at random for the Lumi in front. dice: a function that rolls it, or null for the average
+// Flicker Blessing, in Season: 1 Attack or 1 Defense Level at random for the Lumi in front, on both sides. dice: a function that rolls it, or null for the average
 let bless=false,dice=null;const seeded=s=>()=>{s=s*16807%2147483647;return s/2147483647};
-const useFlick=(g,w)=>{const z=g.z[0],u=front(g,0);if(bless){if(dice)lev(u,dice()<.5?'a':'d',1);else{lev(u,'a',.5);lev(u,'d',.5)}}z.fc--;z.fu++;u.enh=1;say(g,0,'flick',u,{id:w});if(z.m.some(x=>x.q==='geniphant'&&x.hp>0))z.sp=Math.min(10,z.sp+1);if(/^(babyshell|girlshell)$/.test(u.q))wetten(u,2);
+const blessed=u=>{if(!bless)return;if(dice)lev(u,dice()<.5?'a':'d',1);else{lev(u,'a',.5);lev(u,'d',.5)}};
+const useFlick=(g,w)=>{const z=g.z[0],u=front(g,0);blessed(u);z.fc--;z.fu++;u.enh=1;say(g,0,'flick',u,{id:w});if(z.m.some(x=>x.q==='geniphant'&&x.hp>0))z.sp=Math.min(10,z.sp+1);if(/^(babyshell|girlshell)$/.test(u.q))wetten(u,2);
  if(w==='Shield')u.sh=1;else if(w==='Healing')heal(u,.3);else if(w==='Inspire')u.ins=1;else if(w==='Exert')cast(g,0,u.f.k[0],true)};
 const policy=(g,o)=>{for(let n=0;n<5&&!g.over;n++){const z=g.z[0],u=front(g,0),k=wish(g,o),f=flickNow(g,k);if(f){useFlick(g,f);continue}
   if(g.t>=z.sw&&u.as<.5&&o.low&&share(u)<o.low){const L=alive(g,0).filter(j=>share(z.m[j])>share(u)+.25);if(L.length){turnIn(g,0,bestIn(g,L));z.sw=g.t+WAIT;continue}}
