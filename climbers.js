@@ -261,7 +261,7 @@ const FOE={
  pick(g){const u=front(g,1),v=front(g,0);let best=null,b=-1;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const d=dmg(g,1,u,v,k);if(d>b){b=d;best=k}}return best},
  // fits 11 of 12 switches: after you switch, it only gives way if your new Lumi is strong against it.
  // Then the benched Lumi with the best type multiplier against yours comes in. Ties go by team order, HP does not matter
- answer(g){const v=front(g,0),u=front(g,1),z=g.z[1];let j=-1,b=vs(u,v);if(vs(v,u)<=1&&!FOE.shy(u.s))return j;for(const k of alive(g,1)){const x=vs(z.m[k],v);if(x>b+1e-9){b=x;j=k}}return j},
+ answer(g){const v=front(g,0),u=front(g,1),z=g.z[1];let j=-1,b=vs(u,v);if(vs(v,u)<=1&&!FOE.loose(u.s))return j;for(const k of alive(g,1)){const x=vs(z.m[k],v);if(x>b+1e-9){b=x;j=k}}return j},
  // seen 9 times: a Lumi in front puts up Shield once it is below this share of its HP. One charge at the start. Guess: one more for so many SP spent
  shieldAt:.7,charge:30,
  // some stages have weaker enemies. In the two that were read, their stats are lower by this factor and their damage by its square
@@ -270,12 +270,14 @@ const FOE={
  noShield:is('inferaze searbird shadowbun'),
  // comes back itself when it uses Round Trip right after coming in
  returns:is('searbird'),
- // leaves by itself below half its HP when it has no Shield up, and also answers a switch when yours is not strong against it
- shy:is('ennefox'),
- // guess that fits 3 of 3: a Leeched Lumi leaves to lose the Leeched, at most this often in seconds and never behind a Shield. The best type comes in, then the one with more HP
- leech:9,
- shakes(g){const z=g.z[1],u=front(g,1),v=front(g,0);if(!(u.le>0)||u.sh||u.as>=.5||g.t<(z.shook??-99)+FOE.leech||g.t-u.tin<1)return -1;const L=alive(g,1),m=z.m;return L.length?L.reduce((a,b)=>{const x=vs(m[b],v)-vs(m[a],v);return x>1e-9||x>-1e-9&&share(m[b])>share(m[a])+1e-9?b:a}):-1},
- flees(g){const u=front(g,1);if(!FOE.shy(u.s)||u.sh||share(u)>=.5||g.t<g.z[1].sw)return -1;const L=alive(g,1);return L.length?L.reduce((a,b)=>vs(g.z[1].m[b],front(g,0))>vs(g.z[1].m[a],front(g,0))+1e-9?b:a):-1}};
+ // guess: leaves by itself below half its HP when it has no Shield up
+ shy:is('ennefox shadowbun'),
+ // answers a switch even when yours is not strong against it
+ loose:is('ennefox'),
+ // guess: it keeps checking its matchup, not only after your switch, and waits this long between two swaps of its own
+ wait:9.5,
+ checks(g){const u=front(g,1),v=front(g,0);return g.t<g.z[1].sw||u.as>=.5||g.t-Math.max(u.tin,v.tin)<SLOW?-1:FOE.answer(g)},
+ flees(g){const u=front(g,1),z=g.z[1],v=front(g,0);if(!FOE.shy(u.s)||u.sh||share(u)>=.5||g.t<z.sw)return -1;const L=alive(g,1),m=z.m;return L.length?L.reduce((a,b)=>{const x=vs(m[b],v)-vs(m[a],v);return x>1e-9||x>-1e-9&&share(m[b])>share(m[a])+1e-9?b:a}):-1}};
 const vs=(u,v)=>Math.max(...u.ty.map(t=>ef(t,v))),SLOW=1.5;
 // the skill it can use soonest, for timing your Shield
 const foeNext=g=>{const u=front(g,1);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||!k.p)continue;const c=cost(g,1,u,k);if(c<b){b=c;best=k}}return best};
@@ -286,8 +288,8 @@ const foeAct=g=>{for(let n=0;n<3&&!g.over;n++){const k=FOE.pick(g);if(!k)return;
 const play=(g,now)=>{const act=x=>{x.idle=ready(x)<=x.t+1e-6;if(x.idle)now(x)};act(g);if(!g.over)foeAct(g);for(let n=0;n<2000&&!g.over;n++){
  // the moment you are ready again, when that is before the next attack
  if(!g.idle){const r=ready(g);if(r<Math.min(g.z[0].next,g.z[1].next,g.ans||1e9)&&r<LEN){g.t=Math.max(g.t,r);act(g);if(!g.over)foeAct(g);continue}}
- if(g.ans){const t=Math.min(g.z[0].next,g.z[1].next);if(g.ans<=t){g.t=Math.max(g.t,g.ans);g.ans=0;const j=g.t>=g.z[1].sw&&front(g,1).as<.5?FOE.answer(g):-1;if(j>=0){turnIn(g,1,j,'answer');g.z[1].sw=g.t+WAIT;if(!g.over)foeAct(g);if(!g.over)act(g)}continue}}
- const i=g.z[0].next<=g.z[1].next?0:1,t=g.z[i].next;if(t>LEN){g.t=LEN;break}g.t=Math.max(g.t,t);basic(g,i);if(g.over)break;if(i)foeAct(g);if(g.over)break;{const s=FOE.shakes(g),j=s>=0?s:FOE.flees(g);if(j>=0){if(s>=0){g.z[1].shook=g.t;front(g,1).le=0}turnIn(g,1,j,'fled');g.z[1].sw=g.t+WAIT;foeAct(g);if(g.over)break}}act(g);if(!i&&!g.over)foeAct(g)}return g};
+ if(g.ans){const t=Math.min(g.z[0].next,g.z[1].next);if(g.ans<=t){g.t=Math.max(g.t,g.ans);g.ans=0;const j=g.t>=g.z[1].sw&&front(g,1).as<.5?FOE.answer(g):-1;if(j>=0){turnIn(g,1,j,'answer');g.z[1].sw=g.t+FOE.wait;if(!g.over)foeAct(g);if(!g.over)act(g)}continue}}
+ const i=g.z[0].next<=g.z[1].next?0:1,t=g.z[i].next;if(t>LEN){g.t=LEN;break}g.t=Math.max(g.t,t);basic(g,i);if(g.over)break;if(i)foeAct(g);if(g.over)break;{const s=FOE.checks(g),j=s>=0?s:FOE.flees(g);if(j>=0){turnIn(g,1,j,'fled');g.z[1].sw=g.t+FOE.wait;foeAct(g);if(g.over)break}}act(g);if(!i&&!g.over)foeAct(g)}return g};
 // a win counts most, then HP left and time. A loss counts by the enemy HP taken off
 const value=g=>{const A=g.z[0].m.reduce((s,u)=>s+share(u),0),B=g.z[1].m.reduce((s,u)=>s+share(u),0);return g.over===1?1000+100*A/g.z[0].m.length+(LEN-g.t)*.5:300*(1-B/g.z[1].m.length)+20*A/3+(g.over?-10+g.t/12:0)};
 const STY=[{w:1,low:.3},{w:0,low:.3},{w:2,low:0},{w:1,low:0,lead:1}];
