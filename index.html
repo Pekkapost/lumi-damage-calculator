@@ -236,19 +236,21 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 <div class="form filt rkf">
 <label class="f">Show<select id="rv"><option value="t">Team Ranking</option><option value="" selected>Single Ranking</option></select></label>
 <label class="f">Boss<select id="rb"><option value="sundoll">Sundoll</option><option value="fighter">Barcrow</option><option value="ice">Rimedeer</option><option value="meteofly">Meteofly</option><option value="screamhog">Screamhog</option><option value="lupilfer">Lupilfer - Debuff</option></select></label>
-<label class="f">Boss Level<input id="rl" type="number" min="1" value="185"></label>
 
 <label class="f tem" id="rscx" hidden>Best By<select id="rsc"><option value="">Damage</option><option value="s">Score, with bonus Lumis</option></select></label>
 <label class="f sol">Rank By<select id="rk"><option value="f">Damage in the whole fight</option><option value="h">One skill use</option><option value="s">Damage per SP</option></select></label>
+<label class="f sol">Search<input id="rq" type="text" autocomplete="off" placeholder="Lumi name"></label>
+<div class="pick tem" hidden><label class="f">Must Include<input id="ri" type="text" role="combobox" aria-expanded="false" aria-controls="ril" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Any Lumi"></label><div id="ril" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<input id="rx" type="hidden" value="">
+</div>
+<details class="adv" id="rad"><summary>Advanced Settings<span id="ran"></span></summary><div class="form filt rkf">
+<label class="f">Boss Level<input id="rl" type="number" min="1" value="185"></label>
 <label class="f">Stars<select id="rs"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="f sol">Rarity<select id="ry"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option></select></label>
 <label class="f sol">Lumi Type<select id="rt"></select></label>
 <label class="f sol" id="rbox">Score Bonus<select id="rbo"><option value="">All Lumis</option><option value="b">Only bonus Lumis</option></select></label>
-<label class="f sol">Search<input id="rq" type="text" autocomplete="off" placeholder="Lumi name"></label>
-<div class="pick tem" hidden><label class="f">Must Include<input id="ri" type="text" role="combobox" aria-expanded="false" aria-controls="ril" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Any Lumi"></label><div id="ril" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
 <div class="pick tem" hidden><label class="f">Leave Out<input id="rxi" type="text" role="combobox" aria-expanded="false" aria-controls="rxil" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="rxil" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
-<input id="rx" type="hidden" value="">
-</div>
+</div></details>
 <div class="tem" id="rxc" hidden></div>
 <p class="note" id="rc" role="status"></p>
 <label class="c" id="rdx" hidden><input id="rd" type="checkbox">Detailed Timeline (every basic attack)</label>
@@ -1010,6 +1012,7 @@ const bonus=s=>{const b=BOSS[$('rb').value];return b?.b.includes(s)?` <small cla
 const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').trim().toLowerCase(),tm=v('rv')==='t',one=!tm&&by==='f',
  fits1=s=>{const x=DB[s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!v('rbo')||BOSS[b].b.includes(s))&&(!q||x[0].toLowerCase().includes(q))};
  for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;
+ const set=[+v('rl')!==BLV(b),v('rs')!=='0',...tm?[outs().length]:[v('ry'),v('rt'),v('rbo')]].filter(Boolean).length;$('ran').textContent=set?`: ${set} changed`:'';
  $('rtw').hidden=$('rdx').hidden=!tm&&!one;$('rsw').hidden=$('rsn').hidden=tm||one;$('tmn').textContent=one?'Lumi':'Team';$('tmh').textContent=tm&&v('rsc')?'Score':'Total Damage';
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
  if(one){const R=await rankFile(b);if(me!==run)return;if(!R){$('rc').textContent=noFile;return fill([],1)}
