@@ -12,7 +12,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1160px)/2))}
 h1,h2,output{font-weight:900;line-height:1.1;margin:0}
-h1{font-size:clamp(28px,4vw,38px)}h2{font-size:22px;margin-bottom:10px}.form h2{margin:10px 0 0}.form h2:first-child{margin-top:0}
+h1{font-size:clamp(28px,4vw,38px)}h2{font-size:22px;margin-bottom:8px}.form h2{margin:12px 0 -4px}.form h2:first-child{margin-top:0}
 p{max-width:68ch;margin:8px 0}
 output{color:var(--accent)}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);margin-top:20px}
@@ -42,7 +42,7 @@ details{border:2px solid var(--line);border-radius:8px;padding:0 12px}summary{mi
 .scroll{overflow-x:auto}.fx th,.fx td{text-align:left;vertical-align:top}.fx td:first-child{font-weight:800}.fx td:nth-child(2){font-weight:800;white-space:nowrap}
 @media(min-width:900px){.res{position:sticky;top:20px;align-self:start}}
 button{font:700 16px Nunito,system-ui,sans-serif;color:var(--ink)}
-#reset{min-height:44px;border:2px solid var(--line);border-radius:8px;background:none;cursor:pointer}#reset:hover{background:var(--bar)}
+#reset{min-height:44px;border:2px solid transparent;border-radius:8px;background:var(--bar);cursor:pointer}#reset:hover{border-color:var(--line)}
 .lk{min-height:36px;padding:0;border:0;background:none;color:var(--accent);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .box{border:1px solid var(--line);border-radius:8px;overflow:auto}.box th{position:sticky;top:0;background:var(--bar);z-index:1}.box th:first-child,.box td:first-child{padding-left:12px}.box th:last-child,.box td:last-child{padding-right:12px}
 td .tag{white-space:nowrap}.tag{display:inline-block;padding:1px 8px;border:1px solid currentColor;border-radius:999px;font-size:14px;font-weight:700}tr.on{background:var(--soft);font-weight:800}.ty{font-size:14px;margin-left:4px}
@@ -55,9 +55,9 @@ td .tag{white-space:nowrap}.tag{display:inline-block;padding:1px 8px;border:1px 
 dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4px 0}dt{font-weight:800}dd{margin:0}.ls{list-style:none;margin:4px 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
 .rty{display:flex;align-items:center;gap:4px}.db tr.on{font-weight:inherit}.db tr.on>td{--soft:var(--bg)}.db td{vertical-align:top}.db td:nth-child(n+10):not(:last-child),.db th:nth-child(n+10):not(:last-child),.db :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(5)){text-align:left}.db td:nth-child(11),.db td:nth-child(13){white-space:normal;min-width:340px}.db td:nth-child(12){min-width:200px}.db td,.db th{padding-inline:10px}.sk td:nth-child(2),.sk th:nth-child(2){text-align:left}
 .filt{grid-template-columns:repeat(3,minmax(0,1fr))}
-.band>details{margin-bottom:12px;background:var(--bg)}.band>details>:last-child{margin-bottom:14px}
+.band>details{margin-block:12px;background:var(--bg)}.band>details>:last-child{margin-bottom:14px}
 @media(max-width:640px){.filt{grid-template-columns:minmax(0,1fr)}}
-.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.dbt0+.band{padding-top:24px}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{border-color:var(--accent);color:var(--accent)}
 #todo h3{font-size:18px;font-weight:900;margin:28px 0 4px}#todo h3 span,#todo h4 span{font-weight:700}#todo h4{font-size:16px;font-weight:900;margin:16px 0 2px}#todo .ls{gap:4px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#todo .lk{min-height:44px;display:flex;align-items:center}#todo .pic:not([style]){border:2px dashed var(--line);border-radius:8px}
 :is(#card,.card){position:fixed;inset:auto;margin:0;width:min(380px,calc(100vw - 24px));max-height:min(520px,calc(100dvh - 24px));overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 16px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 32px rgb(0 0 0/.35)}
 :is(#card,.card) .top{position:sticky;top:-8px;display:flex;justify-content:flex-end;margin:-8px -16px 0;padding:4px 8px 0 16px;background:var(--bg);z-index:1}:is(#card,.card) .top button{min-width:44px;min-height:44px;border:0;background:none;font-weight:800;cursor:pointer}:is(#card,.card) .top button:hover{background:var(--bar);border-radius:8px}
@@ -67,22 +67,22 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 
 .el{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;min-height:36px;min-width:36px;justify-content:center;text-decoration:none}.el:hover{background:var(--bar);border-radius:8px}.el.nm{justify-content:flex-start;padding-right:8px;color:var(--ink);font-weight:700}dd .el{margin:-6px 0 -6px -4px}#ab p .el,.stats .el,:is(#card,.card) p .el,td .el{margin-left:-4px}.ei{flex:none;width:28px;height:28px;background:url(element-icons.webp) 0 0/1700% 100% no-repeat}:is(#card,.card) .head>.ei{width:64px;height:64px}
 .tc{width:auto;font-size:14px}.tc th,.tc td,.box .tc th:first-child,.box .tc td:last-child,.box .tc th:last-child{text-align:center;padding:2px 3px;min-width:46px;height:42px}.tc tbody th{position:sticky;left:0;z-index:1;background:var(--bar)}.tc thead th:first-child{left:0;z-index:2;font-size:12px;line-height:1.2;min-width:64px}.tc .up{background:#1d4a2b;font-weight:900}.tc .dn{background:#5a2328;font-weight:900}.tc td+td{border-left:1px solid var(--line)}
-.bas{max-width:380px;align-items:end;margin:6px 0}:is(#card,.card) .bas .el,.bas .el{margin:-6px 0 -4px}.ba{display:flex;align-items:center;gap:6px;line-height:1.35}.ba span:last-child{font-size:14px}.ba b{font-size:16px}
+.bas{max-width:380px;align-items:end;margin:6px 0}:is(#card,.card) .bas .el,.bas .el{margin:-6px 0 -4px}.ba{display:flex;align-items:center;gap:2px;line-height:1.35}.ba span:last-child{font-size:14px}.ba b{font-size:16px}
 :is(#card,.card).here{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),0 10px 32px rgb(0 0 0/.35)}
 .mt{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 10px}:is(#card,.card) .mt p{margin:0;padding:4px 10px;font-weight:700}.mt b{font-size:18px;font-weight:900}.mt.up p{background:#1d4a2b}.mt.dn p{background:#5a2328}.mt div{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:6px;background:var(--soft)}:is(#card,.card) .mt .el{margin:0;padding:0 4px;min-height:40px;font-size:14px}
 .mvn{display:flex;align-items:center;gap:6px}.mvn input{width:20px;height:20px;flex:none;margin:0 4px 0 0;accent-color:var(--accent)}.mvn .lk:not(.el){display:inline-flex;align-items:center;line-height:1.25}.mvn .el{flex:none}.mvt tr{cursor:pointer}.mvt tbody tr:hover{background:var(--soft)}.mvt td{height:47px}.mvt thead tr{cursor:auto}.tk{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}details+details{margin-top:12px}
-.sbt{display:flex;justify-content:space-between}.sbt b{font-weight:900;color:var(--accent)}.sb input{width:100%;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}.sbn{display:flex;justify-content:space-between;padding:0 5px;line-height:1.3}.sbn i{font-style:normal;width:10px;text-align:center}
+.sbt{display:flex;justify-content:space-between;align-items:center;min-height:24px}#trbox{row-gap:0}label.sb{align-content:start}.sbt b{font-weight:900;color:var(--accent)}.sb input{width:100%;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}.sbn{display:flex;justify-content:space-between;padding:0 5px;line-height:1.3}.sbn i{font-style:normal;width:10px;text-align:center}
 .lvc{display:grid;gap:4px;font-weight:700;font-size:14px;align-content:start}.asc{display:flex;align-items:center;gap:6px;cursor:pointer}.asc input{width:18px;height:18px;margin:0;accent-color:var(--accent)}.asc:has(:disabled){opacity:.5;cursor:default}
-.tmt :is(td,th){padding-inline:10px;vertical-align:top}.tmt :is(th,td):is(:nth-child(2),:nth-child(4)){text-align:left}.tmt td .fk{display:block}#rdx[hidden]{display:none}#rdx{margin-bottom:8px}.tmt .foe .hit1{display:inline}.tmt .mem{display:flex;align-items:center;gap:8px;white-space:nowrap}.tmt .mem .lk{display:flex;align-items:center;line-height:1.25}:is(.tmt,.rkt) small{font-size:13px;font-weight:400;opacity:.85;white-space:nowrap}small.bn{font-weight:700;color:var(--ink)}.rkt td:nth-child(2) small{display:block;padding-left:44px}.tmt ol{list-style:none;margin:0;padding:0;min-width:500px}.tmt li{display:grid;grid-template-columns:52px minmax(0,3fr) minmax(0,2fr);align-items:center}.tmt li .lk{display:inline-flex;align-items:center}.tmt .my{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.tmt .in>.my{display:block;padding:5px 8px 5px 0}.tmt .foe{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:4px;border-left:2px solid var(--line);padding:3px 0 3px 10px;font-weight:400}.tmt .foe small{display:block}.tmt .foe b{display:inline-block;min-width:46px}.tmt .foe .lk{vertical-align:middle}.tmt .hd{font-size:14px;font-weight:800}.tmt .hd .foe{font-weight:800}#p4 details{margin-top:20px}#rxc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#rxc[hidden],#rxc:empty{display:none}.rkt td,.rkt th{padding-inline:10px}.rkt th{white-space:nowrap}.rkt :is(td,th):is(:nth-child(2),:nth-child(4)){text-align:left}.rkt td:nth-child(2) .lk{display:flex;align-items:center;min-width:140px;line-height:1.25}.rkt .mvn{min-width:190px}.filt+.note{margin-top:14px}@media(max-width:640px){.rkf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tmt :is(td,th){padding-inline:10px;vertical-align:top}.tmt :is(th,td):is(:nth-child(2),:nth-child(4)){text-align:left}.tmt td .fk{display:block}#rdx[hidden]{display:none}#rdx{margin-bottom:8px}.tmt .foe .hit1{display:inline}.tmt .mem{display:flex;align-items:center;gap:8px;white-space:nowrap}.tmt .mem .lk{display:flex;align-items:center;line-height:1.25}:is(.tmt,.rkt) small{font-size:13px;font-weight:400;opacity:.85;white-space:nowrap}small.bn{font-weight:700;color:var(--ink)}.rkt td:nth-child(2) small{display:block;padding-left:44px}.tmt ol{list-style:none;margin:0;padding:0;min-width:500px}.tmt li{display:grid;grid-template-columns:52px minmax(0,3fr) minmax(0,2fr);align-items:center}.tmt li .lk{display:inline-flex;align-items:center}.tmt .my{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.tmt .in>.my{display:block;padding:5px 8px 5px 0}.tmt .foe{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:4px;border-left:2px solid var(--line);padding:3px 0 3px 10px;font-weight:400}.tmt .foe small{display:block}.tmt .foe b{display:inline-block;min-width:46px}.tmt .foe .lk{vertical-align:middle}.tmt .hd{font-size:14px;font-weight:800}.tmt .hd .foe{font-weight:800}#rxc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#rxc[hidden],#rxc:empty{display:none}.rkt td,.rkt th{padding-inline:10px}.rkt th{white-space:nowrap}.rkt :is(td,th):is(:nth-child(2),:nth-child(4)){text-align:left}.rkt td:nth-child(2) .lk{display:flex;align-items:center;min-width:140px;line-height:1.25}.rkt .mvn{min-width:190px}.filt+.note{margin-top:14px}@media(max-width:640px){.rkf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .go{width:100%;min-height:46px;margin-top:16px;border:0;border-radius:8px;background:var(--accent);color:var(--on);font-weight:800;cursor:pointer}
 .bs{padding:20px 0;border-top:1px solid var(--line)}.bs h3{margin:0 0 4px;font-size:22px;font-weight:900}.bs h4{margin:14px 0 2px;font-size:16px;font-weight:900}.bs p{margin:4px 0}.bs details{margin-top:14px}.bs details .ls{padding-bottom:12px}ul.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:4px 28px}.bl li{display:flex;align-items:center;justify-content:space-between;gap:8px}.bl .lk{display:flex;align-items:center;min-height:44px;line-height:1.25}.bsh{display:flex;gap:16px;align-items:center}
 /* phones: wide tables become one card per row */
 .ph{display:none}
 @media(max-width:640px){
-.ph{display:block}
+.ph{display:block}.pc{display:none}
 .tabs{gap:0;padding-inline:8px;overflow-x:auto;scrollbar-width:none}.tabs button[role=tab]{flex:1 0 auto;padding:0 6px;font-size:15px}
 .filt{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.filt:not(.rkf):not(.adv .filt)>:first-child,#rscx,label:has(#rb),label:has(#boss),.rkf label:has(#rk){grid-column:1/-1}
-.scroll:has(.mvt){max-height:none!important}.mvt .mvn{gap:4px}.mvt .mvn input{margin:0}.mvt .ei{width:24px;height:24px}.mvt .el{min-width:28px}
+.mvt .mvn{gap:4px}.mvt .mvn input{margin:0}.mvt .ei{width:24px;height:24px}.mvt .el{min-width:28px}
 :is(.fx,.hit,.db,.tmt,.rkt),:is(.fx,.hit,.db,.tmt,.rkt) tbody{display:block;white-space:normal}
 :is(.fx,.hit,.db,.tmt,.rkt) thead{display:none}
 :is(.fx,.hit,.db,.tmt,.rkt) tr{display:grid;gap:8px 12px;padding:14px 12px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
@@ -113,8 +113,17 @@ label.sym{position:relative}.syb{display:flex;align-items:center;gap:8px;width:1
 .foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.foe1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:8px;min-width:0}.foe1 legend{padding:0 6px;font-weight:800}.foe1 .pick,.foe1 label:has([id^=ck]){grid-column:1/-1}
 #p5 h2,#p6 h2{margin:24px 0 8px}#p5 label.c{margin-top:12px}#cch{margin-top:12px}#cpr{width:100%;height:12px;margin-top:12px;accent-color:var(--accent)}#cpr[hidden],#cch[hidden]{display:none}#p5 .tmt details{margin:0}#ctw{max-height:none!important}.clt .foe .tag{display:inline-block}.clt .kn{display:block;padding-left:44px;margin:-4px 0 8px}.clt .kn .lk{font-size:14px}.clt .foe .fnt{font-weight:800}
 @media(max-width:400px){.tabs{gap:0}.tabs [role=tab]{padding:0 7px;font-size:14px}}
+::placeholder{color:#9aa7b8;opacity:1}[aria-invalid=true]{border-color:#ff8f8f!important;outline-color:#ff8f8f}
+p{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.asc{min-height:24px}.mini{gap:12px}.mini span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){html{scroll-padding-bottom:72px}.tabs{scroll-padding-inline:48px}.asc{min-height:44px;margin:-12px 0}.tmt td summary{min-height:44px}.tmt .foe .lk,.tmt ol .lk{min-height:36px}.mini{cursor:pointer}}
 @media(max-width:900px){.foes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#p5 .cl1.filt.rkf>label,#p5 .cl1.filt.rkf>.pick{grid-column:auto}.clt .kn{padding-left:44px;margin:-6px 0 4px}}
+/* boxes that open are filled, so only the fields to fill in have an outline */
+:is(.form,.band,.bs)>details{border-color:transparent;background:var(--soft)}.soft>details{background:var(--bg)}
+@media(min-width:900px){:is(#p4,#p5) .rkf:has(>:nth-child(4 of :not([hidden]))){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+/* timelines: fixed columns, so opening one moves nothing sideways; under 1100 px it gets its own row */
+@media(min-width:1100px){.tmt{table-layout:fixed}.tmt th:nth-child(1){width:52px}.tmt th:nth-child(3){width:164px}.tmt th:nth-child(4){width:54%}.tmt .mem{flex-wrap:wrap;gap:0 8px}}
+@media(min-width:641px) and (max-width:1099.98px){.tmt,.tmt :is(thead,tbody){display:block}.tmt thead{position:sticky;top:0;z-index:1}.tmt tr{display:grid;grid-template-columns:52px minmax(0,1fr) 164px;border-bottom:1px solid var(--line)}.tmt :is(th,td){border:0}.tmt th:nth-child(4){display:none}.tmt td:nth-child(4){grid-column:2/-1}}
 /* wide screens: each Lumi is a block that fits the box, instead of one very long row */
 @media(min-width:641px){
 table.db,.db tbody{display:block}.db thead{display:none}
@@ -144,7 +153,7 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <div class="cols">
 <div class="form">
 <h2 class="wide">Lumi</h2>
-<div class="wide pick"><label class="f">Name<input id="lumi" type="text" role="combobox" aria-expanded="false" aria-controls="names" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type or pick a name"></label><div id="names" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="wide pick"><input id="lumi" type="text" aria-label="Lumi" role="combobox" aria-expanded="false" aria-controls="names" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type or pick a name"><div id="names" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
 <div class="wide who"><div id="face"></div><div class="id" id="idn"></div><div id="stats"></div></div>
 <div class="lvc"><div class="sbt"><label for="lv">Level</label><label class="asc" id="ascbox"><input id="asc" type="checkbox">Ascended</label></div><input id="lv" type="number" min="1" max="150" value="150"></div>
 <label class="f sb"><span class="sbt"><span>Star Bonus</span><b id="starv"></b></span><input id="star" type="range" min="0" max="5" step="1" value="0"><span class="sbn" aria-hidden="true"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></label>
@@ -155,14 +164,14 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <label class="f" id="trnx"><span id="trnl"></span><select id="trn"></select></label>
 <p class="wide note" style="margin:0" id="trh"></p>
 </div>
-<details class="wide"><summary>Advanced Settings</summary>
+<details class="wide"><summary>Advanced Settings<span id="cset"></span></summary>
 <div class="form">
 <label class="f">Weather<select id="wx"><option value="">None</option><option value="sun">Harsh Sunlight</option><option value="snow">Snow</option><option value="night">Nightfall</option><option value="storm">Storm</option><option value="rain">Rain</option></select></label>
 <label class="f">Field<select id="fd"><option value="">None</option><option value="grass">Grassy Field</option><option value="star">Star Field</option><option value="elec">Electric Field</option></select></label>
 <label class="f"><span><span class="si atk" aria-hidden="true"></span>Base Attack</span><input id="ba" type="number" min="1"></label>
 <label class="f"><span><span class="si def" aria-hidden="true"></span>Base Defense</span><input id="bd" type="number" min="1"></label>
 <label class="f"><span><span class="si hp" aria-hidden="true"></span>Base HP</span><input id="bh" type="number" min="1"></label>
-<label class="f">Extra Damage %<input id="xdmg" type="number" step="0.1" value="0"></label>
+<label class="f">Extra Damage %<input id="xdmg" type="number" min="-100" step="0.1" value="0"></label>
 <label class="f">Extra Damage Reduction %<input id="lred" type="number" step="0.1" value="0"></label>
 <label class="f">Boss Attack Level<select id="bal"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
 <label class="f">Boss Defense Level Boost<select id="bdl"><option value="0">0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option></select></label>
@@ -174,11 +183,11 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <label class="c wide"><input id="chg" type="checkbox">Charge Up used: next skill +40 power</label>
 <label class="c wide"><input id="pol" type="checkbox">Polish active: basic attacks +100% damage</label>
 </div></details>
-<button class="wide" id="reset" type="button">Reset this Lumi</button>
+<button class="wide" id="reset" type="button">Reset This Lumi</button>
 <h2 class="wide" id="mvh">Move</h2>
 <p class="wide note" style="margin:0">Pick a move to calculate it. Its name opens its card.</p>
 <select id="move" hidden></select>
-<div class="scroll box wide" style="max-height:340px" role="radiogroup" aria-labelledby="mvh"><table class="mvt"><thead><tr><th>Move</th><th>Power</th><th>Damage</th></tr></thead><tbody id="mv"></tbody></table></div>
+<div class="scroll box wide" role="radiogroup" aria-labelledby="mvh"><table class="mvt"><thead><tr><th>Move</th><th>Power</th><th>Damage</th></tr></thead><tbody id="mv"></tbody></table></div>
 <div class="form wide" id="pbox" hidden>
 <label class="f">Power<input id="power" type="number" min="0"></label>
 <label class="f">Move Type<select id="mtype"></select></label>
@@ -197,8 +206,8 @@ table.db,.db tbody{display:block}.db thead{display:none}
 </div>
 <div class="form wide" id="custom" hidden>
 <p class="wide note" style="margin:0">Enter one hit the Lumi above did to this boss, with no weather.</p>
-<label class="f">Damage Seen<input id="cd" type="number" value="23255"></label>
-<label class="f">Its Power<input id="cp" type="number" value="9"></label>
+<label class="f">Damage Seen<input id="cd" type="number" min="1" value="23255"></label>
+<label class="f">Its Power<input id="cp" type="number" min="1" value="9"></label>
 <label class="f">Its Type<select id="ct"></select></label>
 <label class="f">Drops When It Hit<input id="cn" type="number" min="0" max="5" value="2"></label>
 </div>
@@ -207,11 +216,11 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <label class="f">Your Attack Level<select id="atl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
 <label class="f">Your Defense Level<select id="dfl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
 <label class="f wide">Flicker Skill<select id="fk"><option value="">None</option><option value="inspire">Inspire: next skill +80% damage</option><option value="exert">Exert: exclusive skill costs HP, not SP</option></select></label>
-<div class="mini wide" aria-hidden="true"><span>Estimated damage</span><b id="mini"></b></div>
+<div class="mini wide" aria-hidden="true"><span id="mvl"></span><b id="mini"></b></div>
 </div>
 <div class="res">
-<div style="font-weight:800">Estimated damage</div>
-
+<div style="font-weight:800">Estimated Damage</div>
+<div class="note" id="rfor"></div>
 <output id="out">0</output>
 <p class="note">Critical hit: <b id="crit"></b></p>
 <p class="note" id="trv" hidden></p>
@@ -220,8 +229,8 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <p id="warn" class="note"></p>
 <div class="tk">
 <h2>Damage Taken From <span id="who"></span></h2>
-<div><strong>Boss auto</strong><div class="big" id="ha"></div></div>
-<div style="margin-top:14px"><strong>Clear Skies (Sundoll, cast before sun)</strong><div class="big" id="hc"></div></div>
+<div><strong>Boss Basic Attack</strong><div class="big" id="ha"></div></div>
+<div style="margin-top:14px" id="hcx"><strong>Clear Skies (Sundoll, cast before sun)</strong><div class="big" id="hc"></div></div>
 </div>
 </div>
 </div>
@@ -246,8 +255,7 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <div id="p4" role="tabpanel" aria-labelledby="t4" hidden>
 <section class="band">
 <div class="wip"><h1 id="rkh">Boss Ranking</h1><span class="upd">Work In Progress</span></div>
-<p>This ranking is still a work in progress. Some damage rules need more test fights, so numbers and the order of teams can change.</p>
-<p>Every Lumi with its best skill, or the best teams of three, against the boss you pick. All at level 150 with no nature.</p>
+<p>Every Lumi with its best skill, or the best teams of three, against the boss you pick. All at level 150 with no nature. Numbers can still change.</p>
 <p>When the boss heals, it reduces your score.</p>
 <div class="form filt rkf">
 <label class="f">Show<select id="rv"><option value="t">Team Ranking</option><option value="" selected>Single Ranking</option></select></label>
@@ -357,30 +365,30 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <p>Enter your Flicker Cabinet once. The Calculator, Ranking and Climbers tabs all use these numbers.</p>
 <h2>Cabinet</h2>
 <div class="form filt rkf cl1">
-<label class="f">Attack<input id="ca" type="number" value="7153"></label>
-<label class="f">Defense<input id="cdf" type="number" value="7748"></label>
-<label class="f">HP<input id="chp" type="number" value="70070"></label>
-<label class="f">Damage Dealt %<input id="cdm" type="number" step="0.01" value="9.24"></label>
-<label class="f">Less Damage Taken %<input id="crd" type="number" step="0.01" value="3.74"></label>
+<label class="f">Attack<input id="ca" type="number" min="0" value="7153"></label>
+<label class="f">Defense<input id="cdf" type="number" min="0" value="7748"></label>
+<label class="f">HP<input id="chp" type="number" min="0" value="70070"></label>
+<label class="f">Damage Dealt %<input id="cdm" type="number" min="0" step="0.01" value="9.24"></label>
+<label class="f">Less Damage Taken %<input id="crd" type="number" min="0" max="100" step="0.01" value="3.74"></label>
 </div>
+<p class="note">Update these after an upgrade. Every hit so far used the Cabinet values filled in here, so other values are a prediction. Attack made no difference in the Climbers fights tested so far.</p>
 <h2>Season Level Bonus</h2>
 <div class="form filt rkf cl1">
-<label class="f">Season Attack<input id="sa" type="number" value="3701"></label>
-<label class="f">Season Defense<input id="sd" type="number" value="3701"></label>
-<label class="f">Season HP<input id="sh" type="number" value="37005"></label>
+<label class="f">Season Attack<input id="sa" type="number" min="0" value="3701"></label>
+<label class="f">Season Defense<input id="sd" type="number" min="0" value="3701"></label>
+<label class="f">Season HP<input id="sh" type="number" min="0" value="37005"></label>
 </div>
 <p class="note">These are the "Season Level Bonus" lines under Bonus Details on any Lumi. They go up during the season, so update them now and then.</p>
 <h2>Flicker Blessing</h2>
 <label class="c"><input id="fbl" type="checkbox" checked>Count Flicker Blessing</label>
 <p class="note">Using a Flicker Skill gives a Lumi 1 Attack Level or 1 Defense Level at random. It counts on the Climbers tab in Season mode only, for both teams.</p>
-<p class="note">Update these after an upgrade. Every hit so far used the Cabinet values filled in here, so other values are a prediction. Attack made no difference in the Climbers fights tested so far.</p>
 </section>
 </div>
 <div id="p3" role="tabpanel" aria-labelledby="t3" hidden>
 <div class="band dbt0"><h1>Database</h1><span class="upd">Last updated <time datetime="2026-12-24">Dec 24, 2026</time></span></div>
 <section class="band">
 <h2 id="dbh">Lumi Database</h2>
-<p>Tap a link or symbol to open its card, or hover over it for a preview.<span class="ph">Tap a name to see its trait and learnable skills.</span></p>
+<p>Tap a link or symbol to open its card<span class="pc">, or hover over it for a preview</span>.<span class="ph">Tap a name to see its trait and learnable skills.</span></p>
 <div class="form filt">
 <label class="f">Search<input id="q" type="text" autocomplete="off" placeholder="Name, move, trait or region"></label>
 <label class="f">Rarity<select id="qy"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option><option value="?">Not recorded yet</option></select></label>
@@ -397,7 +405,7 @@ table.db,.db tbody{display:block}.db thead{display:none}
 </section>
 
 <section class="band soft">
-<h2 id="skh">Skill Database</h2>
+<h2 id="skdh">Skill Database</h2>
 <p>Pick a skill to see its details and which Lumis have it.</p>
 <div class="form filt">
 <label class="f">Search<input id="kq" type="text" autocomplete="off" placeholder="Skill name or effect"></label>
@@ -405,7 +413,7 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <label class="f">Show<select id="kw"><option value="all">All skills</option><option value="ex">Exclusive skills</option><option value="learn">Learnable skills</option></select></label>
 </div>
 <p class="note" id="kc" role="status"></p>
-<div class="scroll box" style="max-height:480px;background:var(--bg)" tabindex="0" role="region" aria-labelledby="skh"><table class="sk"><thead><tr><th>Skill</th><th>Type</th><th>SP Cost</th><th>Power</th></tr></thead><tbody id="kb"></tbody></table></div>
+<div class="scroll box" style="max-height:480px;background:var(--bg)" tabindex="0" role="region" aria-labelledby="skdh"><table class="sk"><thead><tr><th>Skill</th><th>Type</th><th>SP Cost</th><th>Power</th></tr></thead><tbody id="kb"></tbody></table></div>
 </section>
 
 <section class="band">
@@ -636,7 +644,7 @@ const SHEET_ONLY=['clawrret-variant','gifrrel','levipup','melolime','sloweet','s
 const pic=(s,c)=>{const p=DB[s]?.[7].p;return p==null?`<span class="pic ${c}"></span>`:`<span class="pic ${c}" style="background-image:url(lumis-359-3.webp);background-position:${p%20/19*100}% ${Math.floor(p/20)/17*100}%">${c==='sm'||SHEET_ONLY.includes(s)?'':`<img src="lumis-256/${s}.webp" alt="" loading="lazy" onload="this.parentNode.style.backgroundImage='none'" onerror="this.remove()">`}</span>`};
 const E=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),ico=id=>{const p=SK[id]&&SK[id][8];return p==null?'':`<span class="ic" style="background-position:${p%20/19*100}% ${Math.floor(p/20)/19*100}%"></span>`},skl=(id,t)=>`<button type="button" class="lk" data-skill="${id}">${ico(id)}${E(t)}</button>`,learns=s=>{const x=DB[s];return x[7].l?x[7].l.map(n=>[n]):null};
 const auto=s=>S.auto[s]||DB[s][3],hasA=s=>DB[s][4]||S.auto[s];
-const moves=()=>{const x=DB[cur],q=auto(cur);return [[`Auto attack`,q[0],q[1]],...x[5],...U.map(m=>[m[0]+' (any Lumi)',m[1],m[2]]),['Custom move',60,x[1][0]||'Normal']]};
+const moves=()=>{const x=DB[cur],q=auto(cur);return [[`Basic Attack`,q[0],q[1]],...x[5],...U.map(m=>[m[0]+' (any Lumi)',m[1],m[2]]),['Custom move',60,x[1][0]||'Normal']]};
 // Defense drops a skill makes before its own damage. The others drop it after
 const OWN={'dragon-rage':1,'sweet-smash':1,'icing-command':1,'icing-command-variant':2};
 const setMove=()=>{const m=moves()[+$('move').value]||moves()[0];$('power').value=m[1];$('mtype').value=m[2]||'Normal';$('own').checked=!!OWN[slug(m[0])]};
@@ -651,7 +659,7 @@ const lean=(s,v)=>{for(const i of [0,1,2])if(v[5+i]===''||+v[5+i]===+DB[s][2][i]
 for(const k in S.lumis)if(DB[k])lean(k,S.lumis[k]);for(const k in S.auto)if(!DB[k]||DB[k][4])delete S.auto[k];
 const setLumi=()=>{const s=cur,x=DB[s];$('lumi').value=x[0];const v=S.lumis[s];
  const tr=TR[s];$('trbox').hidden=!tr;if(tr){$('trl').textContent='Trait: '+x[7].t[0];$('trnx').hidden=!tr.o;$('trnl').textContent=TC(tr.l||'');$('trn').innerHTML=(Array.isArray(tr.o)?tr.o:Array.from({length:(tr.o||0)+1},(_,i)=>i)).map((t,i)=>`<option value="${i}">${t}</option>`).join('')}else $('trn').innerHTML='<option value="0">0</option>';
-  const def=[150,'','',0,0,...x[2],'',0,1,tr&&tr.d||0];PER.forEach((k,i)=>{const w=v?v[i]??def[i]:def[i];if($(k).type==='checkbox')$(k).checked=!!w;else $(k).value=w});
+  const def=[150,'','',0,0,...x[2],'',0,1,tr&&tr.d||0];PER.forEach((k,i)=>{const w=v&&(i||+v[0]>0)?v[i]??def[i]:def[i];if($(k).type==='checkbox')$(k).checked=!!w;else $(k).value=w});
  $('move').innerHTML=moves().map((q,i)=>`<option value="${i}">${q[0]}${i===0&&!hasA(cur)?' (not recorded yet)':i<moves().length-1?`, ${q[1]} ${q[2]}`:''}</option>`).join('');setMove();
  trWas=trOn();$('d'+(s==='charigon'&&trWas?2:0)).checked=true};
 
@@ -779,7 +787,7 @@ function draw(){
  const u=unit({lv,asc:lv<150&&$('asc').checked,up:$('nup').value,dn:$('ndn').value,b:[n('ba')||1,n('bd')||1,n('bh')||1],cab});
  $('asc').disabled=lv%10!==0||lv>=150;$('ascbox').title=$('asc').disabled?'Only matters at level 10, 20 and so on, up to 140':'';$('custom').hidden=b!=='custom';$('lvbox').hidden=b==='custom';$('types').hidden=b!=='custom'&&b!=='level';
  $('wx').disabled=$('fbs').disabled=b==='lupilfer';
- $('who').textContent=BN[b]?`${BN[b]}, level ${bl}`:'this boss';
+ $('who').textContent=BN[b]?`${BN[b]} Lv. ${bl}`:'This Boss';
  $('stats').innerHTML=boxes([[fmt(u.A),sic('atk')+'Attack'],[fmt(u.D),sic('def')+'Defense'],[fmt(u.H),sic('hp')+'HP']]);
  const ds=BT[b]||[$('b1').value,$('b2').value],mI=+$('move').value,mId=mI&&mI<moves().length-1?mid(mI):'',on=trOn(),tr=TR[s],tn=Math.floor(n('trn'));
  seBox(mId);
@@ -793,7 +801,10 @@ function draw(){
   const at=d=>full(p,auto,t,ty,d+own,ig,false,false,mId),X=fxOf(auto,mId),Y=sfx(mId,X),aL=lvA(X),dE=lvD(X,d0()+own),sE=X.st||st(t);function d0(){return [0,1,2,3,4,5].find(i=>$('d'+i).checked)??0}
  const all=[0,1,2,3,4,5].map(at),top=Math.max(...all,1),d=d0(),e=dE,cv=full(p,auto,t,ty,d+own,true,true,false,mId),pl=full(p,auto,t,ty,d+own,ig,false,false,mId,1);
  all.forEach((v,i)=>{$('w'+i).textContent=fmt(v);$('w'+i).style.width=Math.max(28,v/top*100)+'%'});
- $('out').textContent=$('mini').textContent=fmt(all[d]);$('crit').textContent=fmt(cv);
+ $('out').textContent=$('mini').textContent=fmt(all[d]);$('mvl').textContent=moves()[+mv]?.[0]||'';$('rfor').textContent=`${$('mvl').textContent}, Against ${BN[b]?`${BN[b]} Lv. ${bl}`:b==='level'?`A Lv. ${bl} Boss`:'Another Boss'}`;
+ for(const [p,q] of [['nup','ndn'],['ndn','nup']])for(const o of $(p).options)o.disabled=!!o.value&&o.value===$(q).value;
+ {const c=['wx','fd','xdmg','lred','bal','bdl','fbu','fbs','fcm','ucm','hcs'].filter(k=>!$(k).disabled&&!['','0'].includes($(k).value)).length+['chg','pol'].filter(k=>$(k).checked).length+['ba','bd','bh'].filter((k,i)=>n(k)!==(+x[2][i]||0)).length;$('cset').textContent=c?`: ${c} changed`:''}
+ $('crit').textContent=fmt(cv);
   if(tr){$('tro').disabled=!trLv();$('trn').disabled=!on;$('trh').textContent=!trLv()?'Traits unlock at level 10, once ascended.':tr.h}
   {const q=(X.crit||0)+(Y.crit||0),c=q?Math.min(1,q+.05):0,v=c?`Average with ${Math.round(c*100)}% crit rate: <b>${fmt(all[d]*(1-c)+cv*c)}</b>`:on&&tr.wish?`Star Wish when it enters: <b>${fmt(full(35,false,'Psychic',eff('Psychic',ds),d,false,false,true))}</b>`:'';$('trv').hidden=!v;$('trv').innerHTML=v}
   {const I=x[7],k=SK[I.k],c=/^(\d+) SP$/.exec(k?.[3]||''),isX=+mv===1&&!!I.s&&mid(mv)===I.k,v=fk==='exert'?!isX?'Exert only works on the exclusive skill.':!c||ALLSP[I.k]?'What Exert costs for this skill is not known.':`Exert: costs ${8*c[1]}% of max HP (${fmt(u.H*.08*c[1])}) instead of ${c[1]} SP. The damage is the same. It needs 5 basic attacks by this Lumi since its last Exertion Skill. Attacks from before Exert count.`:fk==='inspire'&&auto?'Inspire does not change basic attacks.':'';$('fkn').hidden=!v;$('fkn').textContent=v}
@@ -837,7 +848,7 @@ function draw(){
  $('pbox').hidden=!(sel===cu||sel==='0'&&(!x[4]||S.auto[s]));
  const red=(1-cab.rd/100)*Math.max(0,2-sx)*Math.max(0,1-n('lred')/100)*atkF(n('bal'))*defF(-lim(n('dfl')+(X.dl||0)))*(X.tk||1)/u.D,me=x[1];
  $('ha').textContent=AUTO[b]?fmt(taken(b,bl,AUTO[b][0]*1.25)*red*eff(AUTO[b][1],me)*wxF(AUTO[b][1],sun,'')*fdF(AUTO[b][1],fd)):'No data';
- $('hc').textContent=b==='sundoll'?fmt(taken(b,bl,40+10*n('fbu'))*red*(X.tks||1)*eff('Fire',me)):'No data';
+ $('hcx').hidden=b!=='sundoll';$('hc').textContent=b==='sundoll'?fmt(taken(b,bl,40+10*n('fbu'))*red*(X.tks||1)*eff('Fire',me)):'No data';
 }}
 const reg=s=>(DB[s][7].o||[]).join(': ');
 {const a=[...new Set(Object.keys(DB).map(reg))],c=a.filter(x=>x.startsWith('Collab: ')).sort(),v=a.filter(x=>x.startsWith('Event: ')).sort(),o=['Main','S1','S2',...(c.length?['Collab',...c]:[]),...(v.length?['Event',...v]:[])].filter(x=>x==='Collab'||x==='Event'||a.includes(x));
@@ -864,7 +875,7 @@ ${kin(cur,'h3')}<h3>Evolution</h3>${evo(cur)||'<p>None recorded.</p>'}</div>`;
 }
 function drawSk(){
  const q=$('kq').value.trim().toLowerCase(),t=$('kt').value,w=$('kw').value,ids=Object.keys(SK).filter(i=>{const k=SK[i];return (w==='all'||(w==='ex'?!k[6]:k[6]))&&(!t||k[1]===t)&&(!q||k[0].toLowerCase().includes(q)||(k[4]||'').toLowerCase().includes(q))});
- $('kc').textContent=ids.length?`${ids.length} ${ids.length===1?'skill':'skills'}`:'No skill matches. Try a shorter name or another type.';
+ $('kc').textContent=ids.length?`${ids.length} ${ids.length===1?'skill':'skills'}`:'No skill matches. Try a shorter name or fewer filters.';
  $('kb').innerHTML=ids.map(i=>{const k=SK[i];return `<tr><td>${skl(i,k[0])}${k[6]?"":' <span class="ty">Exclusive</span>'}</td><td>${el(k[1])}</td><td>${k[3]||'?'}</td><td>${kPow(k)}</td></tr>`}).join('');
 }
 function drawDb(){
@@ -872,17 +883,27 @@ function drawDb(){
  const q=$('q').value.trim().toLowerCase(),t=$('qt').value,w=$('qr').value,ry=$('qy').value,ob=$('qo').value,mp=MAPS&&$('qm').value,by=$('qs').value,lv=Math.min(150,n('lv')||1),cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh')};
  const r=ids.filter(s=>{const x=DB[s];return (!t||x[1].includes(t))&&(!ry||(x[7].y||'?')===ry)&&(!ob||x[7].w===ob)&&(!mp||x[7].u===mp)&&(!w||(x[7].o?w===x[7].o[0]||w===reg(s):w==='?'))&&(!q||reg(s).toLowerCase().includes(q)||MAPS&&(x[7].u||'').toLowerCase().includes(q)||x[0].toLowerCase().includes(q)||x[5].some(m=>m[0].toLowerCase().includes(q))||[x[7].t,x[7].s].some(m=>m&&m[0].toLowerCase().includes(q)))}).map(s=>{const v=S.lumis[s],B=DB[s][2].map((q,i)=>+(v?.[5+i]??q)||(v?1:q));return [s,B,B.some(q=>!(q>1))?0:unit({lv,b:B,cab}).base*1.25*(1+n('cdm')/100)*(1+star0(s)/100)]});
  if(by==='hit')r.sort((a,b)=>b[2]-a[2]);else if(by==='w')r.sort((a,b)=>DB[b[0]][7][by]-DB[a[0]][7][by]);else if(by==='work')r.sort((a,b)=>(DB[b[0]][7].W||0)-(DB[a[0]][7].W||0));else if(by!=='name')r.sort((a,b)=>b[1][by]-a[1][by]);
- $('dbl').textContent=lv;$('cnt').textContent=r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}`:'No Lumi matches. Try a shorter name or another type.';
+ $('dbl').textContent=lv;$('cnt').textContent=r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}`:'No Lumi matches. Try a shorter name or fewer filters.';
  $('dbt').innerHTML=r.map(([s,B,h])=>{const x=DB[s],I=x[7],m=auto(s),bad=B.some(q=>!(q>1)),le=learns(s);return `<tr${s===cur?' class="on"':''}><td>${pic(s,'sm')}</td><td><button type="button" class="lk" data-lumi="${s}">${x[0]}</button></td><td>${I.y||'?'}</td><td>${els(x[1])||'?'}</td><td>${I.o?`<span class="tag">${E(reg(s))}</span>`:'?'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</td><td data-l="Atk">${bad?'?':B[0]}</td><td data-l="Def">${bad?'?':B[1]}</td><td data-l="HP">${bad?'?':B[2]}</td><td data-l="Work">${I.W||'?'}</td><td data-l="Basic Attack">${hasA(s)?strip(s,m):'?'}</td><td data-l="Trait">${I.t?`<strong>${E(I.t[0])}</strong>: ${E(I.t[1])}`:'?'}</td><td data-l="Exclusive Skill">${I.s?`${skl(I.k,I.s[0])}<div class="ba">${SK[I.k][1]==='?'?'':el(SK[I.k][1])}<span><b>${kPow(SK[I.k])} power</b><br>${SK[I.k][3]==='None'?'no cost':SK[I.k][3]?'costs '+E(SK[I.k][3]):'cost ?'}</span></div>`:'?'}</td><td data-l="Learnable Skills">${le?le.map(m=>skl(slug(m[0]),m[0])).join(', '):'?'}</td><td data-l="Hit Strength">${bad?'?':fmt(h)}</td></tr>`}).join('');
 }
 const GLOB=['move','power','mtype','own','boss','blv','b1','b2','cd','cp','ct','cn','mu','wx','fd','atl','dfl','bal','bdl','fbs','fbu','fcm','ucm','hcs','chg','pol','fk','ca','cdf','chp','cdm','crd','sa','sd','sh','fbl'];
 const get=e=>e.type==='checkbox'?e.checked:e.value;
+// a number box that is blank or below its minimum is marked and not used. Leaving it brings the last good number back
+const badNum=(e,v=e.value)=>e.type==='number'&&(v===''||v==null?e.defaultValue!=='0':e.min!==''&&+v<+e.min);
+// a saved number that is blank or too low gives way to the starting one
+const put=(e,v)=>{if(!badNum(e,v))e.value=v};
+{let good='';const back=e=>{const t=e.target;if(t.type!=='number')return;if(badNum(t))t.value=good;else if(t.value==='')t.value='0';t.removeAttribute('aria-invalid')};
+document.addEventListener('focusin',e=>{if(e.target.type==='number')good=e.target.value});
+document.addEventListener('input',e=>{const t=e.target;if(t.type!=='number')return;if(t.max&&+t.value>+t.max)t.value=t.max;
+ if(badNum(t)){t.setAttribute('aria-invalid','true');e.stopPropagation()}else{t.removeAttribute('aria-invalid');good=t.value}},true);
+document.addEventListener('change',back);document.addEventListener('focusout',back)}
 if(S.g&&DB[S.g.lumi])cur=S.g.lumi;setLumi();
 // a Cabinet that was never changed on this device moves to the newest reading
 if(S.g&&['ca','cdf','chp','sa','sd','sh'].map(k=>S.g[k]).join()==='5205,5987,49667,3242,3241,32500')['ca','cdf','chp','sa','sd','sh','cdm','crd'].forEach(k=>delete S.g[k]);
-if(S.g){GLOB.forEach(k=>{if(k in S.g){const e=$(k);if(e.type==='checkbox')e.checked=S.g[k];else e.value=S.g[k]}});if(!$('move').value)$('move').value='0';if(+$('move').value<moves().length-1){const m=moves()[+$('move').value];$('power').value=m[1];$('mtype').value=m[2]||'Normal'}if($('d'+S.g.drop))$('d'+S.g.drop).checked=true}
+if(S.g){GLOB.forEach(k=>{if(k in S.g){const e=$(k);if(e.type==='checkbox')e.checked=S.g[k];else put(e,S.g[k])}});if(!$('move').value)$('move').value='0';if(+$('move').value<moves().length-1){const m=moves()[+$('move').value];$('power').value=m[1];$('mtype').value=m[2]||'Normal'}if($('d'+S.g.drop))$('d'+S.g.drop).checked=true}
 const save=()=>{S.g=Object.fromEntries(GLOB.map(k=>[k,get($(k))]));S.r=Object.fromEntries(RID.map(k=>[k,$(k).value]));S.g.lumi=cur;S.g.drop=[0,1,2,3,4,5].find(d=>$('d'+d).checked)??0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const load=s=>{cur=s;setLumi();draw();drawDb();save()};
+let undo;const setUndo=u=>{undo=u;$('reset').textContent=u?'Undo Reset':'Reset This Lumi'};
+const load=s=>{setUndo();cur=s;setLumi();draw();drawDb();save()};
 document.addEventListener('input',e=>{
  const i=e.target.id;
  if(i==='lumi'||i==='ri'||i==='rxi')return;
@@ -890,10 +911,10 @@ document.addEventListener('input',e=>{
  if(i==='q'||i==='qt'||i==='qr'||i==='qy'||i==='qo'||i==='qm'||i==='qs')return drawDb();
  if(i==='kq'||i==='kt'||i==='kw')return drawSk();
  if(RID.includes(i)){if(i==='rb')$('rl').value=BLV(e.target.value);drawRank();return save()}
- if(i==='move')setMove();
+ setUndo();if(i==='move')setMove();
  if(i==='skn'){(S.k??={})[$('skbox').dataset.i]=+e.target.value;draw();return save()}
- if((i==='power'||i==='mtype')&&$('move').value==='0'&&n('power')>0){S.auto[cur]=[n('power'),$('mtype').value];$('move').options[0].textContent=`Auto attack, ${n('power')} ${$('mtype').value}`}
- if(i==='lv'){if(n('lv')>150)$('lv').value=150;$('asc').checked=false}
+ if((i==='power'||i==='mtype')&&$('move').value==='0'&&n('power')>0){S.auto[cur]=[n('power'),$('mtype').value];$('move').options[0].textContent=`Basic Attack, ${n('power')} ${$('mtype').value}`}
+ if(i==='lv')$('asc').checked=false;
   // Charigon's 2 entry drops come and go with its trait
   if(cur==='charigon'&&trOn()!==trWas){const d=[0,1,2,3,4,5].find(k=>$('d'+k).checked)??0;trWas=trOn();$('d'+Math.max(0,Math.min(5,d+(trWas?2:-2)))).checked=true}
  if(i==='boss')$('blv').value=BLV(e.target.value);
@@ -920,7 +941,11 @@ box.addEventListener('keydown',e=>{const k=e.key;
 list.addEventListener('mousedown',e=>e.preventDefault());
 list.addEventListener('click',e=>{const o=e.target.closest('[data-pick]');if(o)pick(o.dataset.pick)});
 box.addEventListener('blur',()=>{if(!list.hidden){const s=byName[box.value.trim().toLowerCase()];hide();if(s&&s!==cur)load(s)}box.value=DB[cur][0]})}
-$('reset').addEventListener('click',()=>{delete S.lumis[cur];delete S.auto[cur];moves().forEach((_,i)=>{if(i&&S.k)delete S.k[mid(i)]});load(cur)});
+$('reset').addEventListener('click',()=>{
+ if(undo){const [l,a,k,m,d]=undo;if(l)S.lumis[cur]=l;if(a)S.auto[cur]=a;S.k={...S.k,...k};load(cur);$('move').value=m;setMove();$('d'+d).checked=true;draw();return save()}
+ const k={},u=[S.lumis[cur],S.auto[cur],k,$('move').value,[0,1,2,3,4,5].find(d=>$('d'+d).checked)??0];
+ delete S.lumis[cur];delete S.auto[cur];moves().forEach((_,i)=>{const s=i&&mid(i);if(s&&S.k&&s in S.k){k[s]=S.k[s];delete S.k[s]}});load(cur);setUndo(u)});
+document.querySelector('.mini').addEventListener('click',()=>document.querySelector('.res').scrollIntoView());
 // facts about skills and traits for the Climbers tab and the ranking
 // skills that spend all SP: [most SP used, power at that SP, Attack Levels gained first]
 const ALLSP={'berry-feast':[10,k=>90+30*(k-6)],'luna-magic':[8,k=>60*(1+.4*(k-4))],'poker-phantom':[8,k=>60*(1+.4*(k-4))],cheers:[8,k=>15*k,k=>(k>3)+(k>6)],'tomato-juice':[5,k=>15*k,k=>+(k>3)],ketchup:[5,()=>15,k=>+(k>3)]},
@@ -986,7 +1011,7 @@ const moveList=(line,foe=[],autos)=>{const at=t=>t.toFixed(1)+'s',B=BOSS[$('rb')
  return (foe.length?`<li class="hd"><b></b><div class="my">Your Team</div><div class="foe">${E(B.n)}</div></li>`:'')+rows.join('')};
 // a team's moves are only written out once its timeline is opened
 let shown=[];const opened=d=>{const o=d.querySelector('ol');if(d.open&&!o.innerHTML)o.innerHTML=(r=>moveList(r.line,r.foe,$('rd').checked?r.autos||[]:null))(shown[d.dataset.i])};
-const fill=(L,one)=>{shown=L;$('rtw').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${r.n||i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}${r.open?.(s)?OPEN:''}</div>`).join('')}${r.un&&!r.mem.some(r.open)?OPEN:''}${r.or?.length?`<span class="note">or ${r.or.slice(0,3).map(s=>E(DB[s][0])+(r.open(s)?' (untested)':'')).join(', ')}${r.or.length>3?` and ${r.or.length-3} more`:''}</span>`:''}${r.full?`<span class="note">Card Dealer is counted at the boss's full HP, so a real fight gives less.</span>`:''}${!one&&r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td data-l="${$('tmh').textContent}">${!one&&$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><small>${fmt(r.z.tot)} damage</small>`:`<b>${fmt(r.v)}</b>`}${r.f?`<small class="fk">${/^i|^s/.test(r.f)?'Inspire':'Exert'} (${r.z.uses})${r.f==='late'?'<br>saved for the end':''}</small>`:''}</td><td data-l="Timeline"><details data-i="${i}"${i||one?'':' open'}><summary>${sums(r)}</summary><ol></ol></details></td></tr>`).join('');$('tmb').querySelectorAll('details').forEach(opened)};
+const fill=(L,one)=>{shown=L;$('rtw').hidden=$('rdx').hidden=!L.length;$('rtw').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${r.n||i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}${r.open?.(s)?OPEN:''}</div>`).join('')}${r.un&&!r.mem.some(r.open)?OPEN:''}${r.or?.length?`<span class="note">or ${r.or.slice(0,3).map(s=>E(DB[s][0])+(r.open(s)?' (untested)':'')).join(', ')}${r.or.length>3?` and ${r.or.length-3} more`:''}</span>`:''}${r.full?`<span class="note">Card Dealer is counted at the boss's full HP, so a real fight gives less.</span>`:''}${!one&&r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td data-l="${$('tmh').textContent}">${!one&&$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><small>${fmt(r.z.tot)} damage</small>`:`<b>${fmt(r.v)}</b>`}${r.f?`<small class="fk">${/^i|^s/.test(r.f)?'Inspire':'Exert'} (${r.z.uses})${r.f==='late'?'<br>saved for the end':''}</small>`:''}</td><td data-l="Timeline"><details data-i="${i}"${i||one?'':' open'}><summary>${sums(r)}</summary><ol></ol></details></td></tr>`).join('');$('tmb').querySelectorAll('details').forEach(opened)};
 $('tmb').addEventListener('toggle',e=>opened(e.target),true);
 $('rd').addEventListener('change',()=>$('tmb').querySelectorAll('details').forEach(d=>{d.querySelector('ol').innerHTML='';opened(d)}));
 // rankings worked out ahead of time, one file per boss
@@ -1037,20 +1062,23 @@ const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
  if(one){const R=await rankFile(b);if(me!==run)return;if(!R){$('rc').textContent=noFile;return fill([],1)}
   const all=rankOf(R,R.single,o);all.forEach((r,i)=>r.n=i+1);const L=all.filter(r=>fits1(r.mem[0]));
-  $('rc').textContent=`${L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}`:'No Lumi matches'}. ${madeOn(R)} ${later(R)?`${later(R)} more are not calculated yet. `:''}Lumis without a damage trait are left out.${openNote(L)}`;return fill(L,1)}
+  $('rc').textContent=!L.length?'No Lumi matches. Try a shorter name or fewer filters.':`${L.length} ${L.length===1?'Lumi':'Lumis'}. ${madeOn(R)} ${later(R)?`${later(R)} more are not calculated yet. `:''}Lumis without a damage trait are left out.${openNote(L)}`;return fill(L,1)}
  const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
  const L=all.filter(r=>fits1(r.s));
- $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches.')+(left?` ${left} more cannot be ranked until their stats are recorded.`:'');
- $('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${/^\d+$/.test(r.sp)?r.sp:E(r.sp||'?')}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')};
+ $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches. Try a shorter name or fewer filters.')+(left&&L.length?` ${left} more cannot be ranked until their stats are recorded.`:'');
+ $('rsw').hidden=$('rsn').hidden=!L.length;$('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${E(String(r.sp||'?').replace(/ SP$/,''))}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')};
 // Climbers tab. climbers.js plays the fights and is loaded when the tab is first opened
 const CID=['ce0','ce1','ce2','cv0','cv1','cv2','cs0','cs1','cs2','ck0','ck1','ck2','clv','cst','cmy','cry','cty','cfk','crea','cweak','csh','cmo','cstd'];
 let climb,searching=0;const loadClimb=()=>climb??=new Promise(r=>{const e=document.createElement('script');e.src='climbers.js';e.onload=()=>r(window.CLIMBERS({T,DB,SK,TR,SE,FH,ALLSP,SETW,SETF,WXSP,ENTRY,FLE,RESET,FIA,CROW,STREAM,eff,WX,FL,unit,starB,slug}));e.onerror=()=>{climb=null;r(null)};document.head.append(e)});
 const climbS=S.c??={in:[],out:[]},inOut=k=>climbS[k].filter(s=>DB[s]),foeOf=i=>byName[$('ce'+i).value.trim().toLowerCase()];
-const saveClimb=()=>{for(const k of CID)climbS[k]=get($(k));save()};
+// results stay on screen after a change, but dimmed and marked as old
+let climbFor,said='';const climbKey=()=>JSON.stringify([[...CID,'ca','cdf','chp','cdm','crd','sa','sd','sh','fbl'].map(k=>get($(k))),climbS.in,climbS.out,$('cmy').checked&&S.lumis]);
+const climbOld=()=>{if(searching||$('ctw').hidden)return;const old=climbFor!==climbKey();$('ctw').style.opacity=old?.45:'';$('cmsg').textContent=old?'Settings changed since this search. Press Find A Team again.':said};
+const saveClimb=()=>{for(const k of CID)climbS[k]=get($(k));save();climbOld()};
 const foeSkills=i=>{const s=foeOf(i),was=$('ck'+i).value;$('ck'+i).innerHTML='<option value="">Not known</option>'+(s?learns(s)||Object.values(SK).filter(k=>k[6]).map(k=>[k[0]]).sort():[]).map(m=>`<option value="${slug(m[0])}">${E(m[0])}</option>`).join('');$('ck'+i).value=was;if($('ck'+i).selectedIndex<0)$('ck'+i).value=''};
 const chips=()=>{$('cch').innerHTML=[['in','Must include'],['out','Left out']].map(([k,t])=>inOut(k).length?`<p class="note">${t}: ${inOut(k).map(s=>`<button type="button" class="tag" data-chip="${k}" data-s="${s}" aria-label="Remove ${E(DB[s][0])}">${E(DB[s][0])} ✕</button>`).join(' ')}</p>`:'').join('');$('cch').hidden=!$('cch').innerHTML};
 const cabNote=()=>{const v=k=>fmt(n(k));for(const e of document.querySelectorAll('.cabn'))e.innerHTML=`Your Flicker stats: ${v('ca')} Attack, ${v('cdf')} Defense, ${v('chp')} HP. <button type="button" class="lk" data-tab="6">Change</button>`};
-const openClimb=()=>{chips();$('cson').hidden=!$('cmo').value;loadClimb()};
+const openClimb=()=>{chips();$('cson').hidden=!$('cmo').value;climbOld();loadClimb()};
 for(const i of [0,1,2])picker('ce'+i,s=>{$('ce'+i).value=s?DB[s][0]:'';foeSkills(i);saveClimb();return $('ce'+i).value});
 picker('cin',s=>{if(s){climbS.in=[...new Set([...inOut('in'),s])].slice(-3);climbS.out=inOut('out').filter(q=>q!==s);chips();saveClimb()}return ''});
 picker('cou',s=>{if(s){climbS.out=[...new Set([...inOut('out'),s])];climbS.in=inOut('in').filter(q=>q!==s);chips();saveClimb()}return ''});
@@ -1073,7 +1101,7 @@ const fillClimb=(L,C)=>{plans=L;$('ctw').hidden=!L.length;$('ctb').innerHTML=L.m
  return `<tr><td>${i+1}</td><td>${e.t.map(([s,k],j)=>`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button><small class="bn">${left[j]>0?Math.max(1,Math.round(left[j]*100))+'% HP':'Faints'}</small></div>${k?`<small class="kn">with ${skl(k,SK[k][0])}</small>`:''}`).join('')}</td><td data-l="Result"><b>${e.win?e.safe>=.75?'Best Odds':e.safe>=.35?'Fair Odds':'Hard Fight':'Loses'}</b><br><small>${e.win?`${Math.round(120-e.g.t)}s left<br>${e.lag<0?'only if played exactly':e.lag>7?'slow reactions are fine':e.lag?`react within ${e.lag}s`:'react at once'}`:`${Math.round(foe.reduce((a,b)=>a+b,0)/foe.length*100)}% enemy HP left`}</small><small class="fk">${e.g.z[0].fu?`${e.fk} (${e.g.z[0].fu})`:'No Flicker Skill'}</small></td><td data-l="How To Play It"><details data-i="${i}"${i?'':' open'}><summary>${num(e.g.log.filter(q=>!q.i&&q.kind==='skill').length,'skill')}, ${e.g.t.toFixed(0)}s</summary><ol></ol></details></td></tr>`}).join('');$('ctb').querySelectorAll('details').forEach(openPlan)};
 $('cgo').addEventListener('click',async()=>{if(searching){searching=0;return}const say=t=>{$('cmsg').textContent=t},foes=[0,1,2].map(i=>[foeOf(i),i]).filter(q=>q[0]);
  if(!foes.length){say('Pick at least one enemy Lumi first.');$('ce0').focus();return}
- const me=searching=Date.now(),stop=()=>{if(searching===me)searching=0;$('cgo').textContent='Find A Team';$('cpr').hidden=true;$('ctw').style.opacity=''};$('cgo').textContent='Stop';$('cpr').value=0;$('cpr').hidden=false;$('ctw').style.opacity=.45;say('Trying teams…');
+ const key=climbKey(),me=searching=Date.now(),stop=()=>{if(searching===me)searching=0;$('cgo').textContent='Find A Team';$('cpr').hidden=true;$('ctw').style.opacity='';climbOld()};$('cgo').textContent='Stop';$('cpr').value=0;$('cpr').hidden=false;$('ctw').style.opacity=.45;say('Trying teams…');
  const C=await loadClimb();if(!C){stop();return say('The fight calculation could not be loaded. Reload the page to try again.')}
  // an enemy without recorded stats fights as a middle Lumi
  const known=ids.filter(s=>DB[s][2].every(q=>q>1)&&DB[s][7].i&&DB[s][7].e),mid=f=>known.map(f).sort((a,b)=>a-b)[known.length>>1],gaps=[];
@@ -1083,7 +1111,7 @@ $('cgo').addEventListener('click',async()=>{if(searching){searching=0;return}con
  const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm'),rd:n('crd')};
  try{const L=await C.search({foes:team,mine,cab,pool,must,season:$('cmo').value?s=>DB[s][7].o?.[0]==='S2':null,bless:$('fbl').checked&&!!$('cmo').value,lag:+$('crea').value,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
   const skip=must.filter(s=>!known.includes(s)).map(s=>DB[s][0]);
-  fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. A plan that wins here can still lose in the game.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so be careful with this one.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''))}
+  climbFor=key;fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. A plan that wins here can still lose in the game.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so be careful with this one.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''));said=$('cmsg').textContent;if(!$('p5').hidden&&$('cmsg').getBoundingClientRect().top>innerHeight/2)$('cmsg').scrollIntoView()}
  catch(e){if(e!==0)throw e;say('Stopped.')}finally{stop()}});
 const none='Not recorded yet',lumis=a=>`<ul class="ls">${a.map(s=>`<li><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button></li>`).join('')}</ul>`;
 const lumiCard=s=>{const ev=evo(s);const x=DB[s],I=x[7],a=auto(s),q=v=>v||'?';
@@ -1099,7 +1127,7 @@ const skillCard=i=>{const k=SK[i],ex=ids.filter(s=>DB[s][7].k===i),le=k[6]?ids.f
  return `<div class="head">${ico(i)}<div><h3 id="ch" tabindex="-1">${E(k[0])}</h3></div></div>${kStrip(k)}<p>${k[4]?E(k[4]):none}</p>${ex.length?`<h4>Exclusive To</h4>${lumis(ex)}`:''}${k[5]?'<p>Any Lumi can use this skill.</p>':''}${le.length?`<h4>Learned By (${le.length})</h4>${lumis(le)}`:''}`};
 function mid(m){const q=moves()[m],I=DB[cur][7];if(!q)return '';const nm=q[0].replace(' (any Lumi)','');return +m===1&&I.s&&I.s[2]&&I.s[0]===nm?I.k:slug(nm)}
 const moveCard=m=>{const q=moves()[m],id=mid(m);
- return (+m&&SK[id]?skillCard(id):`<h3 id="ch" tabindex="-1">${E(q[0])}</h3>${+m?boxes([[el(q[2]||'Normal'),'Type'],[q[1],'Power']],'bas'):strip(cur,[q[1],q[2]||'Normal'])}`)+`<button type="button" class="go" data-use="${m}">Use this move</button>`};
+ return (+m&&SK[id]?skillCard(id):`<h3 id="ch" tabindex="-1">${E(q[0])}</h3>${+m?boxes([[el(q[2]||'Normal'),'Type'],[q[1],'Power']],'bas'):strip(cur,[q[1],q[2]||'Normal'])}`)+`<button type="button" class="go" data-use="${m}">Use This Move</button>`};
 const typeCard=t=>{const at=o=>CH[t][T.indexOf(o)],df=o=>CH[o][T.indexOf(t)],box=(good,num,h,f)=>{const a=T.filter(f);return a.length?`<div class="mt ${good?'up':'dn'}"><p><b>${num}</b> ${h}</p><div>${a.map(q=>el(q,1)).join('')}</div></div>`:''},none='<p>Normal damage with every element.</p>';
  return `<div class="head">${ei(t)}<h3 id="ch" tabindex="-1">${t}</h3></div><h4>Attacking</h4>${box(1,'1.6x','damage to',o=>at(o)>1)+box(0,'0.625x','damage to',o=>at(o)<1)||none}<h4>Defending</h4>${box(1,'0.625x','damage from',o=>df(o)<1)+box(0,'1.6x','damage from',o=>df(o)>1)||none}`};
 $('tch').innerHTML=`<thead><tr><th>Move ↓<br>Target →</th>${T.map(t=>`<th scope="col">${el(t)}</th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><th scope="row">${el(t)}</th>${CH[t].map((v,i)=>`<td${v>1?' class="up"':v<1?' class="dn"':''} title="${t} move on ${T[i]}: ${v>1?'1.6x':v<1?'0.625x':'1x'}">${v>1?'1.6x':v<1?'.625x':''}</td>`).join('')}</tr>`).join('')}</tbody>`;
@@ -1163,8 +1191,8 @@ $('cty').innerHTML=$('rt').innerHTML='<option value="">All types</option>'+T.map
 if(S.r){if(!BOSS[S.r.rb])delete S.r.rb,delete S.r.rl;if('rfk' in S.r&&S.r.rx==='glacirin')S.r.rx='';}
 // score became the default later, so a choice saved before that is dropped once
 if(!S.sd){if(S.r)delete S.r.rsc;S.sd=1}
-if(S.r)RID.forEach(k=>{if(k in S.r)$(k).value=S.r[k]});
-for(const k of CID)if(k in climbS&&!/^ck/.test(k)){const e=$(k);if(e.type==='checkbox')e.checked=climbS[k];else e.value=climbS[k]}for(const i of [0,1,2]){foeSkills(i);if(climbS['ck'+i])$('ck'+i).value=climbS['ck'+i]}
+if(S.r)RID.forEach(k=>{if(k in S.r)put($(k),S.r[k])});
+for(const k of CID)if(k in climbS&&!/^ck/.test(k)){const e=$(k);if(e.type==='checkbox')e.checked=climbS[k];else put(e,climbS[k])}for(const i of [0,1,2]){foeSkills(i);if(climbS['ck'+i])$('ck'+i).value=climbS['ck'+i]}
 $('bdb').innerHTML=Object.values(BOSS).map(b=>`<article class="bs"><div class="bsh">${pic(b.s,'big-pic')}<div><h3>${E(b.n)}</h3><div>${els(b.t)}</div><p>Levels ${b.l.join(', ')}</p></div></div>
 ${b.p.map((q,i)=>`<h4>${i?'Weather':'Trait'}: ${E(q[0])}</h4><p>${E(q[1])}</p>`).join('\n')||`<h4>Trait</h4><p>${none}</p>`}
 <h4>Basic Attack</h4>${boxes([[el(b.a[0]),'Type'],[b.a[1],'Power'],[b.a[2]+'s','Interval'],[b.a[3],'Regen']],'bas')}
@@ -1193,7 +1221,7 @@ const G=[
 ['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']]];
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${TC(h)}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${TC(h)}</h2>`).join('');
-const TB=[1,4,5,6,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();if(k===5)openClimb();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0)};
+const TB=[1,4,5,6,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();if(k===5)openClimb();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0);$('t'+k).scrollIntoView({block:'nearest',inline:'nearest'})};
 TB.forEach(k=>$('t'+k).onclick=()=>tab(k));
 for(const i of ['qt','kt','rt','cty'])symMenu(i,t=>t?ei(t):'');
 symMenu('qs',v=>v==='name'?'<span class="syt" aria-hidden="true">Aa</span>':sic({hit:'hit',0:'atk',1:'def',2:'hp',work:'work'}[v]));
