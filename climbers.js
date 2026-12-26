@@ -247,10 +247,11 @@ const policy=(g,o)=>{for(let n=0;n<5&&!g.over;n++){const z=g.z[0],u=front(g,0),k
 const FOE={
  // seen: it uses a skill as soon as it has the SP, and never saves. Guess: of two it can pay for, it takes the stronger one
  pick(g){const u=front(g,1),v=front(g,0);let best=null,b=-1;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const d=dmg(g,1,u,v,k);if(d>b){b=d;best=k}}return best},
- // guess that fits 7 of 8 switches: after you switch, a benched Lumi comes in if its type multiplier times its share of HP left is this many times better
- swap:1.75,
- answer(g){const v=front(g,0),z=g.z[1],now=vs(z.m[z.at],v)*share(z.m[z.at]);let j=-1,b=now*FOE.swap;for(const k of alive(g,1)){const x=vs(z.m[k],v)*share(z.m[k]);if(x>=b&&(j<0||x>b+1e-9)){b=x;j=k}}return j},
- // guess: a Lumi in front puts up Shield when it first falls to this share of its HP. One charge at the start, and one more for so many SP spent
+ // estimate that fits 11 of 12 switches: after you switch, it only gives way if your new Lumi resists it and is strong against it.
+ // Then the benched Lumi with the best type multiplier against yours comes in. Ties go by team order, HP does not matter
+ resist:1,strong:1,
+ answer(g){const v=front(g,0),u=front(g,1),z=g.z[1];let j=-1,b=vs(u,v);if(b>=FOE.resist||vs(v,u)<=FOE.strong)return j;for(const k of alive(g,1)){const x=vs(z.m[k],v);if(x>b+1e-9){b=x;j=k}}return j},
+ // seen 9 times: a Lumi in front puts up Shield when it first falls to about 55 to 75% of its HP. One charge at the start. Guess: one more for so many SP spent
  shieldAt:.65,charge:30,
  // exceptions, by Lumi. Inferaze never used Shield in 7 fights
  noShield:is('inferaze')};
