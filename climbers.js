@@ -246,7 +246,7 @@ const wish=(g,o)=>{const u=front(g,0),v=front(g,1);let best=null,b=-1;for(const 
    const x=(Math.min(d,left*1.15)+worth(g,u,v,k,o.w))/(k.spend?u.paid:c);if(x>b){b=x;best=k}}return best};
 const flickNow=(g,k)=>{const z=g.z[0],u=front(g,0);if(z.fc<1||!z.fk)return '';switch(z.fk){case 'Shield':{if(u.sh)return '';const y=g.z[1],e=front(g,1),n=foeNext(g);return n&&n.p>20&&y.sp+e.f.rg*1.5>=cost(g,1,e,n)?'Shield':''}
   case 'Healing':return share(u)<.55?'Healing':'';case 'Inspire':return k&&k.p&&!u.ins&&can(g,0,u,k)&&(k.p>=50||z.fc>1)?'Inspire':'';case 'Exert':{const x=u.f.k[0];return x&&x.c&&!x.spend&&x.p&&!x.out&&!x.die&&u.nx>=5&&share(u)>.08*x.c+.25?'Exert':''}}return ''};
-// Flicker Blessing, in Season: 1 Attack or 1 Defense Level at random for the Lumi in front, on both sides. dice: a function that rolls it, or null for the average
+// Flicker Blessing, in Season: 1 Attack or 1 Defense Level at random for the Lumi in front, on both sides. dice: a function that rolls it, or null for the average. It also picks between equally good enemies that could come in
 let bless=false,dice=null;const seeded=s=>()=>{s=s*16807%2147483647;return s/2147483647};
 const blessed=u=>{if(!bless)return;if(dice)lev(u,dice()<.5?'a':'d',1);else{lev(u,'a',.5);lev(u,'d',.5)}};
 const useFlick=(g,w)=>{const z=g.z[0],u=front(g,0);blessed(u);z.fc--;z.fu++;u.enh=1;say(g,0,'flick',u,{id:w});if(z.m.some(x=>x.q==='geniphant'&&x.hp>0))z.sp=Math.min(10,z.sp+1);if(/^(babyshell|girlshell)$/.test(u.q))wetten(u,2);
@@ -260,11 +260,12 @@ const policy=(g,o)=>{for(let n=0;n<5&&!g.over&&ready(g)<=g.t+1e-6;n++){const z=g
 const FOE={
  // seen: it uses the cheapest skill it can pay for, at once, and never saves
  pick(g){const u=front(g,1),v=front(g,0);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const c=cost(g,1,u,k)-dmg(g,1,u,v,k)*1e-9;if(c<b){b=c;best=k}}return best},
- // estimate that fits 19 of 20 switches: a moment after you switch, or after it came in for a fainted one, it leaves if a benched one is this many steps better.
+ // estimate that fits 20 of 21 switches: a moment after you switch, or after it came in for a fainted one, it leaves if a benched one is this many steps better.
  // One step is one 1.6x: how much harder its type hits yours, plus how much less it takes from your basic attack type.
- // The one that hits hardest comes in. Ties go by team order, HP does not matter
+ // The benched one whose attacks (basic attack and exclusive skill, not its own types) hit yours hardest comes in. Equally strong ones seem to be chance:
+ // team order in the plan, random in the fights that decide the odds. HP does not matter
  steps:2,
- answer(g){const v=front(g,0),u=front(g,1),z=g.z[1],step=x=>Math.log(vs(x,v)/ef(v.f.at,x))/Math.log(1.6),now=step(u);let j=-1,b=0;for(const k of alive(g,1)){const m=z.m[k],x=vs(m,v);if(step(m)-now>=FOE.steps-1e-6&&x>b+1e-9){b=x;j=k}}return j},
+ answer(g){const v=front(g,0),u=front(g,1),z=g.z[1],step=x=>Math.log(vs(x,v)/ef(v.f.at,x))/Math.log(1.6),now=step(u);const L=alive(g,1);if(!L.some(k=>step(z.m[k])-now>=FOE.steps-1e-6))return -1;const hit=k=>Math.max(ef(z.m[k].f.at,v),z.m[k].f.k[0]?.p?ef(z.m[k].f.k[0].ty,v):0),top=Math.max(...L.map(hit)),T=L.filter(k=>hit(k)>top-1e-9);return T[dice&&T.length>1?Math.floor(dice()*T.length):0]},
  // seen 9 times: a Lumi in front puts up Shield once it is below this share of its HP. One charge at the start. Guess: one more for so many SP spent
  shieldAt:.7,charge:30,
  // exceptions, by Lumi. These never used Shield
@@ -347,7 +348,7 @@ const search=async o=>{LAG=o.lag||0;bless=!!o.bless;const sea=s=>!!o.season?.(s)
  const tests=[[1,1],[1,1.25],[1.2,1],[1.2,1.25]].map(([h,p])=>B.map(f=>({...f,H:f.H*h,pow:f.pow*p})));
  for(const e of top){const A=e.t.map(q=>M(...q));let g=null,gv=-1e9;for(const y of STY.slice(0,3)){const h=plan(A,B,e.fk,y),v=value(h);if(v>gv){g=h;gv=v}await rest(.82+.17*n/top.length,'Planning the moves')}
   e.g=g;e.v=gv;e.win=g.over===1;// how often it still wins when it is played plainly, without looking ahead, also against stronger enemies
-  const ROLLS=bless?4:1;e.safe=0;for(let i=1;i<=ROLLS;i++){if(bless)dice=seeded(i*7919);try{for(const Q of tests)for(const y of STY)e.safe+=quick(A,Q,e.fk,[y]).v>500}finally{dice=null}}e.safe/=ROLLS*tests.length*STY.length;
+  const ROLLS=bless||B.length>2?4:1;e.safe=0;for(let i=1;i<=ROLLS;i++){if(ROLLS>1)dice=seeded(i*7919);try{for(const Q of tests)for(const y of STY)e.safe+=quick(A,Q,e.fk,[y]).v>500}finally{dice=null}}e.safe/=ROLLS*tests.length*STY.length;
   // the slowest reaction, in seconds, that still wins when it is played plainly. -1: it needs the exact plan
   e.lag=-1;while(e.lag<8&&lagged(e.lag+1,()=>quick(A,B,e.fk).v>500))e.lag++;n++;await rest(.82+.17*n/top.length,'Planning the moves')}
  return top.sort((a,b)=>b.win-a.win||b.safe-a.safe||b.v-a.v).slice(0,5)};
