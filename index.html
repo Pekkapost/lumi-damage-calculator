@@ -107,6 +107,12 @@ table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
 .rkf:has(.tem:not([hidden])) label:has(#rv){grid-column:1/-1}
 }
 .tmt td details{border:0;padding:0}.tmt td summary{min-height:36px}#p4 .tmt details{margin:0}.tmt ol li{min-height:34px}.tmt ol .why{font-weight:400;font-size:14px;opacity:.85}.tmt ol .in{font-weight:800;border-top:1px solid var(--line)}.tmt ol .bk{min-height:26px}.tmt ol .lk{min-height:34px}.adv .form{margin-top:0}
+/* Climbers */
+.foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.foe1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:8px;min-width:0}.foe1 legend{padding:0 6px;font-weight:800}.foe1 .pick,.foe1 label:has([id^=ck]){grid-column:1/-1}
+#p5 h2{margin:24px 0 8px}#p5 label.c{margin-top:12px}#cch{margin-top:12px}#cpr{width:100%;height:12px;margin-top:12px;accent-color:var(--accent)}#cpr[hidden],#cch[hidden]{display:none}#p5 .tmt details{margin:0}#ctw{max-height:none!important}.clt .foe .tag{display:inline-block}.clt .kn{display:block;padding-left:44px;margin:-4px 0 8px}.clt .kn .lk{font-size:14px}.clt .foe .fnt{font-weight:800}
+@media(max-width:400px){.tabs{gap:0}.tabs [role=tab]{padding:0 7px;font-size:14px}}
+@media(max-width:900px){.foes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#p5 .cl1.filt.rkf>label,#p5 .cl1.filt.rkf>.pick{grid-column:auto}.clt .kn{padding-left:44px;margin:-6px 0 4px}}
 /* wide screens: each Lumi is a block that fits the box, instead of one very long row */
 @media(min-width:641px){
 table.db,.db tbody{display:block}.db thead{display:none}
@@ -129,7 +135,7 @@ table.db,.db tbody{display:block}.db thead{display:none}
 </style>
 </head>
 <body>
-<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ranking</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs Work</button></div>
+<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ranking</button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Climbers</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs Work</button></div>
 <div id="p1" role="tabpanel" aria-labelledby="t1">
 <section class="band hero">
 <h1>Lumi Damage Calculator</h1>
@@ -287,6 +293,68 @@ table.db,.db tbody{display:block}.db thead{display:none}
 <p>Damage is an average that includes crits, with a crit rate of 5% plus what traits and skills add. A chance or a random number of hits counts as its average. Burn and Poisoned damage is in the total but not in the timeline.</p>
 <p>Lumis whose trait cannot raise damage are left out, and so are Lumis whose trait or skill has a text that is not clear. "Untested" means that a trait or skill is counted by its in-game text only.</p>
 <p>"One skill use" and "Damage per SP" compare single skills without a fight. They leave out weather, debuffs and boosts from earlier moves.</p>
+</details>
+</section>
+</div>
+<div id="p5" role="tabpanel" aria-labelledby="t5" hidden>
+<section class="band">
+<div class="wip"><h1 id="clh">Climbers</h1><span class="upd">Best Guess</span></div>
+<p>Enter the enemy team to get a team that should beat it, and how to play it. Lumis can faint here, on both sides.</p>
+<h2>Enemy Team</h2>
+<div class="foes"><fieldset class="foe1"><legend>First Enemy</legend>
+<div class="pick"><label class="f">Lumi<input id="ce0" type="text" role="combobox" aria-expanded="false" aria-controls="ce0l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce0l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<label class="f">Level<input id="cv0" type="number" inputmode="numeric" min="1" max="999" value="150"></label>
+<label class="f">Stars<select id="cs0"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="f">Learned Skill<select id="ck0"><option value="">Not known</option></select></label>
+</fieldset>
+<fieldset class="foe1"><legend>Second Enemy</legend>
+<div class="pick"><label class="f">Lumi<input id="ce1" type="text" role="combobox" aria-expanded="false" aria-controls="ce1l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce1l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<label class="f">Level<input id="cv1" type="number" inputmode="numeric" min="1" max="999" value="150"></label>
+<label class="f">Stars<select id="cs1"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="f">Learned Skill<select id="ck1"><option value="">Not known</option></select></label>
+</fieldset>
+<fieldset class="foe1"><legend>Third Enemy</legend>
+<div class="pick"><label class="f">Lumi<input id="ce2" type="text" role="combobox" aria-expanded="false" aria-controls="ce2l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce2l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<label class="f">Level<input id="cv2" type="number" inputmode="numeric" min="1" max="999" value="150"></label>
+<label class="f">Stars<select id="cs2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="f">Learned Skill<select id="ck2"><option value="">Not known</option></select></label>
+</fieldset></div>
+<h2>Your Lumis</h2>
+<div class="form filt rkf cl1">
+<label class="f">Level<input id="clv" type="number" inputmode="numeric" min="1" max="150" value="150"></label>
+<label class="f">Stars<select id="cst"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+</div>
+<label class="c"><input id="cmy" type="checkbox" checked>Use the level, nature and stars I saved on the Calculator</label>
+<h2>Filters</h2>
+<div class="form filt rkf cl1">
+<label class="f">Rarity<select id="cry"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option></select></label>
+<label class="f">Lumi Type<select id="cty"></select></label>
+<div class="pick"><label class="f">Must Include<input id="cin" type="text" role="combobox" aria-expanded="false" aria-controls="cinl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Up to three"></label><div id="cinl" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+<div class="pick"><label class="f">Leave Out<input id="cou" type="text" role="combobox" aria-expanded="false" aria-controls="coul" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="coul" class="nml" role="listbox" aria-label="Lumis" hidden></div></div>
+</div>
+<div id="cch" hidden></div>
+<h2>Flicker Stats</h2>
+<div class="form filt rkf cl1">
+<label class="f">Flicker Skill<select id="cfk"><option value="">Best one</option><option>Shield</option><option>Inspire</option><option>Healing</option><option>Exert</option></select></label>
+<label class="f">Attack<input id="c-ca" data-cab="ca" type="number" inputmode="decimal"></label>
+<label class="f">Defense<input id="c-cdf" data-cab="cdf" type="number" inputmode="decimal"></label>
+<label class="f">HP<input id="c-chp" data-cab="chp" type="number" inputmode="decimal"></label>
+<label class="f">Season Attack<input id="c-sa" data-cab="sa" type="number" inputmode="decimal"></label>
+<label class="f">Season Defense<input id="c-sd" data-cab="sd" type="number" inputmode="decimal"></label>
+<label class="f">Season HP<input id="c-sh" data-cab="sh" type="number" inputmode="decimal"></label>
+<label class="f">More Damage Dealt %<input id="c-cdm" data-cab="cdm" type="number" inputmode="decimal" step="0.01"></label>
+<label class="f">Less Damage Taken %<input id="c-crd" data-cab="crd" type="number" inputmode="decimal" step="0.01"></label>
+</div>
+<p class="note">These are the same numbers as on the Calculator. Attack made no difference in the Climbers fights tested so far.</p>
+<button type="button" class="go" id="cgo">Find A Team</button>
+<progress id="cpr" max="1" value="0" aria-label="Search progress" hidden></progress>
+<p class="note" id="cmsg" role="status"></p>
+<div class="scroll box" id="ctw" style="max-height:none" tabindex="0" role="region" aria-labelledby="clh" hidden><table class="tmt clt"><thead><tr><th>#</th><th>Team, In This Order</th><th>Result</th><th>How To Play It</th></tr></thead><tbody id="ctb"></tbody></table></div>
+<details><summary>How The Guess Is Made</summary>
+<p>The page plays many three against three fights and keeps the teams that do best. The damage formula was checked against real Climbers fights, but only with one enemy Lumi. Crits, chances and random hits count as their average, so a real fight can go better or worse.</p>
+<p>A Narrow Win only holds if the enemy is as strong as expected. A Likely Win still works against enemies with 10% more HP and damage, and a Strong Win with 25% more.</p>
+<p>These parts are guesses: enemies use their skills in turns, as soon as they have the SP, they fight in the order you enter them, and they never switch by choice or use a Flicker Skill. You can switch every 12 seconds. A skill that costs HP needs 5 basic attacks before it can be used again.</p>
+<p>Traits and skills follow their in-game text. Traps, summons, copied skills and a few rare trait effects are not counted.</p>
 </details>
 </section>
 </div>
@@ -1046,6 +1114,48 @@ const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  const L=all.filter(r=>fits1(r.s));
  $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches.')+(left?` ${left} more cannot be ranked until their stats are recorded.`:'');
  $('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${/^\d+$/.test(r.sp)?r.sp:E(r.sp||'?')}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')};
+// Climbers tab. climbers.js plays the fights and is loaded when the tab is first opened
+const CID=['ce0','ce1','ce2','cv0','cv1','cv2','cs0','cs1','cs2','ck0','ck1','ck2','clv','cst','cmy','cry','cty','cfk'];
+let climb,searching=0;const loadClimb=()=>climb??=new Promise(r=>{const e=document.createElement('script');e.src='climbers.js';e.onload=()=>r(window.CLIMBERS({T,DB,SK,TR,SE,FH,ALLSP,SETW,SETF,WXSP,ENTRY,FLE,RESET,FIA,CROW,STREAM,eff,WX,FL,unit,starB,slug}));e.onerror=()=>{climb=null;r(null)};document.head.append(e)});
+const climbS=S.c??={in:[],out:[]},inOut=k=>climbS[k].filter(s=>DB[s]),foeOf=i=>byName[$('ce'+i).value.trim().toLowerCase()];
+const saveClimb=()=>{for(const k of CID)climbS[k]=get($(k));save()};
+const foeSkills=i=>{const s=foeOf(i),was=$('ck'+i).value;$('ck'+i).innerHTML='<option value="">Not known</option>'+((s&&learns(s))||[]).map(m=>`<option value="${slug(m[0])}">${E(m[0])}</option>`).join('');$('ck'+i).value=was;if($('ck'+i).selectedIndex<0)$('ck'+i).value=''};
+const chips=()=>{$('cch').innerHTML=[['in','Must include'],['out','Left out']].map(([k,t])=>inOut(k).length?`<p class="note">${t}: ${inOut(k).map(s=>`<button type="button" class="tag" data-chip="${k}" data-s="${s}" aria-label="Remove ${E(DB[s][0])}">${E(DB[s][0])} ✕</button>`).join(' ')}</p>`:'').join('');$('cch').hidden=!$('cch').innerHTML};
+const openClimb=()=>{for(const e of document.querySelectorAll('[data-cab]'))e.value=$(e.dataset.cab).value;chips();loadClimb()};
+for(const i of [0,1,2])picker('ce'+i,s=>{$('ce'+i).value=s?DB[s][0]:'';foeSkills(i);saveClimb();return $('ce'+i).value});
+picker('cin',s=>{if(s){climbS.in=[...new Set([...inOut('in'),s])].slice(-3);climbS.out=inOut('out').filter(q=>q!==s);chips();saveClimb()}return ''});
+picker('cou',s=>{if(s){climbS.out=[...new Set([...inOut('out'),s])];climbS.in=inOut('in').filter(q=>q!==s);chips();saveClimb()}return ''});
+$('cch').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;climbS[b.dataset.chip]=inOut(b.dataset.chip).filter(s=>s!==b.dataset.s);chips();saveClimb();$(b.dataset.chip==='in'?'cin':'cou').focus()});
+$('p5').addEventListener('input',e=>{const k=e.target.dataset.cab;if(k){$(k).value=e.target.value;draw();save()}else if(CID.includes(e.target.id)&&!/^ce/.test(e.target.id))saveClimb()});
+// the moves of a fight: yours on the left, the enemy's on the right
+const climbMoves=log=>{const c=[0,0],rows=[],row=(e,h,cls='')=>{const n=hits(c[e.i]);c[e.i]=0;const x=e.i?`<div>${n}<div>${h}</div></div>`:n+h;rows.push(`<li class="${cls}"><b>${e.t.toFixed(1)}s</b><div class="my">${e.i?'':x}</div><div class="foe">${e.i?x:''}</div></li>`)},nm=s=>E(DB[s][0]);let last;
+ for(const e of log){const k=e.kind;if(k==='basic'){c[e.i]++;continue}
+  if(k==='start'){if(!e.i)rows.push(`<li class="in"><b>0.0s</b><div class="my">Start with ${nm(e.s)}</div><div class="foe">${nm(log.find(q=>q.i&&q.kind==='start').s)}</div></li>`)}
+  else if(k==='enter')row(e,(e.i?`${nm(e.s)} comes in`:e.why||last?.kind==='faint'&&!last.i?`${nm(e.s)} comes in`:`Switch to ${nm(e.s)}`)+(e.why==='left'?` <span class="why">(${e.i?'the other one':'the one before'} left with its skill)</span>`:e.why?' <span class="why">(forced switch)</span>':''),'in');
+  else if(k==='flick'){if(e.id!=='Exert')row(e,`<span>Flicker Skill: <b>${e.id}</b></span>`)}
+  else if(k==='faint')row(e,`<span class="fnt">${nm(e.s)} faints</span>`);
+  else if(k==='back')row(e,`${nm(e.s)} gets back up`);
+  else row(e,skl(e.id,SK[e.id][0])+(e.free?'<span class="tag">Exert</span>':e.ins?'<span class="tag">Inspire</span>':e.sh?'<span class="tag">Blocked</span>':''));
+  last=e}
+ return `<li class="hd"><b></b><div class="my">Your Team</div><div class="foe">Enemy Team</div></li>${rows.join('')}`};
+let plans=[];const openPlan=d=>{const o=d.querySelector('ol');if(d.open&&!o.innerHTML)o.innerHTML=climbMoves(plans[d.dataset.i].g.log)};
+$('ctb').addEventListener('toggle',e=>openPlan(e.target),true);
+const fillClimb=(L,C)=>{plans=L;$('ctw').hidden=!L.length;$('ctb').innerHTML=L.map((e,i)=>{const left=e.g.z[0].m.map(C.share),foe=e.g.z[1].m.map(C.share),up=left.filter(x=>x>0).length;
+ return `<tr><td>${i+1}</td><td>${e.t.map(([s,k],j)=>`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button><small class="bn">${left[j]>0?Math.max(1,Math.round(left[j]*100))+'% HP':'Faints'}</small></div>${k?`<small class="kn">with ${skl(k,SK[k][0])}</small>`:''}`).join('')}</td><td data-l="Result"><b>${e.win?e.safe>=1.25?'Strong Win':e.safe?'Likely Win':'Narrow Win':'Loses'}</b><br><small>${e.win?`${Math.round(120-e.g.t)}s left`:`${Math.round(foe.reduce((a,b)=>a+b,0)/foe.length*100)}% enemy HP left`}</small><small class="fk">${e.fk}${e.g.z[0].fu?` (${e.g.z[0].fu})`:' (not used)'}</small></td><td data-l="How To Play It"><details data-i="${i}"${i?'':' open'}><summary>${num(e.g.log.filter(q=>!q.i&&q.kind==='skill').length,'skill')}, ${e.g.t.toFixed(0)}s</summary><ol></ol></details></td></tr>`}).join('');$('ctb').querySelectorAll('details').forEach(openPlan)};
+$('cgo').addEventListener('click',async()=>{if(searching){searching=0;return}const say=t=>{$('cmsg').textContent=t},foes=[0,1,2].map(i=>[foeOf(i),i]).filter(q=>q[0]);
+ if(!foes.length){say('Pick at least one enemy Lumi first.');$('ce0').focus();return}
+ const me=searching=Date.now(),stop=()=>{if(searching===me)searching=0;$('cgo').textContent='Find A Team';$('cpr').hidden=true;$('ctw').style.opacity=''};$('cgo').textContent='Stop';$('cpr').value=0;$('cpr').hidden=false;$('ctw').style.opacity=.45;say('Trying teams…');
+ const C=await loadClimb();if(!C){stop();return say('The fight calculation could not be loaded. Reload the page to try again.')}
+ // an enemy without recorded stats fights as a middle Lumi
+ const known=ids.filter(s=>DB[s][2].every(q=>q>1)&&DB[s][7].i&&DB[s][7].e),mid=f=>known.map(f).sort((a,b)=>a-b)[known.length>>1],gaps=[];
+ const num0=(i,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(n(i))||lo)),team=foes.map(([s,i])=>{const o={s,lv:num0('cv'+i,1,999),stars:n('cs'+i),k:$('ck'+i).value};if(!known.includes(s)){gaps.push(DB[s][0]);const x=DB[s];if(!x[2].every(q=>q>1))o.b=[0,1,2].map(k=>mid(q=>+DB[q][2][k]));o.a=[x[3][0]||mid(q=>+DB[q][3][0]),x[3][1]||x[1][0],x[7].i||mid(q=>+DB[q][7].i),x[7].e||mid(q=>+DB[q][7].e)]}return o});
+ const all={lv:num0('clv',1,150),stars:n('cst')},own=$('cmy').checked,mine=s=>{const v=own&&S.lumis[s];return v?{lv:Math.max(1,Math.min(150,+v[0]||150)),up:v[1],dn:v[2],stars:+v[3]||0}:all};
+ const ry=$('cry').value,ty=$('cty').value,out=new Set(inOut('out')),must=inOut('in'),pool=ids.filter(s=>!out.has(s)&&(!ry||DB[s][7].y===ry)&&(!ty||DB[s][1].includes(ty)));
+ const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm'),rd:n('crd')};
+ try{const L=await C.search({foes:team,mine,cab,pool,must,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
+  const skip=must.filter(s=>!known.includes(s)).map(s=>DB[s][0]);
+  fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. Your real fight can go differently.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so be careful with this one.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''))}
+ catch(e){if(e!==0)throw e;say('Stopped.')}finally{stop()}});
 const none='Not recorded yet',lumis=a=>`<ul class="ls">${a.map(s=>`<li><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button></li>`).join('')}</ul>`;
 const lumiCard=s=>{const ev=evo(s);const x=DB[s],I=x[7],a=auto(s),q=v=>v||'?';
  return `<div class="head">${pic(s,'')}<div><h3 id="ch" tabindex="-1">${E(x[0])}</h3>${tags(s)}</div></div>
@@ -1105,12 +1215,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.use){closeFrom(0);$('move').value=d.use;setMove();draw();save();document.querySelector('[name=mvp]:checked')?.focus({preventScroll:true})}});
 let tab;
 $('kt').innerHTML='<option value="">All types</option>'+T.map(t=>`<option>${t}</option>`).join('');
-$('rt').innerHTML='<option value="">All types</option>'+T.map(t=>`<option>${t}</option>`).join('');
+$('cty').innerHTML=$('rt').innerHTML='<option value="">All types</option>'+T.map(t=>`<option>${t}</option>`).join('');
 // choices saved before every boss had its ranking file
 if(S.r){if(!BOSS[S.r.rb])delete S.r.rb,delete S.r.rl;if('rfk' in S.r&&S.r.rx==='glacirin')S.r.rx='';}
 // score became the default later, so a choice saved before that is dropped once
 if(!S.sd){if(S.r)delete S.r.rsc;S.sd=1}
 if(S.r)RID.forEach(k=>{if(k in S.r)$(k).value=S.r[k]});
+for(const k of CID)if(k in climbS&&!/^ck/.test(k)){const e=$(k);if(e.type==='checkbox')e.checked=climbS[k];else e.value=climbS[k]}for(const i of [0,1,2]){foeSkills(i);if(climbS['ck'+i])$('ck'+i).value=climbS['ck'+i]}
 $('bdb').innerHTML=Object.values(BOSS).map(b=>`<article class="bs"><div class="bsh">${pic(b.s,'big-pic')}<div><h3>${E(b.n)}</h3><div>${els(b.t)}</div><p>Levels ${b.l.join(', ')}</p></div></div>
 ${b.p.map((q,i)=>`<h4>${i?'Weather':'Trait'}: ${E(q[0])}</h4><p>${E(q[1])}</p>`).join('\n')||`<h4>Trait</h4><p>${none}</p>`}
 <h4>Basic Attack</h4>${boxes([[el(b.a[0]),'Type'],[b.a[1],'Power'],[b.a[2]+'s','Interval'],[b.a[3],'Regen']],'bas')}
@@ -1139,7 +1250,7 @@ const G=[
 ['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']]];
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${TC(h)}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${TC(h)}</h2>`).join('');
-const TB=[1,4,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0)};
+const TB=[1,4,5,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();if(k===5)openClimb();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0)};
 TB.forEach(k=>$('t'+k).onclick=()=>tab(k));
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=TB.findIndex(i=>!$('p'+i).hidden),k=TB[(c+(e.key==='ArrowRight'?1:TB.length-1))%TB.length];tab(k);$('t'+k).focus()}});}
 }

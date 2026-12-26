@@ -10,5 +10,6 @@ The whole site is `index.html` plus three picture files. There is nothing to ins
 - `lumi-database.json`, `skill-database.json`: the same data as separate files
 - `boss-database.json`: the Boss Challenge bosses and the Lumis that raise the score on each
 - `ranking-*.js`: the best Lumis and teams of three for each boss, calculated ahead of time. The boss ranking is still a work in progress
+- `climbers.js`: the fight calculation behind the Climbers tab, which guesses a team against the enemy Lumis you enter
 
 This is an unofficial fan project. Game art and names belong to their owners.
