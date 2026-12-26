@@ -38,7 +38,7 @@ th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:fi
 [hidden]{display:none!important}
 @media(max-width:640px){.cols,.two{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
 .stats{font-weight:800;margin:0}
-details{border:2px solid var(--line);border-radius:8px;padding:0 12px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}summary::before{content:"+";width:20px;font-size:20px}details[open] summary::before{content:"\2212"}details .form{padding-bottom:12px}
+details{border:2px solid var(--line);border-radius:8px;padding:0 12px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}summary::before{content:"";flex:none;width:12px;height:12px;margin-right:8px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}details[open] summary::before{background-size:100% 2px,2px 0}details .form{padding-bottom:12px}
 .scroll{overflow-x:auto}.fx th,.fx td{text-align:left;vertical-align:top}.fx td:first-child{font-weight:800}.fx td:nth-child(2){font-weight:800;white-space:nowrap}
 @media(min-width:900px){.res{position:sticky;top:20px;align-self:start}}
 button{font:700 16px Nunito,system-ui,sans-serif;color:var(--ink)}
@@ -57,7 +57,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .filt{grid-template-columns:repeat(3,minmax(0,1fr))}
 .band>details{margin-block:12px;background:var(--bg)}.band>details>:last-child{margin-bottom:14px}
 @media(max-width:640px){.filt{grid-template-columns:minmax(0,1fr)}}
-.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.dbt0+.band{padding-top:24px}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.dbt0+.band{padding-top:24px}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{color:var(--accent)}.tabs{position:relative}#tln{position:absolute;left:0;bottom:0;width:100px;height:4px;background:var(--accent);transform-origin:0 0;pointer-events:none}
 #todo h3{font-size:18px;font-weight:900;margin:28px 0 4px}#todo h3 span,#todo h4 span{font-weight:700}#todo h4{font-size:16px;font-weight:900;margin:16px 0 2px}#todo .ls{gap:4px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#todo .lk{min-height:44px;display:flex;align-items:center}#todo .pic:not([style]){border:2px dashed var(--line);border-radius:8px}
 :is(#card,.card){position:fixed;inset:auto;margin:0;width:min(380px,calc(100vw - 24px));max-height:min(520px,calc(100dvh - 24px));overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 16px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 32px rgb(0 0 0/.35)}
 :is(#card,.card) .top{position:sticky;top:-8px;display:flex;justify-content:flex-end;margin:-8px -16px 0;padding:4px 8px 0 16px;background:var(--bg);z-index:1}:is(#card,.card) .top button{min-width:44px;min-height:44px;border:0;background:none;font-weight:800;cursor:pointer}:is(#card,.card) .top button:hover{background:var(--bar);border-radius:8px}
@@ -143,10 +143,18 @@ table.db,.db tbody{display:block}.db thead{display:none}
 .db tbody tr{grid-template-columns:repeat(24,minmax(0,1fr))}.db tbody td:nth-child(2){grid-column:span 5}.db tbody td:is(:nth-child(3),:nth-child(4),:nth-child(n+6):nth-child(-n+9),:nth-child(14)){grid-column:span 2}.db tbody td:nth-child(5){grid-column:span 4}
 .db tbody td:is(:nth-child(10),:nth-child(13)){grid-column:span 6}.db tbody td:nth-child(12){grid-column:span 5}.db tbody td:nth-child(11){grid-column:span 7}
 }
+/* small motions. Only opacity and position move, and none run when the device asks for less motion */
+@media(prefers-reduced-motion:no-preference){
+:is(.go,#reset,.mini,.tabs [role=tab],[data-chip],[data-back],:is(#card,.card) .top button){transition:scale .15s ease-out}:is(.go,#reset,.mini,.tabs [role=tab],[data-chip],[data-back],:is(#card,.card) .top button):active{scale:.96}
+#tln{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+summary::before{transition:background-size .15s ease-out}
+.card{animation:in .12s ease-out}.nml{animation:drop .12s ease-out}
+}
+@keyframes in{from{opacity:0}}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 </style>
 </head>
 <body>
-<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ranking</button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Climbers</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Flicker</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs Work</button></div>
+<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ranking</button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Climbers</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Flicker</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs Work</button><span id="tln" aria-hidden="true"></span></div>
 <div id="p1" role="tabpanel" aria-labelledby="t1">
 <section class="band hero">
 <h1>Lumi Damage Calculator</h1>
@@ -873,6 +881,11 @@ function about(){
 <h3>Learnable Skills</h3>${le?`<ul class="ls">${le.map(m=>`<li>${skl(slug(m[0]),m[0])}</li>`).join('')}</ul>`:`<p>${no}.</p>`}
 ${kin(cur,'h3')}<h3>Evolution</h3>${evo(cur)||'<p>None recorded.</p>'}</div>`;
 }
+// rows that stay in view move to their new place, new ones fade in. It starts from where a row is seen, so a second change mid-way does not jump
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),EASE='cubic-bezier(.2,.8,.2,1)';
+const glide=(tb,redraw)=>{if(calm.matches||!tb.offsetParent||!tb.rows.length)return redraw();
+ const seen=()=>{const b=tb.closest('.scroll').getBoundingClientRect(),lo=Math.max(b.top,0),hi=Math.min(b.bottom,innerHeight);return [...tb.rows].flatMap(r=>{const q=r.getBoundingClientRect();return q.top<hi&&q.bottom>lo?[[r,r.cells[1].textContent,q.top]]:[]})},was=new Map(seen().map(([,k,y])=>[k,y]));
+ redraw();for(const [r,k,y] of seen()){const d=was.get(k)-y;if(Math.abs(d)<1)continue;r.animate(Math.abs(d)<innerHeight?[{transform:`translateY(${d}px)`},{transform:'none'}]:[{opacity:0},{opacity:1}],{duration:240,easing:EASE})}};
 function drawSk(){
  const q=$('kq').value.trim().toLowerCase(),t=$('kt').value,w=$('kw').value,ids=Object.keys(SK).filter(i=>{const k=SK[i];return (w==='all'||(w==='ex'?!k[6]:k[6]))&&(!t||k[1]===t)&&(!q||k[0].toLowerCase().includes(q)||(k[4]||'').toLowerCase().includes(q))});
  $('kc').textContent=ids.length?`${ids.length} ${ids.length===1?'skill':'skills'}`:'No skill matches. Try a shorter name or fewer filters.';
@@ -908,8 +921,8 @@ document.addEventListener('input',e=>{
  const i=e.target.id;
  if(i==='lumi'||i==='ri'||i==='rxi')return;
  if(e.target.name==='mvp'){$('move').value=e.target.value;setMove();draw();return save()}
- if(i==='q'||i==='qt'||i==='qr'||i==='qy'||i==='qo'||i==='qm'||i==='qs')return drawDb();
- if(i==='kq'||i==='kt'||i==='kw')return drawSk();
+ if(i==='q'||i==='qt'||i==='qr'||i==='qy'||i==='qo'||i==='qm'||i==='qs')return glide($('dbt'),drawDb);
+ if(i==='kq'||i==='kt'||i==='kw')return glide($('kb'),drawSk);
  if(RID.includes(i)){if(i==='rb')$('rl').value=BLV(e.target.value);drawRank();return save()}
  setUndo();if(i==='move')setMove();
  if(i==='skn'){(S.k??={})[$('skbox').dataset.i]=+e.target.value;draw();return save()}
@@ -1011,7 +1024,7 @@ const moveList=(line,foe=[],autos)=>{const at=t=>t.toFixed(1)+'s',B=BOSS[$('rb')
  return (foe.length?`<li class="hd"><b></b><div class="my">Your Team</div><div class="foe">${E(B.n)}</div></li>`:'')+rows.join('')};
 // a team's moves are only written out once its timeline is opened
 let shown=[];const opened=d=>{const o=d.querySelector('ol');if(d.open&&!o.innerHTML)o.innerHTML=(r=>moveList(r.line,r.foe,$('rd').checked?r.autos||[]:null))(shown[d.dataset.i])};
-const fill=(L,one)=>{shown=L;$('rtw').hidden=$('rdx').hidden=!L.length;$('rtw').style.opacity='';$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${r.n||i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}${r.open?.(s)?OPEN:''}</div>`).join('')}${r.un&&!r.mem.some(r.open)?OPEN:''}${r.or?.length?`<span class="note">or ${r.or.slice(0,3).map(s=>E(DB[s][0])+(r.open(s)?' (untested)':'')).join(', ')}${r.or.length>3?` and ${r.or.length-3} more`:''}</span>`:''}${r.full?`<span class="note">Card Dealer is counted at the boss's full HP, so a real fight gives less.</span>`:''}${!one&&r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td data-l="${$('tmh').textContent}">${!one&&$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><small>${fmt(r.z.tot)} damage</small>`:`<b>${fmt(r.v)}</b>`}${r.f?`<small class="fk">${/^i|^s/.test(r.f)?'Inspire':'Exert'} (${r.z.uses})${r.f==='late'?'<br>saved for the end':''}</small>`:''}</td><td data-l="Timeline"><details data-i="${i}"${i||one?'':' open'}><summary>${sums(r)}</summary><ol></ol></details></td></tr>`).join('');$('tmb').querySelectorAll('details').forEach(opened)};
+const fill=(L,one)=>{shown=L;$('rtw').hidden=$('rdx').hidden=!L.length;$('rtw').style.opacity='';glide($('tmb'),()=>{$('tmb').innerHTML=L.map((r,i)=>`<tr><td>${r.n||i+1}</td><td>${r.mem.map(s=>s[0]==='*'?`<span class="note">+ any other ${s.slice(1)} Lumi</span>`:`<div class="mem"><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button>${bonus(s)}${r.open?.(s)?OPEN:''}</div>`).join('')}${r.un&&!r.mem.some(r.open)?OPEN:''}${r.or?.length?`<span class="note">or ${r.or.slice(0,3).map(s=>E(DB[s][0])+(r.open(s)?' (untested)':'')).join(', ')}${r.or.length>3?` and ${r.or.length-3} more`:''}</span>`:''}${r.full?`<span class="note">Card Dealer is counted at the boss's full HP, so a real fight gives less.</span>`:''}${!one&&r.mem.length<3?`<span class="note">+ any ${r.mem.length<2?'two':'one'}</span>`:''}</td><td data-l="${$('tmh').textContent}">${!one&&$('rsc').value&&BOSS[$('rb').value]?`<b>${fmt(r.v/10)}</b><br><small>${fmt(r.z.tot)} damage</small>`:`<b>${fmt(r.v)}</b>`}${r.f?`<small class="fk">${/^i|^s/.test(r.f)?'Inspire':'Exert'} (${r.z.uses})${r.f==='late'?'<br>saved for the end':''}</small>`:''}</td><td data-l="Timeline"><details data-i="${i}"${i||one?'':' open'}><summary>${sums(r)}</summary><ol></ol></details></td></tr>`).join('');$('tmb').querySelectorAll('details').forEach(opened)})};
 $('tmb').addEventListener('toggle',e=>opened(e.target),true);
 $('rd').addEventListener('change',()=>$('tmb').querySelectorAll('details').forEach(d=>{d.querySelector('ol').innerHTML='';opened(d)}));
 // rankings worked out ahead of time, one file per boss
@@ -1066,7 +1079,7 @@ const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
  const L=all.filter(r=>fits1(r.s));
  $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches. Try a shorter name or fewer filters.')+(left&&L.length?` ${left} more cannot be ranked until their stats are recorded.`:'');
- $('rsw').hidden=$('rsn').hidden=!L.length;$('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${E(String(r.sp||'?').replace(/ SP$/,''))}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')};
+ $('rsw').hidden=$('rsn').hidden=!L.length;glide($('rkb'),()=>{$('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${E(String(r.sp||'?').replace(/ SP$/,''))}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')})};
 // Climbers tab. climbers.js plays the fights and is loaded when the tab is first opened
 const CID=['ce0','ce1','ce2','cv0','cv1','cv2','cs0','cs1','cs2','ck0','ck1','ck2','clv','cst','cmy','cry','cty','cfk','crea','cweak','csh','cmo','cstd'];
 let climb,searching=0;const loadClimb=()=>climb??=new Promise(r=>{const e=document.createElement('script');e.src='climbers.js';e.onload=()=>r(window.CLIMBERS({T,DB,SK,TR,SE,FH,ALLSP,SETW,SETF,WXSP,ENTRY,FLE,RESET,FIA,CROW,STREAM,eff,WX,FL,unit,starB,slug}));e.onerror=()=>{climb=null;r(null)};document.head.append(e)});
@@ -1221,8 +1234,12 @@ const G=[
 ['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']]];
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${TC(h)}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${TC(h)}</h2>`).join('');
-const TB=[1,4,5,6,3,2];tab=k=>{const same=!$('p'+k).hidden;if(k===4)drawRank();if(k===5)openClimb();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}if(!same)scrollTo(0,0);$('t'+k).scrollIntoView({block:'nearest',inline:'nearest'})};
+const TB=[1,4,5,6,3,2];line=()=>{const b=document.querySelector('.tabs [aria-selected=true]');$('tln').style.transform=`translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth/100})`};tab=k=>{const same=!$('p'+k).hidden,was=TB.findIndex(i=>!$('p'+i).hidden);if(k===4)drawRank();if(k===5)openClimb();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}line();if(!same){scrollTo(0,0);if(!calm.matches)$('p'+k).animate([{opacity:0,transform:`translateX(${TB.indexOf(k)>was?20:-20}px)`},{opacity:1,transform:'none'}],{duration:180,easing:EASE})}$('t'+k).scrollIntoView({block:'nearest',inline:'nearest'})};
 TB.forEach(k=>$('t'+k).onclick=()=>tab(k));
+// the line under the tabs follows their size at once and only slides when the tab changes
+{const fit=new ResizeObserver(()=>{const s=$('tln').style;s.transition='none';line();$('tln').offsetWidth;s.transition=''});TB.forEach(k=>fit.observe($('t'+k)))}
+// what is inside a box slides in when it is opened by hand
+document.addEventListener('click',e=>{const d=e.target.closest('summary')?.parentElement;if(d&&!d.open&&!calm.matches)requestAnimationFrame(()=>[...d.children].slice(1).forEach(x=>x.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:180,easing:EASE})))});
 for(const i of ['qt','kt','rt','cty'])symMenu(i,t=>t?ei(t):'');
 symMenu('qs',v=>v==='name'?'<span class="syt" aria-hidden="true">Aa</span>':sic({hit:'hit',0:'atk',1:'def',2:'hp',work:'work'}[v]));
 cabNote();$('p6').addEventListener('input',cabNote);document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab(+b.dataset.tab);$('t'+b.dataset.tab).focus()}});
