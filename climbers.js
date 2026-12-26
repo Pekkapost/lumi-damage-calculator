@@ -84,13 +84,17 @@ const TRC=s=>trait[s]??=(()=>{const o=TR[s];if(!o||s==='pterolux'||s==='netherfa
 // ---- a Lumi as it enters the fight ----
 const SK0=s=>{const I=DB[s][7];return I.k&&SK[I.k]?skill(I.k):null};
 const learnable=s=>(DB[s][7].l||[]).map(slug).filter(i=>SK[i]&&!skill(i).skip);
-const BLANK={a:0,d:0,bu:0,po:0,pa:0,le:0,fr:0,as:0,st:0,wet:0,sw:0,sh:0,shd:0,ins:0,ex:0,enh:0,chg:0,pol:0,ns:0,nt:0,nb:0,nbs:0,nx:5,hs:0,tb:0,ent:0,fate:0,rev:1,low:0,alt:0,str:0,wg:0,cat:0,once:0,paid:0,last:'',glow:0,glown:0};
+const BLANK={a:0,d:0,bu:0,po:0,pa:0,le:0,fr:0,as:0,st:0,wet:0,sw:0,sh:0,tl:0,shd:0,ins:0,ex:0,enh:0,chg:0,pol:0,ns:0,nt:0,nb:0,nbs:0,nx:5,hs:0,tb:0,ent:0,fate:0,rev:1,low:0,alt:0,str:0,wg:0,cat:0,once:0,paid:0,last:'',glow:0,glown:0};
 // o: {s, lv, stars, up, dn, k: learned skill, mine, cab, b: base stats, a: basic attack, ex: exclusive skill}. The enemy has no Cabinet and no nature
 const none={a:0,d:0,h:0,sa:0,sd:0,sh:0,dm:0,rd:0};
+// what a Season Lumi deals and takes in Season, compared with any other. Given by a player, not checked in a fight yet
+const SEASON=[1.2,.8];
+// keep: the part of damage based on Max HP that is left after Steadfast
 const make=o=>{const x=DB[o.s],I=x[7],lv=Math.max(1,o.lv),b=(o.b||x[2]).map(q=>o.weak?q/FOE.weaker:q),u=unit({lv,asc:lv===10,up:o.up||'',dn:o.dn||'',b,cab:o.mine?o.cab:none}),a=o.a||[x[3][0],x[3][1],I.i,I.e];
  // the page's formula, before it is divided by the target's Defense
  const f={s:o.s,name:x[0],ty:x[1],b,H:u.H,D:u.D,pow:8/3*u.g*u.ga*u.rd*u.rh/(o.weak?FOE.weaker:1),star:starB(o.s,o.stars)/100,dm:o.mine?1+o.cab.dm/100:1,rd:o.mine?1-o.cab.rd/100:1,ap:a[0],at:a[1],iv:a[2],rg:a[3],k:[o.ex||SK0(o.s),o.k?skill(o.k):null].filter(k=>k&&!k.skip),lk:o.k||'',
-  t:lv>=10?TRC(o.s):null,q:lv>=10?o.s:'',fia:FIA.has(o.s),otter:o.s.startsWith('otter'),date:/^(super-peach|big-bad-goma|little-red-peach)$/.test(o.s),mine:!!o.mine};
+  t:lv>=10?TRC(o.s):null,q:lv>=10?o.s:'',fia:FIA.has(o.s),otter:o.s.startsWith('otter'),date:/^(super-peach|big-bad-goma|little-red-peach)$/.test(o.s),mine:!!o.mine,keep:1-(o.stead||0)};
+ if(o.season){f.dm*=SEASON[0];f.rd*=SEASON[1]}
  f.st={};for(const t of P.T)f.st[t]=f.ty.includes(t)?1.25:1;return f};
 const fresh=f=>({...BLANK,f,s:f.s,q:f.q,ty:f.ty,H:f.H,hp:f.H,fia:f.fia,otter:f.otter,date:f.date,n1:{},n2:{}});
 const side=(L,mine,fk)=>{const m=L.map(fresh);return {m,at:0,sp:3,next:0,sw:0,mine,typ:{},train:0,types:new Set(L.flatMap(x=>x.ty)).size,fu:0,fc:1,ring:0,fk:mine?fk:'',turn:0,up:1}};
@@ -118,6 +122,8 @@ const dmg=(g,i,u,v,k,bench)=>{const z=g.z[i],y=g.z[1-i],T=u.f.t,V=v.f.t,ctx={aut
  crit=Math.min(1,crit);
  let r=u.f.pow/v.f.D*q*lvl(A)/lvl(D)*Math.max(0,1+u.f.star-v.f.star)*u.f.dm*v.f.rd*(X.m||1)*(1+((X.cx||1.5)-1)*crit)*(R.tk||1)*(k?R.tks||1:1)*z.up;
  if(g.W==='sun'&&!SUN(v.q)&&y.m.some(x=>x.hp>0&&SUN(x.q)))r*=.85;if(u.le>0&&y.m.some(x=>x.hp>0&&x.q==='lilirius')&&u.q!=='lilirius')r*=1-.1*cap(u.le);
+ // Snowfall: all of the target's Max HP on top at 5 Frostbite
+ if(k&&k.id==='snowfall-exclusive'&&v.fr>=5)r+=v.H*v.f.keep;
  return bench?r*bench:r};
 const SUN=is('sunbelle sundoll sunymph'),GEL={blazelym:'bu',pyrolime:'bu',buzzlym:'pa',electlime:'pa',cryolime:'fr',crystalym:'fr',graslime:'le',mycelym:'le',noclime:'po',umbralym:'po'},FORT=is('hexdeer nimbuselk rainbowdeer trideer'),
  ZAP=is('zaphound zaphound-variant zappup'),FLOR=is('floragon floragon-variant'),IRON={clawrret:.15,clawtinel:.15,clawtower:.15,'clawrret-variant':.1},OUTH={jellibae:.2,jellibow:.2,jellistel:.2,wizpiggy:.25,'wizpiggy-variant':.15},BAT=is('batrix nibbat sythbat sythbat-variant'),
@@ -146,7 +152,7 @@ const enter=(g,i,j,first,why='')=>{const z=g.z[i],y=g.z[1-i];z.at=j;const u=z.m[
 const WISH={id:'star-wish',ty:'Psychic',p:35,on:{},me:{}};
 // the Lumi in front of side i leaves the field alive
 const leave=(g,i)=>{const u=front(g,i),z=g.z[i];if(OUTH[u.q])heal(u,OUTH[u.q]);if(u.q==='stealbat'){z.sp=Math.min(10,z.sp+1);g.z[1-i].sp=Math.max(0,g.z[1-i].sp-1)}if(u.q==='latteccino'&&u.rev){u.rev=0;heal(u,.2);z.sp=Math.min(10,z.sp+2)}
- if(/^sandlord/.test(u.q))z.nxt={...z.nxt,a:u.a,d:u.d};z.up=u.q==='dancyduck-variant'?1.15:1;const v=front(g,1-i);if(/^(hoverhound|levipup|netherfang)$/.test(v.q)&&(u.bu||u.po))z.nxt={...z.nxt,bu:u.bu,po:u.po};u.a=u.d=0;u.as=0};
+ if(/^sandlord/.test(u.q))z.nxt={...z.nxt,a:u.a,d:u.d};z.up=u.q==='dancyduck-variant'?1.15:1;const v=front(g,1-i);if(/^(hoverhound|levipup|netherfang)$/.test(v.q)&&(u.bu||u.po))z.nxt={...z.nxt,bu:u.bu,po:u.po};u.a=u.d=u.tl=0;u.as=0};
 const alive=(g,i)=>g.z[i].m.map((u,j)=>j).filter(j=>g.z[i].m[j].hp>0&&j!==g.z[i].at);
 const turnIn=(g,i,w,why)=>{const L=alive(g,i);if(!L.length)return false;leave(g,i);if(!i&&g.t>0)g.ans=g.t+SLOW;enter(g,i,w!=null&&L.includes(w)?w:i?nextFoe(g,L):bestIn(g,L),0,why);return true};
 const nextFoe=(g,L)=>{const a=g.z[1].at;return L.find(j=>j>a)??L[0]};
@@ -179,7 +185,7 @@ const cost=(g,i,u,k)=>{if(k.hc)return 0;const z=g.z[i],v=front(g,1-i),y=g.z[1-i]
 const can=(g,i,u,k,free)=>{if(k.low&&share(u)>=.5)return false;if(k.id==='fall-asleep'&&u.as>=.5)return false;if(free)return u.nx>=5&&u.hp>.08*k.c*u.H*1.001;
  if(k.hc)return (!k.exertion||u.nx>=5)&&u.hp>k.hc*(k.cur?u.hp:u.H)*1.001+1;return g.z[i].sp+1e-6>=cost(g,i,u,k)};
 const terror=(g,i,u)=>{const z=g.z[i];if(!z.m.some(x=>x.hp>0&&x.q==='pterolux'))return;const v=front(g,1-i);if(!v.ty.includes('Divine'))v.a=v.d=Math.min(v.a,v.d);if(u.q==='pterolux')u.a=u.d=Math.max(u.a,u.d)};
-const thorn=(u,v)=>{if(u.q==='thornbloom'||/^bloom(-variant)?$/.test(u.q))u.sw=v.le;if(u.q==='thornbloom')u.a=Math.floor(v.le);if(u.q==='bloomveil')u.d=Math.floor(v.le);if(BAT(u.q)){const h=share(u);u.sw=h>.95?5:h>.9?4:h>.5?3:h>.3?2:h>.1?1:0}};
+const thorn=(u,v)=>{if(u.q==='thornbloom'||/^bloom(-variant)?$/.test(u.q))u.sw=v.le;if(u.q==='thornbloom'||u.q==='bloomveil'){const w=u.q==='thornbloom'?'a':'d',x=Math.floor(v.le);u[w]=lim(u[w]-u.tl+x);u.tl=x}if(BAT(u.q)){const h=share(u);u.sw=h>.95?5:h>.9?4:h>.5?3:h>.3?2:h>.1?1:0}};
 // uses a skill. free: paid with HP through Exert
 const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);let c=k.hc||free?0:cost(g,i,u,k);if(k.spend&&!free)c=Math.max(c,Math.min(k.spend,Math.floor(z.sp)));u.paid=free?k.c:c;
  if(k.hc)u.hp-=k.hc*(k.cur?u.hp:u.H);if(free)u.hp-=.08*k.c*u.H;if(k.hc&&k.exertion||free)u.nx=0;z.sp-=c;
@@ -221,7 +227,7 @@ const cast=(g,i,k,free)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);
 const gap=u=>u.f.iv/Math.max(.5,1+.1*(u.sw-u.pa));
 const basic=(g,i)=>{const z=g.z[i],y=g.z[1-i],u=front(g,i),v=front(g,1-i);terror(g,i,u);thorn(u,v);const d=dmg(g,i,u,v,null),q=u.q;say(g,i,'basic',u);hurt(g,1-i,v,d,u);
  // Burn hurts when hit by a basic attack, Leeched heals the attacker, Poisoned hurts when attacking
- if(v.bu&&!/^(inferaze|inferny|inferallion)$/.test(v.q)&&!y.m.some(x=>x.hp>0&&x.q==='zhu-que'))hurt(g,1-i,v,.015*v.bu*v.H);if(v.le)heal(u,.01*v.le);if(u.po&&q!=='inferallion')hurt(g,i,u,.015*u.po*u.H);
+ if(v.bu&&!/^(inferaze|inferny|inferallion)$/.test(v.q)&&!y.m.some(x=>x.hp>0&&x.q==='zhu-que'))hurt(g,1-i,v,.015*v.bu*v.H*v.f.keep);if(v.le)heal(u,.01*v.le);if(u.po&&q!=='inferallion')hurt(g,i,u,.015*u.po*u.H*u.f.keep);
  if(BAT(q))u.hp-=Math.min(u.hp-1,.02*u.H);if(LYC(q)&&share(u)<.5)heal(u,d/u.H);if(z.train>0)heal(u,.1*d/u.H);if(q==='super-peach')heal(u,.15*(z.m.filter(x=>x.date).length-1)*d/u.H);
  if(q==='chubee'||q==='princibee')put(g,1-i,v,'pa',.15,u);if(q==='glasnake'){put(g,1-i,v,'bu',.075,u);put(g,1-i,v,'po',.075,u)}if(q==='glasnake-variant'){put(g,1-i,v,'pa',.075,u);put(g,1-i,v,'le',.075,u)}
  if(SHELL(v.q))heal(v,.02+(ef(u.f.at,v)>1?.01:0));if(v.q==='zhu-que')heal(v,.01*v.bu);u.nb++;u.nbs++;u.nx++;v.tb++;if(u.cat&&/^(gray|orange|koi)-/.test(q))u.cat--;if(u.pol>0)u.pol--;
@@ -238,7 +244,9 @@ const wish=(g,o)=>{const u=front(g,0),v=front(g,1);let best=null,b=-1;for(const 
    const x=(Math.min(d,left*1.15)+worth(g,u,v,k,o.w))/(k.spend?u.paid:c);if(x>b){b=x;best=k}}return best};
 const flickNow=(g,k)=>{const z=g.z[0],u=front(g,0);if(z.fc<1||!z.fk)return '';switch(z.fk){case 'Shield':{if(u.sh)return '';const y=g.z[1],e=front(g,1),n=foeNext(g);return n&&n.p>20&&y.sp+e.f.rg*1.5>=cost(g,1,e,n)?'Shield':''}
   case 'Healing':return share(u)<.55?'Healing':'';case 'Inspire':return k&&k.p&&!u.ins&&can(g,0,u,k)&&(k.p>=50||z.fc>1)?'Inspire':'';case 'Exert':{const x=u.f.k[0];return x&&x.c&&!x.spend&&x.p&&!x.out&&!x.die&&u.nx>=5&&share(u)>.08*x.c+.25?'Exert':''}}return ''};
-const useFlick=(g,w)=>{const z=g.z[0],u=front(g,0);z.fc--;z.fu++;u.enh=1;say(g,0,'flick',u,{id:w});if(z.m.some(x=>x.q==='geniphant'&&x.hp>0))z.sp=Math.min(10,z.sp+1);if(/^(babyshell|girlshell)$/.test(u.q))wetten(u,2);
+// Flicker Blessing: 1 Attack or 1 Defense Level at random for the Lumi in front. dice: a function that rolls it, or null for the average
+let bless=false,dice=null;const seeded=s=>()=>{s=s*16807%2147483647;return s/2147483647};
+const useFlick=(g,w)=>{const z=g.z[0],u=front(g,0);if(bless){if(dice)lev(u,dice()<.5?'a':'d',1);else{lev(u,'a',.5);lev(u,'d',.5)}}z.fc--;z.fu++;u.enh=1;say(g,0,'flick',u,{id:w});if(z.m.some(x=>x.q==='geniphant'&&x.hp>0))z.sp=Math.min(10,z.sp+1);if(/^(babyshell|girlshell)$/.test(u.q))wetten(u,2);
  if(w==='Shield')u.sh=1;else if(w==='Healing')heal(u,.3);else if(w==='Inspire')u.ins=1;else if(w==='Exert')cast(g,0,u.f.k[0],true)};
 const policy=(g,o)=>{for(let n=0;n<5&&!g.over;n++){const z=g.z[0],u=front(g,0),k=wish(g,o),f=flickNow(g,k);if(f){useFlick(g,f);continue}
   if(g.t>=z.sw&&u.as<.5&&o.low&&share(u)<o.low){const L=alive(g,0).filter(j=>share(z.m[j])>share(u)+.25);if(L.length){turnIn(g,0,bestIn(g,L));z.sw=g.t+WAIT;continue}}
@@ -293,7 +301,7 @@ const plan=(A,B,fk,o,log=true)=>{const g0=start(A,B,fk);if(log)g0.log=[];if(g0.l
 // ---- the search ----
 const FLK=['Shield','Inspire','Healing','Exert'];
 // o: {foes: [make options], mine: s => {lv, stars, up, dn}, cab, pool: allowed Lumis, must: Lumis that have to be in, fk: Flicker Skill or '', tick: (share, text) => false to stop}
-const search=async o=>{LAG=o.lag||0;const B=o.foes.map(make),memo={},M=(s,k)=>memo[s+'|'+k]??=make({s,k,mine:true,cab:o.cab,...o.mine(s)}),same=(a,b)=>a.replace(/-variant$/,'')===b.replace(/-variant$/,'');
+const search=async o=>{LAG=o.lag||0;bless=!!o.bless;const sea=s=>!!o.season?.(s),B=o.foes.map(q=>make({...q,season:sea(q.s)})),memo={},M=(s,k)=>memo[s+'|'+k]??=make({s,k,mine:true,cab:o.cab,season:sea(s),...o.mine(s)}),same=(a,b)=>a.replace(/-variant$/,'')===b.replace(/-variant$/,'');
  let last=performance.now();const rest=async(p,x)=>{if(performance.now()-last>40){const go=o.tick(p,x);await new Promise(r=>setTimeout(r));last=performance.now();if(go===false)throw 0}};
  const usable=s=>DB[s][2].every(q=>q>1)&&DB[s][7].i&&DB[s][7].e&&SK0(s),must=o.must.filter(usable),pool=o.pool.filter(s=>usable(s)&&!must.includes(s)),all=[...new Set([...must,...pool])],fk0=o.fk||'Shield',S1=[STY[0],STY[1]];
  // alone first: which learnable skills suit each Lumi, and how far it gets
@@ -328,9 +336,9 @@ const search=async o=>{LAG=o.lag||0;const B=o.foes.map(make),memo={},M=(s,k)=>me
  const tests=[[1,1],[1,1.25],[1.2,1],[1.2,1.25]].map(([h,p])=>B.map(f=>({...f,H:f.H*h,pow:f.pow*p})));
  for(const e of top){const A=e.t.map(q=>M(...q));let g=null,gv=-1e9;for(const y of STY.slice(0,3)){const h=plan(A,B,e.fk,y),v=value(h);if(v>gv){g=h;gv=v}await rest(.82+.17*n/top.length,'Planning the moves')}
   e.g=g;e.v=gv;e.win=g.over===1;// how often it still wins when it is played plainly, without looking ahead, also against stronger enemies
-  e.safe=tests.reduce((s,Q)=>s+STY.reduce((q,y)=>q+(quick(A,Q,e.fk,[y]).v>500),0),0)/tests.length/STY.length;
+  const ROLLS=bless?4:1;e.safe=0;for(let i=1;i<=ROLLS;i++){if(bless)dice=seeded(i*7919);try{for(const Q of tests)for(const y of STY)e.safe+=quick(A,Q,e.fk,[y]).v>500}finally{dice=null}}e.safe/=ROLLS*tests.length*STY.length;
   // the slowest reaction, in seconds, that still wins when it is played plainly. -1: it needs the exact plan
   e.lag=-1;while(e.lag<8&&lagged(e.lag+1,()=>quick(A,B,e.fk).v>500))e.lag++;n++;await rest(.82+.17*n/top.length,'Planning the moves')}
  return top.sort((a,b)=>b.win-a.win||b.safe-a.safe||b.v-a.v).slice(0,5)};
 const perms=t=>t.length<2?[t]:t.flatMap((q,i)=>perms(t.filter((_,j)=>j!==i)).map(r=>[q,...r]));
-return {lagged,skill,make,dmg,start,plan,play,policy,quick,value,search,learnable,share,STY,LAB}};
+return {lagged,setBless:x=>{bless=x},skill,make,dmg,start,plan,play,policy,quick,value,search,learnable,share,STY,LAB}};
