@@ -468,9 +468,9 @@ cond('bad-dreams',{l:'Boss is Asleep',o:NY,h:'+100% damage if it is.',f:c=>({m:1
 cond('fright',{l:'Boss is Asleep',o:NY,h:'+50% damage if it is.',f:c=>({m:1+.5*c})});
 cond('dreamy-illusion',{l:'Asleep effects used up',o:5,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
 cond('starchaser-variant',{l:'Asleep, with levels above 7',o:NY,h:'Adds a 35 power Psychic hit.',f:c=>c?{ex:[[35,'Psychic']]}:{}});
-cond('starfall',{l:'Flicker Skills used',o:10,h:'+40% damage for each, up to 400%.',f:c=>({m:1+.4*c})});
-cond('petalfall-dance',{l:'Flicker Skills used',o:10,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
-cond('gleaming-rainbow',{l:'2 Flicker Skills used',o:NY,h:'+50% damage after that.',f:c=>({m:1+.5*c})});
+cond('starfall',{l:'Flicker Skills used by your team',o:10,h:'+40% damage for each, up to 400%.',f:c=>({m:1+.4*c})});
+cond('petalfall-dance',{l:'Flicker Skills used by your team',o:20,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
+cond('gleaming-rainbow',{l:'Your team used 2 Flicker Skills',o:NY,h:'+50% damage after that.',f:c=>({m:1+.5*c})});
 cond('lucky-slam',{l:'Enhanced',o:NY,h:'+50% damage after a Flicker Skill was used on it. Picking Inspire or Exert counts as that. It adds up with Inspire to 2.3x, seen in a fight.',f:(c,x)=>({m:c||x.fk?1.5:1})});
 cond('rainbow-missile',{l:'Enhanced',o:NY,h:'2 missiles after a Flicker Skill was used on it. Picking Inspire or Exert counts as that.',f:(c,x)=>({n:c||x.fk?2:1})});
 cond('goma-pounce',{l:'HP of Little Red Peach on your team',o:upTo(0,10).map(v=>v*10+'%'),h:'+20% damage for each 10%, and she is then out. Seen in a fight at 100%.',f:c=>({m:1+.2*c})});
@@ -1112,8 +1112,6 @@ const G=[
 ['Where to get them'],
 ['No "Obtained from" tag','How to get these is not recorded.',by(I=>['Variant','Holo','Aura','Royal'].includes(I.y)&&!I.w),1],
 ['Still to test'],
-['Skills that spend all SP','Damage and Flicker energy at each SP amount.',['ketchup','tomato-juice']],
-['Skills that grow with Flicker Skill uses','Damage gained per use.',['starfall','petalfall-dance']],
 ['Card Dealer','Whether a boss counts as having full HP.',['card-dealer']],
 ['Melee skills','Which skills count as melee for the Carefree trait.',['mudhorn','rhiniron']],
 ['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']]];
